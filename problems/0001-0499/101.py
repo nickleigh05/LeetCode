@@ -38,6 +38,8 @@ Follow up: Could you solve it both recursively and iteratively?
 
 """
 
+from typing import Optional
+
 # Definition for a binary tree node.
 # class TreeNode:
 #     def __init__(self, val=0, left=None, right=None):
@@ -47,5 +49,52 @@ Follow up: Could you solve it both recursively and iteratively?
 
 class Solution:
     def isSymmetric(self, root: Optional[TreeNode]) -> bool:
-        
-        
+
+        if not root:
+            return True
+        return self.isMirror(root.left, root.right)
+
+    def isMirror(self, a: Optional[TreeNode], b: Optional[TreeNode]) -> bool:
+
+        if not a and not b:
+            return True
+        if not a or not b:
+            return False
+        return (a.val == b.val
+                and self.isMirror(a.left, b.right)
+                and self.isMirror(a.right, b.left))
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
