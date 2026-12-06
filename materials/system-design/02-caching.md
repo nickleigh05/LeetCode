@@ -2,7 +2,7 @@
 
 *Store the answer once, serve it a million times — the highest-leverage box in any design.*
 
-[← Prev](01-design-framework.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](03-load-balancing.md)
+[← Prev](01-design-framework.md) · [Next →](03-load-balancing.md)
 
 ---
 
@@ -109,7 +109,7 @@ Invalidate, don't update, on write — updating the cache from two places invite
 
 ## The Pattern — Cache-Aside with Invalidation
 
-Nearly every design on the [ladder](../../interview.md#the-design-ladder) caches the same way. The moves, in order:
+Nearly every design on the ladder caches the same way. The moves, in order:
 
 1. **Justify it with numbers** — "100:1 read:write ratio, so I'll cache reads" (from your Step-2 estimates).
 2. **Place the box** — a distributed cache (name Redis) between app servers and the database.
@@ -125,7 +125,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-Caching is the star of [**Design a Distributed Cache →**](../sd-practice/09-distributed-cache.md) (you build the thing itself) and does heavy lifting in [**Typeahead →**](../sd-practice/03-typeahead.md) and [**Design a URL Shortener →**](../sd-practice/01-url-shortener.md). Every other design on the [ladder](../../interview.md#the-design-ladder) will ask you to place a cache and defend the choice.
+Caching is the star of [**Design a Distributed Cache →**](../sd-practice/09-distributed-cache.md) (you build the thing itself) and does heavy lifting in [**Typeahead →**](../sd-practice/03-typeahead.md) and [**Design a URL Shortener →**](../sd-practice/01-url-shortener.md). Every other design on the ladder will ask you to place a cache and defend the choice.
 
 ## Check Yourself
 
@@ -138,4 +138,4 @@ Caching is the star of [**Design a Distributed Cache →**](../sd-practice/09-di
 
 **Up next:** [Load Balancing & Horizontal Scaling](03-load-balancing.md) — many copies of your server, one front door.
 
-[← Prev](01-design-framework.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](03-load-balancing.md)
+[← Prev](01-design-framework.md) · [Next →](03-load-balancing.md)

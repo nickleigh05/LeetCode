@@ -2,7 +2,7 @@
 
 *Big-O tells you how an algorithm grows; estimation tells you how a system groans. Same skill, bigger napkin.*
 
-[← Prev](00d-databases-101.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00f-foundations-drills.md)
+[← Prev](00d-databases-101.md) · [Next →](00f-foundations-drills.md)
 
 ---
 
@@ -94,4 +94,4 @@ Now the numbers *force conclusions*: 5,000 writes/sec is real but not exotic —
 
 **Up next:** [Foundations Drills](00f-foundations-drills.md) — trace requests, run estimates, and pick databases until this whole unit is reflex.
 
-[← Prev](00d-databases-101.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00f-foundations-drills.md)
+[← Prev](00d-databases-101.md) · [Next →](00f-foundations-drills.md)

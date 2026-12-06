@@ -1,6 +1,6 @@
 # The Design Interview Worksheet
 
-*Copy this structure onto your paper/whiteboard at the start of every design — practice and real. The timeboxes assume a 45-minute round; scale for 60. Type it from memory before drilling the [ladder](../../../../interview.md#the-design-ladder), same as any code template.*
+*Copy this structure onto your paper/whiteboard at the start of every design — practice and real. The timeboxes assume a 45-minute round; scale for 60. Type it from memory before drilling the ladder, same as any code template.*
 
 ---
 
@@ -80,4 +80,4 @@ Prompts to run through:
 
 ---
 
-*See also: [the framework lesson](../../../system-design/01-design-framework.md) · [README](README.md) — when to reach for what, and the classic traps · [🎯 Interview Roadmap](../../../../interview.md)*
+*See also: [the framework lesson](../../../system-design/01-design-framework.md) · [README](README.md) — when to reach for what, and the classic traps*

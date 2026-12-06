@@ -2,7 +2,7 @@
 
 The Design Ladder works like the DSA practice sets: attempt first, then peek. Work the design on paper against the [framework template](../appendix/templates/system-design/template.md) for a full 45 minutes before opening any step below — the struggle *is* the practice.
 
-[← Back to the lesson](../system-design/08-partitioning.md) · [🗺 Interview Roadmap](../../interview.md)
+[← Back to the lesson](../system-design/08-partitioning.md)
 
 ---
 

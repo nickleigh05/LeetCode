@@ -73,7 +73,7 @@ Work top to bottom — each tier builds on the last. Don't jump to graphs before
 
 | Pattern | The one-line idea |
 |---------|-------------------|
-| [System Design](system-design/README.md) | The 4-step interview framework as a worksheet — the skeleton here is a conversation, not code. Pairs with the [🎯 Interview Roadmap](../../../interview.md). |
+| [System Design](system-design/README.md) | The 4-step interview framework as a worksheet — the skeleton here is a conversation, not code. Pairs with the 🎯 Interview Roadmap. |
 
 ---
 

@@ -2,13 +2,13 @@
 
 *One full design, narrated start to finish — then the ladder is yours.*
 
-[← Prev](05-queues-streams.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](07-replication.md)
+[← Prev](05-queues-streams.md) · [Next →](07-replication.md)
 
 ---
 
 > **Builds on:** everything so far — the [framework](01-design-framework.md) is the procedure, and [caching](02-caching.md), [load balancing](03-load-balancing.md), [databases](04-databases-at-scale.md), and [queues](05-queues-streams.md) are the boxes it places. This lesson is the first time you watch all five run together.
 
-You've now met every component in the beginner's toolkit, one lesson at a time. What you haven't seen is the thing the interview actually grades: all of them deployed in one continuous forty-five-minute performance, each box arriving at the right step with its justification attached. So here is one — "design Pastebin," narrated the way you'd actually say it, numbers checked, check-ins included. Read it as a performance to imitate, not a spec to memorize. Then this lesson hands you the method for turning the [practice ladder](../../interview.md#the-design-ladder) into reps: design first, grade yourself against the answer, re-do what you couldn't finish alone.
+You've now met every component in the beginner's toolkit, one lesson at a time. What you haven't seen is the thing the interview actually grades: all of them deployed in one continuous forty-five-minute performance, each box arriving at the right step with its justification attached. So here is one — "design Pastebin," narrated the way you'd actually say it, numbers checked, check-ins included. Read it as a performance to imitate, not a spec to memorize. Then this lesson hands you the method for turning the practice ladder into reps: design first, grade yourself against the answer, re-do what you couldn't finish alone.
 
 ## The worked design — Pastebin
 
@@ -71,7 +71,7 @@ Because it's deliberately adjacent to the [**URL Shortener →**](../sd-practice
 
 ## How to climb the ladder
 
-The [ladder](../../interview.md#the-design-ladder) is thirteen designs in rising difficulty, each written as the four framework steps with model answers. The method that turns them into skill:
+The ladder is thirteen designs in rising difficulty, each written as the four framework steps with model answers. The method that turns them into skill:
 
 **Design first, on paper, 45 minutes.** Open the prompt, set a timer, and run the [template](../appendix/templates/system-design/template.md) *without* reading the answer — the struggle is the training stimulus, and reading first converts an exercise into a bedtime story. Draw real boxes, write real numbers, narrate out loud even alone; the interview grades a performance, and performances need rehearsal.
 
@@ -83,7 +83,7 @@ The [ladder](../../interview.md#the-design-ladder) is thirteen designs in rising
 - **Mid** — every box traces to a requirement or a number, the data walks end to end, and at least one deep dive weighs real options.
 - **Senior** — you drove: volunteered the scariest dive, named failure modes unprompted, and your answers survive three consecutive "why?"s.
 
-**The re-do rule.** Any design where you needed the answers — a step you couldn't produce, a component you only recognized in hindsight — goes back in the queue **one week later**, attempted cold again. Passing the re-do is what graduation means; nodding along at a model answer means nothing. (This is the same spaced re-do discipline as the coding side of the [roadmap](../../interview.md#the-design-ladder), for the same reason: recall under pressure is the skill, and recall only grows from retrieval.)
+**The re-do rule.** Any design where you needed the answers — a step you couldn't produce, a component you only recognized in hindsight — goes back in the queue **one week later**, attempted cold again. Passing the re-do is what graduation means; nodding along at a model answer means nothing. (This is the same spaced re-do discipline as the coding side of the roadmap, for the same reason: recall under pressure is the skill, and recall only grows from retrieval.)
 
 First rung: [**Design a URL Shortener →**](../sd-practice/01-url-shortener.md), cold, this week.
 
@@ -98,4 +98,4 @@ First rung: [**Design a URL Shortener →**](../sd-practice/01-url-shortener.md)
 
 **Up next:** [Replication](07-replication.md) — the Mastery Track begins: what happens when one database isn't enough, and the copies you make to survive losing it.
 
-[← Prev](05-queues-streams.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](07-replication.md)
+[← Prev](05-queues-streams.md) · [Next →](07-replication.md)

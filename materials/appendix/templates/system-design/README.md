@@ -31,7 +31,7 @@
 | 09 | Senior | [Distributed Cache](../../../sd-practice/09-distributed-cache.md) |
 | 13 | Senior | [Distributed Message Queue](../../../sd-practice/13-distributed-queue.md) |
 
-The full ladder lives on the [Interview Roadmap](../../../../interview.md#the-design-ladder).
+The full ladder lives on the Interview Roadmap.
 
 ## Common bugs & traps
 
@@ -43,4 +43,4 @@ The full ladder lives on the [Interview Roadmap](../../../../interview.md#the-de
 - **Claiming guarantees you can't defend.** Say "exactly-once" or "strongly consistent" only if you can survive the follow-up "how?" — see [Delivery Semantics](../../../system-design/10-delivery-semantics.md) and [Consistency](../../../system-design/09-consistency-consensus.md).
 ---
 
-*See also: [Lesson 01 →](../../../system-design/01-design-framework.md) · [🎯 Interview Roadmap](../../../../interview.md) · [the Design Ladder](../../../../interview.md#the-design-ladder)*
+*See also: [Lesson 01 →](../../../system-design/01-design-framework.md) · the Design Ladder*

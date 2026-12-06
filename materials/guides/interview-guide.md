@@ -44,4 +44,4 @@ A silent perfect solution scores *worse* than a narrated good one. They can't gr
 - **Behavioral questions are half the interview loop.** Prepare 4–5 stories (conflict, failure, proudest work, disagreement) in situation → action → result shape — the full story-bank method is in [behavioral-interviews](behavioral-interviews.md). Strong candidates fail loops on this half too.
 - Ask the recruiter what the rounds are. "Two DSA + one system design + one behavioral" changes your prep allocation — [interview-loop](interview-loop.md) walks the whole funnel stage by stage.
 
-**Related:** [how-to-approach-a-problem](how-to-approach-a-problem.md) · [study-plan](study-plan.md) · [whats-next](whats-next.md) · [🎯 Interview Roadmap](../../interview.md)
+**Related:** [how-to-approach-a-problem](how-to-approach-a-problem.md) · [study-plan](study-plan.md) · [whats-next](whats-next.md)

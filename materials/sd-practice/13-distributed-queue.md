@@ -2,7 +2,7 @@
 
 The Design Ladder works like the DSA practice sets: attempt first, then peek. Work the design on paper against the [framework template](../appendix/templates/system-design/template.md) for a full 45 minutes before opening any step below — the struggle *is* the practice.
 
-[← Back to the lesson](../system-design/05-queues-streams.md) · [🗺 Interview Roadmap](../../interview.md)
+[← Back to the lesson](../system-design/05-queues-streams.md)
 
 ---
 
@@ -125,4 +125,4 @@ Default **quorum for anything that matters** — a queue's one job is not losing
 
 ---
 
-**Top of the ladder.** Thirteen designs, every one built from the same framework and the same handful of primitives — which is the actual lesson. Head back to the [Interview Roadmap](../../interview.md#the-design-ladder) and re-run any rung where you had to open the steps: the design you can rebuild cold, unaided, on paper is the one you own in the room.
+**Top of the ladder.** Thirteen designs, every one built from the same framework and the same handful of primitives — which is the actual lesson. Head back to the Interview Roadmap and re-run any rung where you had to open the steps: the design you can rebuild cold, unaided, on paper is the one you own in the room.

@@ -2,7 +2,7 @@
 
 *Four steps — name, connect, secure, talk — sit underneath every system you will ever design.*
 
-[← Interview Roadmap](../../interview.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00b-http-apis.md)
+[Next →](00b-http-apis.md)
 
 ---
 
@@ -80,4 +80,4 @@ Read it as ratios, not digits: **memory beats disk by ~100,000×**, and a cross-
 
 **Up next:** [HTTP & APIs](00b-http-apis.md) — the language spoken over that hard-won connection: verbs, status codes, and what "idempotent" buys you.
 
-[← Interview Roadmap](../../interview.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00b-http-apis.md)
+[Next →](00b-http-apis.md)

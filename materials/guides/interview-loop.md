@@ -11,7 +11,7 @@ Candidates prepare for interviews; loops are what companies actually run. Knowin
 | Recruiter screen | 30 min call | Interest, logistics, level fit | This guide |
 | Phone screen | 45–60 min, 1–2 coding problems | Coding at the bar | [The Coding Interview](interview-guide.md) |
 | Onsite: coding ×2 | 45 min each | Problem solving, communication | [DSA Roadmap](../../roadmap.md) + [interview-guide](interview-guide.md) |
-| Onsite: system design | 45–60 min | Trade-off reasoning at your level | [SD track](../../interview.md#pillar-3--system-design) |
+| Onsite: system design | 45–60 min | Trade-off reasoning at your level | SD track |
 | Onsite: behavioral | 45 min | Ownership, judgment, collaboration | [behavioral-interviews](behavioral-interviews.md) |
 | Debrief + committee | You're not in the room | The written record of all of the above | Done already — or not |
 
@@ -60,6 +60,6 @@ Five minutes of questions reallocates weeks of prep:
 - [ ] Language constraints, if any?
 - [ ] Timeline — when would the onsite be, and when do decisions come?
 
-Then split your remaining prep time across the [three pillars](../../interview.md) in proportion to what they told you — not in proportion to which pillar you enjoy practicing.
+Then split your remaining prep time across the three pillars in proportion to what they told you — not in proportion to which pillar you enjoy practicing.
 
-**Related:** [interview-guide](interview-guide.md) · [behavioral-interviews](behavioral-interviews.md) · [🎯 Interview Roadmap](../../interview.md)
+**Related:** [interview-guide](interview-guide.md) · [behavioral-interviews](behavioral-interviews.md)

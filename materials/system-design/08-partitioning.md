@@ -2,7 +2,7 @@
 
 *When the data outgrows one machine, split it by key — and split it so you can keep growing.*
 
-[← Prev](07-replication.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](09-consistency-consensus.md)
+[← Prev](07-replication.md) · [Next →](09-consistency-consensus.md)
 
 ---
 
@@ -119,7 +119,7 @@
 
 ## The Pattern — Pick the Key, Then Defend It
 
-Partitioning shows up in Step 3 of every large [ladder](../../interview.md#the-design-ladder) design. The moves, in order:
+Partitioning shows up in Step 3 of every large ladder design. The moves, in order:
 
 1. **Justify it with numbers** — "10 TB and 200K writes/sec won't fit one machine, so I'll shard" (from your Step-2 estimates). Don't shard 50 GB; that fits in RAM.
 2. **Pick the partition key** — the field most queries filter by, so requests stay one-shard. This choice *is* the design decision; say the runner-up key and why you rejected it.
@@ -135,7 +135,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-Partitioning is the centerpiece of [**Design a Distributed Cache →**](../sd-practice/09-distributed-cache.md) — consistent hashing is the first thing the interviewer probes — and [**Design a Distributed Queue →**](../sd-practice/13-distributed-queue.md), where the partition count caps your consumer parallelism. Every design past mid-[ladder](../../interview.md#the-design-ladder) will make you pick a shard key and defend it.
+Partitioning is the centerpiece of [**Design a Distributed Cache →**](../sd-practice/09-distributed-cache.md) — consistent hashing is the first thing the interviewer probes — and [**Design a Distributed Queue →**](../sd-practice/13-distributed-queue.md), where the partition count caps your consumer parallelism. Every design past mid-ladder will make you pick a shard key and defend it.
 
 ## Check Yourself
 
@@ -148,4 +148,4 @@ Partitioning is the centerpiece of [**Design a Distributed Cache →**](../sd-pr
 
 **Up next:** [Consistency Models & Consensus](09-consistency-consensus.md) — you've copied data and split data; now the hard question: what are readers *promised*, and how do machines agree on anything?
 
-[← Prev](07-replication.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](09-consistency-consensus.md)
+[← Prev](07-replication.md) · [Next →](09-consistency-consensus.md)

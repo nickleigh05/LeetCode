@@ -2,7 +2,7 @@
 
 *The most-probed choice in system design — and why "one Postgres box" is so often the senior answer.*
 
-[← Prev](03-load-balancing.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](05-queues-streams.md)
+[← Prev](03-load-balancing.md) · [Next →](05-queues-streams.md)
 
 ---
 
@@ -108,7 +108,7 @@ posts = idx[lo:hi]                    # already sorted by created_at
 
 ## The Pattern — Choose, Index, Pay
 
-The database moves you'll make on every rung of the [ladder](../../interview.md#the-design-ladder):
+The database moves you'll make on every rung of the ladder:
 
 1. **Run the rubric out loud** — relations/transactions vs key-based access at scale; name the engine *after* the requirement.
 2. **Check the scale honestly** — if Step 2 says one box suffices, say so and stay boring.
@@ -124,7 +124,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-[**Design a URL Shortener →**](../sd-practice/01-url-shortener.md) is the rubric in miniature — key-value access, huge read skew, and a genuine "does SQL vs NoSQL even matter here?" moment. [**Design a News Feed →**](../sd-practice/06-news-feed.md) is where indexing and denormalization carry the design: the feed query *is* a composite index, and fan-out is denormalization at system scale. Work both against the [ladder](../../interview.md#the-design-ladder).
+[**Design a URL Shortener →**](../sd-practice/01-url-shortener.md) is the rubric in miniature — key-value access, huge read skew, and a genuine "does SQL vs NoSQL even matter here?" moment. [**Design a News Feed →**](../sd-practice/06-news-feed.md) is where indexing and denormalization carry the design: the feed query *is* a composite index, and fan-out is denormalization at system scale. Work both against the ladder.
 
 ## Check Yourself
 
@@ -137,4 +137,4 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 **Up next:** [Queues, Streams & Async Work](05-queues-streams.md) — when the work doesn't have to happen *now*, a queue absorbs the spike your database can't. (And when one database's reads can't keep up at all, that's [read replicas →](07-replication.md) — the Mastery Track opener.)
 
-[← Prev](03-load-balancing.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](05-queues-streams.md)
+[← Prev](03-load-balancing.md) · [Next →](05-queues-streams.md)

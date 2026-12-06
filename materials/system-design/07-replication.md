@@ -2,7 +2,7 @@
 
 *Every byte on more than one machine — durability, read scale, and the ugly ten seconds after the leader dies.*
 
-[← Prev](06-first-designs.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](08-partitioning.md)
+[← Prev](06-first-designs.md) · [Next →](08-partitioning.md)
 
 ---
 
@@ -92,7 +92,7 @@ Naming one of these *unprompted* when you add read replicas is a strong senior s
 
 ## The Pattern — Leader–Follower with Honest Failover
 
-When a design needs the database to scale reads or survive failures — which is Step 4 of nearly every [ladder](../../interview.md#the-design-ladder) design — the moves, in order:
+When a design needs the database to scale reads or survive failures — which is Step 4 of nearly every ladder design — the moves, in order:
 
 1. **Justify replicas with numbers** — "reads outnumber writes 100:1, so one leader, two read replicas" (from your Step-2 estimates).
 2. **Route explicitly** — writes to the leader, reads to followers. Draw both arrows; interviewers notice when all arrows point at one box.
@@ -108,7 +108,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-Replication is the load-bearing wall of [**Design a Distributed Cache →**](../sd-practice/09-distributed-cache.md) (replicas as both durability and hot-key relief) and [**Design a Distributed Queue →**](../sd-practice/13-distributed-queue.md) (a message acked but not replicated is a message lost — the sync/async trade with teeth). Every other design on the [ladder](../../interview.md#the-design-ladder) will ask "what if this node dies?" — this lesson is the answer's skeleton.
+Replication is the load-bearing wall of [**Design a Distributed Cache →**](../sd-practice/09-distributed-cache.md) (replicas as both durability and hot-key relief) and [**Design a Distributed Queue →**](../sd-practice/13-distributed-queue.md) (a message acked but not replicated is a message lost — the sync/async trade with teeth). Every other design on the ladder will ask "what if this node dies?" — this lesson is the answer's skeleton.
 
 ## Check Yourself
 
@@ -121,4 +121,4 @@ Replication is the load-bearing wall of [**Design a Distributed Cache →**](../
 
 **Up next:** [Partitioning & Consistent Hashing](08-partitioning.md) — replication copies the data; partitioning *splits* it. The flagship bridge from your hash-map instincts to distributed systems.
 
-[← Prev](06-first-designs.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](08-partitioning.md)
+[← Prev](06-first-designs.md) · [Next →](08-partitioning.md)

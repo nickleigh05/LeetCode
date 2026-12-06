@@ -2,7 +2,7 @@
 
 *What are readers promised — and how do machines that can't trust each other agree on anything?*
 
-[← Prev](08-partitioning.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](10-delivery-semantics.md)
+[← Prev](08-partitioning.md) · [Next →](10-delivery-semantics.md)
 
 ---
 
@@ -129,7 +129,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-Consensus carries [**Design a Distributed Queue →**](../sd-practice/13-distributed-queue.md) — who owns each partition, and what happens when the owner dies, is a leader-election question — and [**Design a Payment System →**](../sd-practice/12-payment-system.md), where "the balance must be right" forces you to say linearizable and defend the cost. Every senior rung of the [ladder](../../interview.md#the-design-ladder) has one operation that needs a stronger promise than the rest; finding it is the exercise.
+Consensus carries [**Design a Distributed Queue →**](../sd-practice/13-distributed-queue.md) — who owns each partition, and what happens when the owner dies, is a leader-election question — and [**Design a Payment System →**](../sd-practice/12-payment-system.md), where "the balance must be right" forces you to say linearizable and defend the cost. Every senior rung of the ladder has one operation that needs a stronger promise than the rest; finding it is the exercise.
 
 ## Check Yourself
 
@@ -142,4 +142,4 @@ Consensus carries [**Design a Distributed Queue →**](../sd-practice/13-distrib
 
 **Up next:** [Delivery Semantics & Idempotency](10-delivery-semantics.md) — consensus made machines agree on state; now make messages between services survive retries without double-charging anyone.
 
-[← Prev](08-partitioning.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](10-delivery-semantics.md)
+[← Prev](08-partitioning.md) · [Next →](10-delivery-semantics.md)

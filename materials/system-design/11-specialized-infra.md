@@ -2,7 +2,7 @@
 
 *Five components that each unlock a whole class of designs — know what they are, when to reach, and one sentence of how.*
 
-[← Prev](10-delivery-semantics.md) · [🗺 Interview Roadmap](../../interview.md)
+[← Prev](10-delivery-semantics.md)
 
 ---
 
@@ -124,7 +124,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-Each component headlines a rung of the [ladder](../../interview.md#the-design-ladder): blob storage + CDN carry [**Design a Video Platform →**](../sd-practice/10-video-platform.md), geohash vs quadtree is the central debate of [**Design Ride Sharing →**](../sd-practice/11-ride-sharing.md), and the bloom filter is the star of [**Design a Web Crawler →**](../sd-practice/08-web-crawler.md). These three designs, back to back, exercise everything on this page.
+Each component headlines a rung of the ladder: blob storage + CDN carry [**Design a Video Platform →**](../sd-practice/10-video-platform.md), geohash vs quadtree is the central debate of [**Design Ride Sharing →**](../sd-practice/11-ride-sharing.md), and the bloom filter is the star of [**Design a Web Crawler →**](../sd-practice/08-web-crawler.md). These three designs, back to back, exercise everything on this page.
 
 ## Check Yourself
 
@@ -135,6 +135,6 @@ Each component headlines a rung of the [ladder](../../interview.md#the-design-la
 
 ---
 
-**Up next:** that's the full mastery track — every box on the whiteboard now has a lesson behind it. Put it together on the senior rungs of the [design ladder](../../interview.md#the-design-ladder): work up through the payment system, ride sharing, and the distributed queue, and treat each one as a timed mock.
+**Up next:** that's the full mastery track — every box on the whiteboard now has a lesson behind it. Put it together on the senior rungs of the design ladder: work up through the payment system, ride sharing, and the distributed queue, and treat each one as a timed mock.
 
-[← Prev](10-delivery-semantics.md) · [🗺 Interview Roadmap](../../interview.md)
+[← Prev](10-delivery-semantics.md)

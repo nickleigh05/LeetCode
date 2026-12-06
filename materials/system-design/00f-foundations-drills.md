@@ -2,7 +2,7 @@
 
 *Reading about systems is not the same as reasoning about them. This lesson makes you do it.*
 
-[← Prev](00e-estimation.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](01-design-framework.md)
+[← Prev](00e-estimation.md) · [Next →](01-design-framework.md)
 
 ---
 
@@ -117,4 +117,4 @@ For each, name a data model (relational / document / key-value), and — the par
 
 **Up next:** [The Design Framework](01-design-framework.md) — foundations done. Now the repeatable four-step method for driving an actual 45-minute design interview.
 
-[← Prev](00e-estimation.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](01-design-framework.md)
+[← Prev](00e-estimation.md) · [Next →](01-design-framework.md)

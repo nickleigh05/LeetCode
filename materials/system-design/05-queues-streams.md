@@ -2,7 +2,7 @@
 
 *Not everything has to happen now — the box that turns "do it" into "promise it's done."*
 
-[← Prev](04-databases-at-scale.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](06-first-designs.md)
+[← Prev](04-databases-at-scale.md) · [Next →](06-first-designs.md)
 
 ---
 
@@ -118,7 +118,7 @@ In production the heap is Redis (a sorted set scored by timestamp, polled by a s
 
 ## The Pattern — Accept, Enqueue, Drain
 
-The async moves, in the order you make them on any [ladder](../../interview.md#the-design-ladder) design:
+The async moves, in the order you make them on any ladder design:
 
 1. **Split the work** — for each write, ask what must happen before the response and what can happen after. Move the "after" behind a queue and return early.
 2. **Pick the shape** — one consumer doing the job → message queue; many independent reactions → pub/sub; name Kafka or RabbitMQ with the one-line reason.
@@ -134,7 +134,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-[**Design a Notification System →**](../sd-practice/05-notification-system.md) is this lesson end to end — pub/sub fan-out to channel-specific work queues, retries, DLQs, and idempotency so nobody gets the same push twice. [**Design a Web Crawler →**](../sd-practice/08-web-crawler.md) makes the queue the *center* of the design: the URL frontier is a queue with politeness rules, and backpressure is the whole game. Both live on the [ladder](../../interview.md#the-design-ladder).
+[**Design a Notification System →**](../sd-practice/05-notification-system.md) is this lesson end to end — pub/sub fan-out to channel-specific work queues, retries, DLQs, and idempotency so nobody gets the same push twice. [**Design a Web Crawler →**](../sd-practice/08-web-crawler.md) makes the queue the *center* of the design: the URL frontier is a queue with politeness rules, and backpressure is the whole game. Both live on the ladder.
 
 ## Check Yourself
 
@@ -147,4 +147,4 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 **Up next:** [Putting It Together — Your First Design](06-first-designs.md) — lessons 01–05 are the toolkit; now watch one full design run start to finish, then climb the ladder yourself.
 
-[← Prev](04-databases-at-scale.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](06-first-designs.md)
+[← Prev](04-databases-at-scale.md) · [Next →](06-first-designs.md)

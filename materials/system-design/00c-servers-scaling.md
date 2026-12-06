@@ -2,7 +2,7 @@
 
 *One server handles the first thousand users. The whole discipline of system design is what you do about user 1,000,001.*
 
-[← Prev](00b-http-apis.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00d-databases-101.md)
+[← Prev](00b-http-apis.md) · [Next →](00d-databases-101.md)
 
 ---
 
@@ -70,4 +70,4 @@ It distributes requests (round-robin is the default mental model), **health-chec
 
 **Up next:** [Databases from First Principles](00d-databases-101.md) — the place all that displaced state actually went, and what an index really is under the hood.
 
-[← Prev](00b-http-apis.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00d-databases-101.md)
+[← Prev](00b-http-apis.md) · [Next →](00d-databases-101.md)

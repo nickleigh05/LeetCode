@@ -2,7 +2,7 @@
 
 *Every service you'll ever design speaks HTTP to someone. Know the anatomy, the verbs, and the three ways to push data back.*
 
-[← Prev](00a-internet.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00c-servers-scaling.md)
+[← Prev](00a-internet.md) · [Next →](00c-servers-scaling.md)
 
 ---
 
@@ -85,4 +85,4 @@ Between your *own* services (server talking to server), JSON-over-HTTP is bulkie
 
 **Up next:** [Servers, Statelessness & Scaling](00c-servers-scaling.md) — what's actually answering those requests, and the one property that lets you clone it a thousand times.
 
-[← Prev](00a-internet.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00c-servers-scaling.md)
+[← Prev](00a-internet.md) · [Next →](00c-servers-scaling.md)

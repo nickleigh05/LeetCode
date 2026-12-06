@@ -2,7 +2,7 @@
 
 *Where the state went. Three shapes of data, four guarantees, and the tree structure secretly powering every fast query.*
 
-[← Prev](00c-servers-scaling.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00e-estimation.md)
+[← Prev](00c-servers-scaling.md) · [Next →](00e-estimation.md)
 
 ---
 
@@ -64,4 +64,4 @@ The interview default: **start relational**, because most data is relational and
 
 **Up next:** [Back-of-Envelope Estimation](00e-estimation.md) — the arithmetic that tells you whether you even *need* more than one database. It's the Big-O of system design.
 
-[← Prev](00c-servers-scaling.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](00e-estimation.md)
+[← Prev](00c-servers-scaling.md) · [Next →](00e-estimation.md)

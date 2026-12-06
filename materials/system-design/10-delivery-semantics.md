@@ -2,7 +2,7 @@
 
 *Networks retry. Design so that doing it twice equals doing it once.*
 
-[← Prev](09-consistency-consensus.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](11-specialized-infra.md)
+[← Prev](09-consistency-consensus.md) · [Next →](11-specialized-infra.md)
 
 ---
 
@@ -126,7 +126,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-This lesson *is* [**Design a Payment System →**](../sd-practice/12-payment-system.md) — idempotency keys, the outbox, and a saga for the multi-step flow are the entire skeleton — and it carries [**Design a Notification System →**](../sd-practice/05-notification-system.md), where "never send the same push twice" meets "never drop a critical alert." Work them back-to-back on the [ladder](../../interview.md#the-design-ladder); the second will feel like a replay of the first, which is the point.
+This lesson *is* [**Design a Payment System →**](../sd-practice/12-payment-system.md) — idempotency keys, the outbox, and a saga for the multi-step flow are the entire skeleton — and it carries [**Design a Notification System →**](../sd-practice/05-notification-system.md), where "never send the same push twice" meets "never drop a critical alert." Work them back-to-back on the ladder; the second will feel like a replay of the first, which is the point.
 
 ## Check Yourself
 
@@ -139,4 +139,4 @@ This lesson *is* [**Design a Payment System →**](../sd-practice/12-payment-sys
 
 **Up next:** [Specialized Infrastructure](11-specialized-infra.md) — the grab-bag that unlocks specific designs: blob storage, CDNs, search indexes, geo-queries, and the probabilistic structures behind "have I seen this URL before?"
 
-[← Prev](09-consistency-consensus.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](11-specialized-infra.md)
+[← Prev](09-consistency-consensus.md) · [Next →](11-specialized-infra.md)

@@ -2,7 +2,7 @@
 
 *Many copies of your server, one front door — and the machine that decides who answers the doorbell.*
 
-[← Prev](02-caching.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](04-databases-at-scale.md)
+[← Prev](02-caching.md) · [Next →](04-databases-at-scale.md)
 
 ---
 
@@ -121,7 +121,7 @@ The moment your estimates say one server isn't enough, you draw a load balancer 
 
 ## The Pattern — The Stateless Fleet
 
-Every horizontally-scaled tier on the [ladder](../../interview.md#the-design-ladder) is built the same way:
+Every horizontally-scaled tier on the ladder is built the same way:
 
 1. **Justify with numbers** — "peak 5K QPS, one server handles ~1K, so I need a fleet" (from Step 2).
 2. **Make servers stateless** — sessions and shared state move to Redis ([lesson 02](02-caching.md)); servers become interchangeable.
@@ -137,7 +137,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-The stateless fleet carries the read path in [**Design a News Feed →**](../sd-practice/06-news-feed.md) — millions of feed reads spread across interchangeable servers. Then [**Design a Chat System →**](../sd-practice/07-chat-system.md) breaks the pattern on purpose: long-lived WebSocket connections *are* server-pinned state, and balancing them is the exercise's central problem. Every design on the [ladder](../../interview.md#the-design-ladder) starts with this front door.
+The stateless fleet carries the read path in [**Design a News Feed →**](../sd-practice/06-news-feed.md) — millions of feed reads spread across interchangeable servers. Then [**Design a Chat System →**](../sd-practice/07-chat-system.md) breaks the pattern on purpose: long-lived WebSocket connections *are* server-pinned state, and balancing them is the exercise's central problem. Every design on the ladder starts with this front door.
 
 ## Check Yourself
 
@@ -150,4 +150,4 @@ The stateless fleet carries the read path in [**Design a News Feed →**](../sd-
 
 **Up next:** [SQL vs NoSQL & Indexing](04-databases-at-scale.md) — the fleet scaled sideways; now the box behind it, where the data actually lives, and the choice interviewers love to probe.
 
-[← Prev](02-caching.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](04-databases-at-scale.md)
+[← Prev](02-caching.md) · [Next →](04-databases-at-scale.md)

@@ -14,4 +14,4 @@ Practical, non-algorithmic know-how — machine setup, workflow, study strategy,
 ## Interviews & Beyond
 [interview-guide](interview-guide.md) · [interview-loop](interview-loop.md) · [behavioral-interviews](behavioral-interviews.md) · [competitive-programming-io](competitive-programming-io.md) · [whats-next](whats-next.md)
 
-The interview guides are three views of one loop — the hub that ties them together (plus the system-design track) is the [🎯 Interview Roadmap](../../interview.md).
+The interview guides are three views of one loop — the hub that ties them together (plus the system-design track) is the 🎯 Interview Roadmap.

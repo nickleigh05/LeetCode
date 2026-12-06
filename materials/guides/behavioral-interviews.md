@@ -71,4 +71,4 @@ The same categories get graded on different scope:
 
 Also prepare the two non-STAR staples: **"why this company?"** (a real answer needs one specific thing about them — product, scale, stack) and **"questions for me?"** (always have two; asking about team practices or the interviewer's own experience beats asking things the careers page answers).
 
-**Related:** [interview-guide](interview-guide.md) · [interview-loop](interview-loop.md) · [🎯 Interview Roadmap](../../interview.md)
+**Related:** [interview-guide](interview-guide.md) · [interview-loop](interview-loop.md)

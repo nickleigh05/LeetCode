@@ -2,7 +2,7 @@
 
 *Four steps, forty-five minutes — the procedure that turns "design Twitter" from a panic into a plan.*
 
-[← Prev](00f-foundations-drills.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](02-caching.md)
+[← Prev](00f-foundations-drills.md) · [Next →](02-caching.md)
 
 ---
 
@@ -117,7 +117,7 @@ POST /follow             {followee_id}    → 200
 
 ## The Pattern — The Four Steps
 
-This whole lesson *is* the pattern; here it is as the move set you'll run on all thirteen designs of the [ladder](../../interview.md#the-design-ladder):
+This whole lesson *is* the pattern; here it is as the move set you'll run on all thirteen designs of the ladder:
 
 1. **Scope it** — functional + non-functional requirements, an API sketch, cut everything else. Check in: "does this scope match what you had in mind?"
 2. **Size it** — QPS, storage, read:write ratio ([Estimation](00e-estimation.md)). Say out loud what the numbers permit.
@@ -132,7 +132,7 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 ## Practice
 
-This lesson's exercise is *every* design on the [ladder](../../interview.md#the-design-ladder) — the framework is the one pattern you'll run all the way up. Start with [**Design a URL Shortener →**](../sd-practice/01-url-shortener.md): a system small enough that the framework is the hard part, which is exactly the point.
+This lesson's exercise is *every* design on the ladder — the framework is the one pattern you'll run all the way up. Start with [**Design a URL Shortener →**](../sd-practice/01-url-shortener.md): a system small enough that the framework is the hard part, which is exactly the point.
 
 ## Check Yourself
 
@@ -145,4 +145,4 @@ This lesson's exercise is *every* design on the [ladder](../../interview.md#the-
 
 **Up next:** [Caching](02-caching.md) — the highest-leverage box you'll draw in Step 3, and the first deep dive most interviewers reach for.
 
-[← Prev](00f-foundations-drills.md) · [🗺 Interview Roadmap](../../interview.md) · [Next →](02-caching.md)
+[← Prev](00f-foundations-drills.md) · [Next →](02-caching.md)
