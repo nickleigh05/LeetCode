@@ -30,6 +30,8 @@ Constraints:
 
 """
 
+from typing import List, Optional
+
 # Definition for a binary tree node.
 # class TreeNode:
 #     def __init__(self, val=0, left=None, right=None):
@@ -39,3 +41,60 @@ Constraints:
 
 class Solution:
     def binaryTreePaths(self, root: Optional[TreeNode]) -> List[str]:
+
+        result = []
+        path = []
+
+        def dfs(node):
+            if not node:
+                return
+
+            path.append(str(node.val))
+
+            if not node.left and not node.right:
+                result.append("->".join(path))
+            else:
+                dfs(node.left)
+                dfs(node.right)
+
+            path.pop()
+
+        dfs(root)
+        return result
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
