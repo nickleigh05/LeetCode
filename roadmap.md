@@ -38,6 +38,7 @@ No problems here. Read these once, then never guess at a complexity again.
 - [ ] [Space Complexity](materials/learning/00e-space-complexity.md) — Counting extra memory, recursion depth included.
 - [ ] [Foundations Practice](materials/learning/00f-foundations-practice.md) — Drills that make Phase 0 stick.
 - [ ] [Pattern Recognition](materials/learning/00g-pattern-recognition.md) — How to read a cold problem statement and decide which data structure or algorithm it wants.
+- [ ] [LeetCode Vocab](materials/learning/00h-lc-vocab.md) — The words problems reuse, what each one hints at, and how to tiebreak.
 
 </details>
 

@@ -2,7 +2,7 @@
 
 *You know what a hash map is and what O(n log n) means. This lesson is about the step nobody teaches: staring at a fresh problem and knowing where to even start.*
 
-[← Prev](00f-foundations-practice.md) · [🗺 Roadmap](../../roadmap.md) · [Next →](01-arrays-hashing.md)
+[← Prev](00f-foundations-practice.md) · [🗺 Roadmap](../../roadmap.md) · [Next →](00h-lc-vocab.md)
 
 ---
 
@@ -138,6 +138,6 @@ Then check your answer against the problem's actual tag/topic. Being wrong is fi
 
 ---
 
-**Up next:** [Arrays & Hashing](01-arrays-hashing.md) — the first pattern from the table above, in depth.
+**Up next:** [LeetCode Vocab](00h-lc-vocab.md) — the long version of the keyword table above, with tiebreakers.
 
-[← Prev](00f-foundations-practice.md) · [🗺 Roadmap](../../roadmap.md) · [Next →](01-arrays-hashing.md)
+[← Prev](00f-foundations-practice.md) · [🗺 Roadmap](../../roadmap.md) · [Next →](00h-lc-vocab.md)
