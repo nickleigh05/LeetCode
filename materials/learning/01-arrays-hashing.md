@@ -157,7 +157,7 @@ Work the guided set with hints & solutions: [**Arrays & Hashing — Practice →
 - [ ] I can explain *why* a hash map turns an O(n²) double loop into O(n) — what it trades and what it remembers.
 - [ ] I can write the Two Sum complement pattern from memory, plus frequency counting with `Counter`/`defaultdict`.
 - [ ] I know when a set beats a list for membership (`x in s`) and why.
-- [ ] I solved a 🔴 Hard array/hashing problem (e.g. Longest Consecutive Sequence).
+- [ ] I solved a 🔴 Hard array/hashing problem (e.g. First Missing Positive).
 
 ---
 

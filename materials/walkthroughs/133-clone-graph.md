@@ -55,16 +55,18 @@ clone(A) → clone its neighbour B → clone its neighbour A → clone its neigh
 
 Two requirements in one question — *detect* the repeat, and *retrieve* the existing clone so the new graph stays properly wired.
 
-That's a **hash map from original node → its clone**. It serves as both the visited set and the lookup table.
-
-**This is exactly [Copy List with Random Pointer](138-copy-list-with-random-pointer.md)'s technique**, applied to a general graph instead of a linked list. There the problem was *forward* pointers to uncopied nodes; here it's *cycles*. Both are solved by the same original→copy map — worth recognizing, because it means the technique generalizes to cloning any object graph.
-
-🤔 **Before you open the next section:** when you create a clone, should you record it in the map *before* or *after* recursing into its neighbours? Try both against a two-node cycle.
+🤔 **Before you open the next section:** what structure could answer that question in O(1), and what would you use as the key?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+That's a **hash map from original node → its clone**. It serves as both the visited set and the lookup table.
+
+**This is exactly [Copy List with Random Pointer](138-copy-list-with-random-pointer.md)'s technique**, applied to a general graph instead of a linked list. There the problem was *forward* pointers to uncopied nodes; here it's *cycles*. Both are solved by the same original→copy map — worth recognizing, because it means the technique generalizes to cloning any object graph.
+
+🤔 **Before you read on:** when you create a clone, should you record it in the map *before* or *after* recursing into its neighbours? Try both against a two-node cycle.
 
 | Approach | How it works | Verdict |
 |---|---|---|

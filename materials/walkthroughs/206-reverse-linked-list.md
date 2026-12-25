@@ -46,14 +46,14 @@ None ← 1        2 → 3 → 4 → None
                 ↑ nothing points here any more. Lost.
 ```
 
-So the sequence must be: **save the next node, flip the pointer, then advance.** Three variables, and the order of the four lines is the entire problem.
-
 🤔 **Before you open the next section:** write the four assignment statements in the order they must happen. What breaks if you advance `curr` before flipping, or flip before saving?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+So the sequence must be: **save the next node, flip the pointer, then advance.** Three variables, and the order of the four lines is the entire problem.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

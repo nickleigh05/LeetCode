@@ -37,6 +37,13 @@ search("app")       →  true      ← now it is
 
 **Why not just use a hash set of words?** For `search` a set is perfect — O(1). But `startsWith` would need scanning **every** stored word, O(n·L). The trie exists to make prefix queries as cheap as exact ones.
 
+🤔 **Before you open the next section:** how could `"app"` and `"apple"` share storage? Once they do, how would you know that `"app"` is a word but `"appl"` isn't?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The structure.** Each node represents a *position* in a string, and its edges are labelled with characters. A word is a **path** from the root:
 
 ```
@@ -62,12 +69,7 @@ Two ideas do all the work:
 
 That flag is precisely the difference between the two queries: **`search` requires the path to exist *and* `is_end` to be true; `startsWith` requires only the path.**
 
-🤔 **Before you open the next section:** both `search` and `startsWith` walk the same path down the tree. What single line distinguishes them at the end?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** both `search` and `startsWith` walk the same path down the tree. What single line distinguishes them at the end?
 
 | Approach | `insert` | `search` | `startsWith` | Verdict |
 |---|---|---|---|---|

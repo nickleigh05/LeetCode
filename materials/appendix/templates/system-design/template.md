@@ -59,6 +59,12 @@ Boxes and arrows, then **walk one request through the diagram end to end, out lo
 Standard boxes to consider (add only what the numbers justify):
 `client → LB → stateless app servers → cache → database`, plus a `queue → workers` lane for anything async, blob storage + CDN for anything large.
 
+Sketch the data model next to the boxes, two or three lines at most:
+
+```
+______ ( key: ______ , ______ , ______ )      main read looks it up by: ______
+```
+
 Name THE key decision for this design (there's always one — ID generation, fan-out strategy, index type…), give 2–3 options, pick one **with a reason**, and check in: *"Does this match the scope you had in mind, or should I go deeper on something?"*
 
 ## Step 4 — Deep dives  ⏱ ~15 min

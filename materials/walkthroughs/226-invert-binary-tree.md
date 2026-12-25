@@ -47,11 +47,6 @@ That gives the universal three-step shape:
 3. COMBINE         assemble those into the answer for this tree
 ```
 
-For inversion:
-1. **Base:** inverting nothing gives nothing.
-2. **Recurse:** invert the left subtree, invert the right subtree.
-3. **Combine:** swap them.
-
 **Assume the recursion works.** Don't trace it mentally past one level — that way lies confusion. Trust that `invertTree(root.left)` returns a correctly inverted left subtree, and just ask *"given that, what do I do here?"* That leap of faith is the actual skill this unit teaches.
 
 🤔 **Before you open the next section:** if both subtrees come back already inverted, what single operation at the current node finishes the job?
@@ -60,6 +55,11 @@ For inversion:
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+For inversion:
+1. **Base:** inverting nothing gives nothing.
+2. **Recurse:** invert the left subtree, invert the right subtree.
+3. **Combine:** swap them.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

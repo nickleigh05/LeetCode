@@ -25,8 +25,6 @@ piles = [30,11,23,4,20],  h = 6   →  23
 <details>
 <summary><b>1 · Scan the problem</b> — what the words are telling you</summary>
 
-This is the problem where binary search stops being about arrays. **You binary search the answer itself.**
-
 | The statement says | Which really means |
 |---|---|
 | "**minimum** integer `k`" | ⚠️ You're searching for a **number**, not an element in a collection. The search space is the range of possible speeds |
@@ -35,6 +33,15 @@ This is the problem where binary search stops being about arrays. **You binary s
 | `piles[i]` up to **10⁹** | The answer can be up to 10⁹ → you can't try every `k` |
 | `h` up to 10⁹ | Doesn't bound the answer usefully; `max(piles)` does |
 | n up to 10⁴ | Checking one candidate `k` costs O(n) — affordable if you only check ~30 of them |
+
+🤔 **Before you open the next section:** if you tried `k = 1, 2, 3, …` in order, how would the hours change? Once one speed works, what do you know about every faster one?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+This is the problem where binary search stops being about arrays. **You binary search the answer itself.**
 
 **The realization.** Nothing here is sorted, and there's no array to search. But ask: what happens to the hours needed as `k` increases?
 
@@ -59,12 +66,7 @@ feasible: ✗     ✗     ✗     ✓     ✓     ✓
 
 That's **monotonic** — and monotonic is the *actual* precondition for binary search. Sortedness in [704](704-binary-search.md) was just one instance of it. You're looking for the boundary between ✗ and ✓, and each test of a candidate `k` eliminates half the remaining range.
 
-🤔 **Before you open the next section:** what's the smallest `k` worth testing, and the largest? Why is there no point trying anything above `max(piles)`?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what's the smallest `k` worth testing, and the largest? Why is there no point trying anything above `max(piles)`?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

@@ -38,6 +38,13 @@ target = 100, position = [0,2,4],     speed = [4,2,1]      →  1
 
 Simulating the driving is a trap — it's O(n²) and full of floating-point misery.
 
+🤔 **Before you open the next section:** ignore the other cars for a moment. What single number would tell you whether a car catches the one ahead of it?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The reframe: forget speeds and collisions, and compute the one number that matters for each car — **how long it would take to reach the target if nothing were in its way**:
 
 ```
@@ -51,12 +58,7 @@ Now think about the car **closest to the target**. Nothing can block it, so it a
 
 Crucially, when a car merges, it becomes irrelevant — the fleet still arrives at the front car's time. So the merged car changes nothing about what happens behind it.
 
-🤔 **Before you open the next section:** which end should you process from — the car nearest the target, or the one furthest away? Which direction lets you decide each car's fate using only what you've already computed?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** which end should you process from — the car nearest the target, or the one furthest away? Which direction lets you decide each car's fate using only what you've already computed?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

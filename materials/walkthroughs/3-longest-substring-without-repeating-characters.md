@@ -30,6 +30,13 @@ s = "pwwkew"    →  3     ("wke" — note "pwke" is a subsequence, not a substr
 | length can be **0** | Empty string → 0. Must not crash |
 | "letters, digits, symbols, spaces" | The alphabet isn't just 26 — don't hard-code a small array |
 
+🤔 **Before you open the next section:** you've built up `"abc"` and the next character is `"a"`. Do you have to start again from scratch, or can you keep part of what you have?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Contiguous + "longest valid range"** is the signature of a sliding window. Two pointers both moving forward, defining a range `[left, right]` that grows when it can and shrinks when it must.
 
 The design question for any window problem is always the same three parts:
@@ -40,12 +47,7 @@ The design question for any window problem is always the same three parts:
 
 That third one is where this problem lives. If `s[right]` is already inside the window, shrinking by one from the left may not be enough — you must shrink until **that specific duplicate** is gone.
 
-🤔 **Before you open the next section:** your window is `"abc"` and the next character is `"a"`. How far must `left` move to make the window valid again — and how would you know when to stop?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** your window is `"abc"` and the next character is `"a"`. How far must `left` move to make the window valid again — and how would you know when to stop?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

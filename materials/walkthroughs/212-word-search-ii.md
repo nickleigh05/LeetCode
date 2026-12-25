@@ -43,6 +43,13 @@ board = [["o","a","a","n"],       words = ["oath","pea","eat","rain"]
 
 **Where the waste is.** Suppose the list contains `"oath"`, `"oat"`, `"oatmeal"`, and `"oak"`. Searching each independently re-traces the path `o → a → t` **three times**. The words share prefixes, and the searches share work — but nothing exploits that.
 
+🤔 **Before you open the next section:** if you're at grid cell `t` having traced `o → a → t`, what single check tells you whether it's worth continuing in any direction?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The insight: invert the loop.** Instead of *"for each word, search the grid"*, do *"walk the grid once, and check all words simultaneously."*
 
 That requires a structure that can answer, at every step of a path: **"is this prefix the start of any word?"** and **"is this prefix a complete word?"**
@@ -52,13 +59,6 @@ That's exactly a **[trie](../data-structures/trie.md)**.
 Walking the grid and the trie **in lockstep** means:
 - Shared prefixes are explored **once**, not once per word.
 - The moment a prefix leaves the trie, **every** word beginning that way is eliminated at a stroke — the pruning that makes it feasible.
-
-🤔 **Before you open the next section:** if you're at grid cell `t` having traced `o → a → t`, what single check tells you whether it's worth continuing in any direction?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 | Approach | How it works | Verdict |
 |---|---|---|

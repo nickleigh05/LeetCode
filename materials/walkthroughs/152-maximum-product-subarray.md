@@ -41,16 +41,18 @@ The instinct is to adapt [Kadane's algorithm](../algorithms/kadane-algorithm.md)
 
 Answer: 3. **But the correct answer is 24** — the whole array, `-2 × 3 × -4`. The algorithm discarded `-6` at step 2 for being small, and `-6 × -4 = 24` was the winner.
 
-That's the entire lesson: **for sums, a small running total is useless and can be safely discarded. For products, a very negative running total is potentially the most valuable thing you have** — it only needs one more negative number to become hugely positive.
-
-So a single running value can't work. You need **two**: the largest running product *and* the smallest, because either could become the next maximum depending on the sign of what comes next.
-
-🤔 **Before you open the next section:** if you're tracking both a running max and a running min, and the next number is negative — what happens to those two values? Which one should become the new max?
+🤔 **Before you open the next section:** the algorithm threw away `-6` because it was small. What would you have to remember at each step to avoid losing it?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+That's the entire lesson: **for sums, a small running total is useless and can be safely discarded. For products, a very negative running total is potentially the most valuable thing you have** — it only needs one more negative number to become hugely positive.
+
+So a single running value can't work. You need **two**: the largest running product *and* the smallest, because either could become the next maximum depending on the sign of what comes next.
+
+🤔 **Before you read on:** if you're tracking both a running max and a running min, and the next number is negative — what happens to those two values? Which one should become the new max?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

@@ -33,6 +33,13 @@ numCourses = 1, prerequisites = []                   →  [0]
 | "**empty array** if impossible" | The cycle case returns `[]`, not `false` |
 | same graph model | Identical setup: directed edges from prerequisite to dependent |
 
+🤔 **Before you open the next section:** look back at your [Course Schedule](207-course-schedule.md) solution. In what order did it take the courses, and what did it do with that order?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **This is [Course Schedule](207-course-schedule.md) with the answer already computed.**
 
 That problem ran Kahn's algorithm and counted how many courses it managed to take. But look at *what it was doing* while counting: it dequeued courses in an order where **every course came after all its prerequisites**.
@@ -45,12 +52,7 @@ So the only change is to **record the order instead of counting it**, and return
 
 **Why "any" answer is accepted.** When several courses have indegree 0 simultaneously, any of them can go next — they're mutually independent. Different queue orders give different valid schedules, which is why the problem permits any.
 
-🤔 **Before you open the next section:** [207](207-course-schedule.md) compared a count against `numCourses`. What's the equivalent check when you're building a list?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** [207](207-course-schedule.md) compared a count against `numCourses`. What's the equivalent check when you're building a list?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

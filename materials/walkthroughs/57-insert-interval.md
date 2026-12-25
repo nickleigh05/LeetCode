@@ -35,6 +35,13 @@ intervals = [],  newInterval = [5,7]      →  [[5,7]]
 | result must stay sorted | Position matters. The new interval goes exactly where its start belongs |
 | `n` can be **0** | An empty input is legal, so the code must not assume anything exists |
 
+🤔 **Before you open the next section:** relative to the new interval, what kinds of existing interval are there? Can one kind be scattered through the list, or does each kind sit together?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Here's the observation that gives the algorithm its shape. Because the existing intervals are sorted **and** non-overlapping, they fall into exactly **three consecutive blocks** relative to the new interval:
 
 ```
@@ -49,12 +56,7 @@ The key structural fact is that **the overlapping block is a contiguous run**. T
 
 And notice what *isn't* needed: no sorting, no binary search (though it's possible), no comparing existing intervals against each other. **The sortedness of the input has done all the organizing already.**
 
-🤔 **Before you open the next section:** phase 1 stops when an interval's end is `>=` the new interval's start, and phase 2 stops when an interval's start is `>` the new interval's end. Why are those the right boundaries — and what does "touching at a single point" do to each?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** phase 1 stops when an interval's end is `>=` the new interval's start, and phase 2 stops when an interval's start is `>` the new interval's end. Why are those the right boundaries — and what does "touching at a single point" do to each?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -77,7 +79,7 @@ And notice what *isn't* needed: no sorting, no binary search (though it's possib
 
 They share a single index `i` that only ever moves forward, which is why the whole thing is one pass despite being three loops.
 
-**Why the boundary conditions are what they are** — the answer to section 1's question:
+**Why the boundary conditions are what they are** — the answer to the question above:
 
 - **Phase 1 uses `end < start`** (strict). An interval ending exactly *at* the new interval's start **touches** it, and touching counts as overlapping — so it must fall into phase 2, not phase 1. Using `<=` would copy it verbatim and fail to merge.
 - **Phase 2 uses `start <= end`** (inclusive). An interval starting exactly at the new interval's end also touches, so it belongs in the merge. Using `<` would leave `[1,3]` and `[3,5]` unmerged.

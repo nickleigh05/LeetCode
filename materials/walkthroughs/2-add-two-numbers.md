@@ -42,19 +42,19 @@ The whole problem is elementary-school column addition:
 
 And because the digits are stored in reverse, **the natural traversal direction is already the ones-first direction**. If they were stored forward you'd have to reverse both lists first, or use recursion to reach the end. The "reverse order" in the statement is the problem making itself easier.
 
-**Three details do all the work:**
-1. `total = v1 + v2 + carry`
-2. the digit to emit is `total % 10`
-3. the new carry is `total // 10`
-
-**The case people forget:** a final carry. `[5] + [5]` gives `[0, 1]` — a *third* node beyond either input's length.
-
 🤔 **Before you open the next section:** what should your loop condition be, so that it handles unequal lengths **and** a leftover carry after both lists are exhausted?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+**Three details do all the work:**
+1. `total = v1 + v2 + carry`
+2. the digit to emit is `total % 10`
+3. the new carry is `total // 10`
+
+**The case people forget:** a final carry. `[5] + [5]` gives `[0, 1]` — a *third* node beyond either input's length.
 
 | Approach | How it works | Verdict |
 |---|---|---|

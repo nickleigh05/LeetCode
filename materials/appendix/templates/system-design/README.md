@@ -31,7 +31,7 @@
 | 09 | Senior | [Distributed Cache](../../../sd-practice/09-distributed-cache.md) |
 | 13 | Senior | [Distributed Message Queue](../../../sd-practice/13-distributed-queue.md) |
 
-The full ladder lives on the Interview Roadmap.
+The full ladder lives on the [System Design Roadmap](../../../system-design/roadmap.md).
 
 ## Common bugs & traps
 

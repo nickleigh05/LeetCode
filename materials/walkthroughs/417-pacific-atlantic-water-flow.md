@@ -38,6 +38,13 @@ heights = [[1,2,2,3,5],
 
 **The obvious approach and why it fails.** For each cell, run a search to see whether water reaches the Pacific, and another for the Atlantic. That's a full traversal per cell — **O((m·n)²)**, and at 40,000 cells it's hopeless.
 
+🤔 **Before you open the next section:** you can't afford a search from every cell. Is there a much smaller set of cells you could start from instead?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The reframe: reverse the flow.** Rather than asking *"from this cell, can water reach an ocean?"*, ask the inverse:
 
 > **"From this ocean, which cells could water have come from?"**
@@ -55,12 +62,7 @@ reverse:   ocean → cells,  moving to HIGHER or equal  (2 searches)
 
 **That's the transferable idea:** *when a problem asks "which sources reach a target?", it's often far cheaper to search backwards from the target.* The same instinct appears in [Walls and Gates](286-walls-and-gates.md) and multi-source BFS generally.
 
-🤔 **Before you open the next section:** the two searches must not share a visited set. What would go wrong if they did?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the two searches must not share a visited set. What would go wrong if they did?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

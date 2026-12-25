@@ -34,16 +34,16 @@ times = [[1,2,1]], n = 2, k = 2                  →  -1
 | "`-1` if impossible" | Reachability check. If any node has no path from `k`, fail |
 | `n <= 100`, `E <= 6000` | Small. Even O(V·E) Bellman-Ford would pass. Complexity isn't the constraint — correctness is |
 
-The one sentence to arrive at: **compute the shortest path from `k` to every node, then return the largest one.** "How long until everyone has it" = "how long until the *last* person has it" = max over all shortest paths.
-
-That reframing — a max over a set of minima — is the only conceptual step. Once you have it, the problem is a straight application.
-
 🤔 **Before you open the next section:** why does BFS give the wrong answer here, when it's the correct shortest-path algorithm on an unweighted graph? What exactly does BFS assume that this problem breaks?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The one sentence to arrive at: **compute the shortest path from `k` to every node, then return the largest one.** "How long until everyone has it" = "how long until the *last* person has it" = max over all shortest paths.
+
+That reframing — a max over a set of minima — is the only conceptual step. Once you have it, the problem is a straight application.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

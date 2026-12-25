@@ -44,6 +44,13 @@ removals = n − (maximum number of mutually non-overlapping intervals you can k
 
 Maximizing keeps is the standard framing, and it has a clean greedy answer. (The code below counts removals directly, but the *justification* runs through the maximization.)
 
+🤔 **Before you open the next section:** which interval should you keep first: the one that starts earliest, the shortest, or the one that ends earliest? Try to break each rule with a small example.
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Now, which interval should you keep first?** Three candidate rules:
 
 - **Earliest start?** No. One interval could start at 0 and run to 1000, blocking everything.
@@ -54,12 +61,7 @@ That's the activity-selection greedy, and the intuition is worth stating plainly
 
 So: sort by **end**, then sweep left to right keeping any interval that starts at or after the last kept interval's end. Everything else must be removed.
 
-🤔 **Before you open the next section:** [Merge Intervals](56-merge-intervals.md) sorts by **start** and this one sorts by **end**. What's different about the two problems that flips the choice?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** [Merge Intervals](56-merge-intervals.md) sorts by **start** and this one sorts by **end**. What's different about the two problems that flips the choice?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -81,7 +83,7 @@ So there's always an optimal solution containing the earliest-ending interval. T
 
 **Why sorting by length fails:** `[[1,4],[3,6],[5,8]]`. Shortest-first picks `[3,6]` (length 3), which blocks both others — 1 keep. Earliest-end picks `[1,4]` then `[5,8]` — 2 keeps.
 
-**Why sort by *end* here but by *start* in [Merge Intervals](56-merge-intervals.md)?** — the answer to section 1's question. The two problems want different things:
+**Why sort by *end* here but by *start* in [Merge Intervals](56-merge-intervals.md)?** — the answer to the question above. The two problems want different things:
 
 | Problem type | Sort by | Why |
 |---|---|---|

@@ -30,6 +30,13 @@ n = 5  →  8
 
 Now the actual insight, and it's the move worth practising because every DP problem needs it: **think backwards from the goal, not forwards from the start.**
 
+🤔 **Before you open the next section:** you're standing on step `n`. Which steps could you have been on just before, and what does that say about the number of ways to get here?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 You're standing on step `n`. How did you get here? There are only two possibilities — your last move was a 1-step (so you were on `n-1`) or a 2-step (so you were on `n-2`). There is no third option, and the two cases don't overlap, because they differ in your final move.
 
 So every route to `n` is *some route to `n-1`, plus a 1-step*, **or** *some route to `n-2`, plus a 2-step*:
@@ -40,12 +47,7 @@ ways(n) = ways(n − 1) + ways(n − 2)
 
 That's Fibonacci. You just derived it from a staircase.
 
-🤔 **Before you open the next section:** if you write that recurrence as a plain recursive function, `ways(5)` calls `ways(4)` and `ways(3)`, and `ways(4)` calls `ways(3)` and `ways(2)`… how many times does `ways(3)` get computed? What does that do to the running time?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if you write that recurrence as a plain recursive function, `ways(5)` calls `ways(4)` and `ways(3)`, and `ways(4)` calls `ways(3)` and `ways(2)`… how many times does `ways(3)` get computed? What does that do to the running time?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

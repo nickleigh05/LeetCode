@@ -28,20 +28,22 @@ points = [[3,12],[-2,5],[-4,1]]            →  18
 | points, and a cost between any two | This is a **complete weighted graph** — every pair of points is a candidate edge. You are not *given* the edges; you compute them on demand |
 | "**minimum** total cost" | An optimization problem, so the candidates are greedy, DP, or a known graph algorithm |
 | "connect **all** points" | Every node must end up in one connected component |
-| "**exactly one** simple path between any two points" | This is the textbook definition of a **tree**: connected, and no cycles (two paths would mean a cycle). Combined with "minimum cost", the problem is literally asking for a **minimum spanning tree** |
+| "**exactly one** simple path between any two points" | This is the textbook definition of a **tree**: connected, and no cycles (two paths would mean a cycle) |
 | `n <= 1000` | n² = 10⁶ edges. Materializing all of them is *borderline* fine; anything worse than n² log n is not |
-| Manhattan distance, all weights ≥ 0 | Weights are non-negative and symmetric — an undirected graph, which is what MST algorithms require |
+| Manhattan distance, all weights ≥ 0 | Weights are non-negative and symmetric, so the graph is undirected |
 
-That fourth row is the whole problem. The phrase "exactly one simple path between any two points" is a **disguised definition** — recognizing that it means *spanning tree* is the entire recognition step, and the rest is recall.
-
-The other thing worth noticing: **you're not handed an edge list.** The graph is implicit, defined by a distance formula. That will shape which MST algorithm is convenient.
-
-🤔 **Before you open the next section:** you know two MST algorithms. One sorts all the edges; one grows a tree outward from a starting node. Given that this graph has n² edges but only n nodes, which one wants less from you?
+🤔 **Before you open the next section:** connected, no cycles, as cheap as possible: what is that structure called, and which algorithms build it?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The "exactly one simple path" row is the whole problem. Combined with "minimum cost", it is literally asking for a **minimum spanning tree**. The phrase "exactly one simple path between any two points" is a **disguised definition** — recognizing that it means *spanning tree* is the entire recognition step, and the rest is recall.
+
+The other thing worth noticing: **you're not handed an edge list.** The graph is implicit, defined by a distance formula. That will shape which MST algorithm is convenient.
+
+🤔 **Before you read on:** you know two MST algorithms. One sorts all the edges; one grows a tree outward from a starting node. Given that this graph has n² edges but only n nodes, which one wants less from you?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

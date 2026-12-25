@@ -29,16 +29,18 @@ Empty cells are the character `"."`. A board can be valid without being solvable
 | **9 × 9**, fixed | The size is a constant, not an input. This matters enormously for the complexity answer |
 | cells are **characters** `'1'`–`'9'` | Strings, not ints. No conversion is needed since you're only checking equality |
 
-The reframe: the three rules are the *same rule* applied to three different groupings of cells. Rather than three separate scans, notice that **every cell belongs to exactly one row, one column, and one box** — so a single pass can feed all three checks at once.
-
-The only genuinely new sub-problem: given `(row, col)`, **which box is it in?**
-
-🤔 **Before you open the next section:** you'd keep 9 sets for rows and 9 for columns, indexed by `row` and `col` directly. What arithmetic on `row` and `col` maps a cell to a box index 0–8?
+🤔 **Before you open the next section:** you could scan the rows, then the columns, then the boxes. Could a single pass over the grid feed all three checks, and what would you need to know about each cell?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The reframe: the three rules are the *same rule* applied to three different groupings of cells. Rather than three separate scans, notice that **every cell belongs to exactly one row, one column, and one box** — so a single pass can feed all three checks at once.
+
+The only genuinely new sub-problem: given `(row, col)`, **which box is it in?**
+
+🤔 **Before you read on:** you'd keep 9 sets for rows and 9 for columns, indexed by `row` and `col` directly. What arithmetic on `row` and `col` maps a cell to a box index 0–8?
 
 The structure is settled — [hashsets](../data-structures/hashset.md) for duplicate detection, straight from [Contains Duplicate](217-contains-duplicate.md). **The decisions are how many, and how to index the boxes.**
 

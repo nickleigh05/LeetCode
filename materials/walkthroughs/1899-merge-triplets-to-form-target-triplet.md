@@ -41,6 +41,13 @@ triplets = [[2,5,3],[2,3,4],[1,2,5],[5,2,3]], target = [5,5,5]  →  true
 | positions are independent | `max` applies per position with no interaction, so the three coordinates can be reasoned about **separately** |
 | `n <= 10⁵` | O(n) or O(n log n). But subsets are 2ⁿ, so you can't enumerate them |
 
+🤔 **Before you open the next section:** which triplets can never be part of the answer, whatever you merge them with? Once those are gone, can a merge ever hurt you?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Two facts, and together they solve the problem.
 
 **Fact one — merging can never decrease a value.** Since every merge takes a maximum, once a position holds some value it can only grow. So if a triplet has **any** component strictly greater than the target's, including it is fatal: that position overshoots and can never come back down.
@@ -61,12 +68,7 @@ Which reduces further, since each position is independent:
 
 If yes for all three, merging those (up to three) triplets produces the target.
 
-🤔 **Before you open the next section:** the answer never needs to find *which* subset to merge. Why does "merge every safe triplet" lose nothing — and why can the three positions be checked completely independently of one another?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the answer never needs to find *which* subset to merge. Why does "merge every safe triplet" lose nothing — and why can the three positions be checked completely independently of one another?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -76,7 +78,7 @@ If yes for all three, merging those (up to three) triplets produces the target.
 
 **The decision:** **one pass — discard the unsafe, record which positions the survivors hit exactly.**
 
-**Why "merge everything safe" is optimal** — the answer to section 1's first question. Merging a safe triplet can only raise values, and since a safe triplet is ≤ target in every position, the merged result stays ≤ target in every position. **So including it can never hurt, and it might help.** With no downside, the optimal strategy is to include all of them — which means the best reachable triplet is exactly the element-wise max over all safe triplets, and there's no subset selection to perform.
+**Why "merge everything safe" is optimal** — the answer to the first question above. Merging a safe triplet can only raise values, and since a safe triplet is ≤ target in every position, the merged result stays ≤ target in every position. **So including it can never hurt, and it might help.** With no downside, the optimal strategy is to include all of them — which means the best reachable triplet is exactly the element-wise max over all safe triplets, and there's no subset selection to perform.
 
 That's an unusually clean greedy: not "pick carefully" but **"take everything that isn't forbidden."** The difficulty was entirely in identifying what's forbidden.
 

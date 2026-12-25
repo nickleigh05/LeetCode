@@ -34,6 +34,13 @@ head = [1,2],       n = 2  →  [2]      (removing the head)
 
 So the real task: **find the node `n+1` from the end**, in one pass.
 
+🤔 **Before you open the next section:** you don't know the length until you reach the end. How could a second pointer already be in the right place at the moment the first one falls off?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The idea: a fixed gap between two pointers.** If `fast` is exactly `k` nodes ahead of `slow`, and you advance both in lockstep until `fast` falls off the end, then `slow` is left exactly `k` nodes from the end. The gap never changes — you're using the distance between two pointers as a ruler.
 
 ```
@@ -52,12 +59,7 @@ advance both until fast is None:
 slow.next is [4] — the 2nd from the end. Remove it.
 ```
 
-🤔 **Before you open the next section:** removing the head means there's no previous node to fix. What single trick from [problem 21](21-merge-two-sorted-lists.md) makes that stop being a special case?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** removing the head means there's no previous node to fix. What single trick from [problem 21](21-merge-two-sorted-lists.md) makes that stop being a special case?
 
 | Approach | How it works | Passes | Space | Verdict |
 |---|---|---|---|---|

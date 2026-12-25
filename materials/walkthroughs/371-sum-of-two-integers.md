@@ -39,6 +39,13 @@ Think about how addition works at the bit level, one column at a time:
 | 1 | 0 | **1** | 0 |
 | 1 | 1 | 0 | **1** |
 
+🤔 **Before you open the next section:** look at the sum-bit column and the carry-out column. Which bitwise operator produces each one?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Look at the "sum bit" column: it's 1 exactly when the inputs **differ**. That's **XOR**.
 
 Look at the "carry out" column: it's 1 exactly when **both** inputs are 1. That's **AND** — and the carry belongs in the *next* column up, so shift it left by one.
@@ -65,12 +72,7 @@ This is precisely how a hardware **ripple-carry adder** works — you're impleme
 
 The fix is to **simulate fixed width with a mask**, then convert the result back to a signed Python integer at the end.
 
-🤔 **Before you open the next section:** the final step is `a = ~(a ^ mask)` when `a` exceeds `0x7FFFFFFF`. What is that expression doing, and why is `0x7FFFFFFF` the threshold?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the final step is `a = ~(a ^ mask)` when `a` exceeds `0x7FFFFFFF`. What is that expression doing, and why is `0x7FFFFFFF` the threshold?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -90,7 +92,7 @@ The fix is to **simulate fixed width with a mask**, then convert the result back
 - **`mask = 0xFFFFFFFF`** is 32 ones. ANDing with it keeps only the low 32 bits, **discarding anything that shifted above** — exactly what a hardware register does automatically.
 - **`while b & mask:`** tests whether any carry remains *within* the 32-bit window. Without the mask, a negative number's infinite leading 1s would keep the condition true forever.
 
-**The final conversion** — the answer to section 1's question:
+**The final conversion** — the answer to the question above:
 
 After the loop, `a` holds a 32-bit pattern as a *non-negative* Python integer, somewhere in `0 .. 0xFFFFFFFF`. But in 32-bit two's complement, patterns above `0x7FFFFFFF` (which is 2³¹ − 1, the largest positive) represent **negative** numbers. So:
 

@@ -39,6 +39,13 @@ Copying `next` alone would be easy — walk the list, create each node, link as 
 
 **Why:** suppose you're copying node 0, whose `random` points at node 3. Node 3's copy doesn't exist yet. You could create it on demand — but then when you reach node 3 in the normal traversal you'd need to know you already made it, or you'd create a duplicate.
 
+🤔 **Before you open the next section:** to set a copied `random` pointer, you need the *copy* of some node. How could you look that copy up, even if you haven't walked that far yet?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Turn that into the actual requirement: you need a way to ask
 
 > **"Given an original node, what is its copy?"**
@@ -49,12 +56,7 @@ That's a **lookup from original → copy**. Which is a hash map.
 
 And once you frame it that way, the fix falls out: **create all the nodes first, then wire all the pointers.** In the second pass every copy already exists, so every lookup succeeds.
 
-🤔 **Before you open the next section:** if you did it in a single pass, what would go wrong when a `random` pointer aims at a node further down the list?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if you did it in a single pass, what would go wrong when a `random` pointer aims at a node further down the list?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

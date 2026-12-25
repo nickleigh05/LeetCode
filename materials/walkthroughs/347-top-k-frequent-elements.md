@@ -29,14 +29,16 @@ nums = [1],           k = 1  →  [1]
 | "**better than O(n log n)**?" | The problem is pointing straight at the sort and telling you to beat it. That's the actual challenge |
 | n up to 10⁵ | Counting is trivially fine; the question is entirely about the ranking step |
 
-The part worth staring at: after counting, **what values can a frequency take?** With n elements, any frequency is an integer between 1 and n. That's a small, bounded, integer range — and whenever you're sorting *bounded integers*, the O(n log n) barrier doesn't apply, because that barrier only holds for comparison-based sorting.
-
-🤔 **Before you open the next section:** if you must rank items by a value that's guaranteed to be an integer between 1 and n, how could you order them **without ever comparing two items**?
+🤔 **Before you open the next section:** after counting, what are the smallest and largest values a frequency can possibly have? Does that range suggest a way to rank without a comparison sort?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The part worth staring at: after counting, **what values can a frequency take?** With n elements, any frequency is an integer between 1 and n. That's a small, bounded, integer range — and whenever you're sorting *bounded integers*, the O(n log n) barrier doesn't apply, because that barrier only holds for comparison-based sorting.
+
+🤔 **Before you read on:** if you must rank items by a value that's guaranteed to be an integer between 1 and n, how could you order them **without ever comparing two items**?
 
 Counting is settled — a [hash map](../data-structures/hashmap.md), same as [Valid Anagram](242-valid-anagram.md). **The real decision is how to extract the top k from those counts.**
 

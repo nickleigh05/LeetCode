@@ -31,16 +31,16 @@ nums = [-1,1,0,-3,3] →  [0,0,9,0,0]
 | the example contains a **0** | Deliberate. Test whatever you design against zeros — and note two zeros makes *every* answer 0 |
 | n ≥ 2 | No single-element edge case to worry about |
 
-The reframe: `answer[i] = (product of everything before i) × (product of everything after i)`.
-
-Those are the **prefix product** and the **suffix product**. And the crucial observation — the one that makes it O(n) — is that consecutive prefixes are related: the prefix at `i+1` is just the prefix at `i` times `nums[i]`. So a running variable computes all n of them in **one pass**, no recomputation.
-
 🤔 **Before you open the next section:** you need a left-product and a right-product at every index. How many passes over the array does that actually take, and do you need to store both?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The reframe: `answer[i] = (product of everything before i) × (product of everything after i)`.
+
+Those are the **prefix product** and the **suffix product**. And the crucial observation — the one that makes it O(n) — is that consecutive prefixes are related: the prefix at `i+1` is just the prefix at `i` times `nums[i]`. So a running variable computes all n of them in **one pass**, no recomputation.
 
 | Approach | How it works | Time | Extra space | Verdict |
 |---|---|---|---|---|

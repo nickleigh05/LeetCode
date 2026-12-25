@@ -2,7 +2,7 @@
 
 The Design Ladder works like the DSA practice sets: attempt first, then peek. Work the design on paper against the [framework template](../appendix/templates/system-design/template.md) for a full 45 minutes before opening any step below — the struggle *is* the practice.
 
-[← Back to the lesson](../system-design/05-queues-streams.md)
+[← Back to the lesson](../system-design/05-queues-streams.md) · [🗺 System Design](../system-design/roadmap.md)
 
 ---
 
@@ -69,10 +69,10 @@ The numbers just decided the shape: a dedicated fleet sized by connections (not 
 ```
  sender ══ws══► ┌───────────┐     ┌─────────────────┐
                 │ Gateway A │ ──► │  Chat service    │
-                └───────────┘     │ 1 persist msg    │──► ┌─────────────┐
-                                  │ 2 assign seq     │    │ Message DB  │
- ┌──────────────────────┐         │ 3 ack sender     │    │ (wide-col,  │
- │ Session registry     │ ◄─────► │ 4 fan out        │    │ by conv_id) │
+                └───────────┘     │ 1 seq + persist  │──► ┌─────────────┐
+                                  │ 2 ack sender     │    │ Message DB  │
+ ┌──────────────────────┐         │ 3 fan out        │    │ (wide-col,  │
+ │ Session registry     │ ◄─────► │                  │    │ by conv_id) │
  │ user → gateway addr  │         └────────┬─────────┘    └─────────────┘
  └──────────────────────┘                  │lookup
                                   online? ─┴─ offline?
@@ -86,8 +86,8 @@ The numbers just decided the shape: a dedicated fleet sized by connections (not 
 
 **The send flow — order matters and interviewers check it:**
 1. Sender's frame arrives at Gateway A → chat service.
-2. **Persist first.** The message hits the DB before anything else — a crash after this point loses nothing.
-3. Assign the conversation's next **sequence number** and ack the sender (checkmark ✓).
+2. **Number it, then persist.** Assign the conversation's next **sequence number** and write the message to the DB. The number comes first because it's part of the row's key. A crash after this write loses nothing.
+3. Ack the sender (checkmark ✓), only once that write is durable.
 4. Fan out: registry lookup per recipient → online: forward to their gateway, which pushes down the socket → offline: append to their per-user offline queue, drained on next connect (plus a push notification via the [notification system](05-notification-system.md) you already designed).
 
 **Ordering:** wall-clock timestamps can't order messages — clocks skew across servers and two messages can tie. A **per-conversation sequence number** (atomic counter, natural because a conversation's messages serialize through its handler/partition) gives every participant the same total order, gives clients gap-detection ("I have 5093, received 5095 — fetch 5094"), and doubles as the history-pagination cursor.

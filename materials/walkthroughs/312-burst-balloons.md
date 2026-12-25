@@ -42,6 +42,13 @@ The thing that makes this Hard is in row 3. Every DP so far in this unit has had
 
 Try the obvious framing and watch it fail. "Which balloon do I burst **first**?" Say you burst `i` first. Now the problem splits into the balloons left of `i` and the balloons right of `i` — except it doesn't, because those two groups are now **adjacent to each other**. A later burst on the left can score using a balloon from the right. **The subproblems are entangled, so there's no recurrence.**
 
+🤔 **Before you open the next section:** asking which balloon to burst *first* tangles the two halves together. What could you ask instead, so that the left and right sides never affect each other?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Now reverse the question — and this single inversion is the entire problem:
 
 > **Which balloon do I burst *last*?**
@@ -60,12 +67,7 @@ coins(left, right) = max over i strictly between them of
 
 where `left` and `right` are the **surviving boundary balloons**, not part of the range being burst.
 
-🤔 **Before you open the next section:** why does the "burst first" framing fail while "burst last" works? Say precisely what each one guarantees about the two halves — the difference is one word.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why does the "burst first" framing fail while "burst last" works? Say precisely what each one guarantees about the two halves — the difference is one word.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -77,7 +79,7 @@ where `left` and `right` are the **surviving boundary balloons**, not part of th
 
 **The decision:** **interval DP over `(left, right)` boundaries, choosing which balloon bursts last.**
 
-**The first-vs-last distinction, stated precisely** — this is the answer to section 1's question, and the one thing to be able to articulate:
+**The first-vs-last distinction, stated precisely** — this is the answer to the question above, and the one thing to be able to articulate:
 
 - **"Burst `i` first"** guarantees only that `i` is gone before everything else. Afterwards the left and right groups are adjacent, and later bursts can pair a left balloon with a right one. **The halves are not independent.**
 - **"Burst `i` last"** guarantees that `i` is still standing during *every* other burst in the range. It's a wall. No burst on the left can ever see past it, and no burst on the right can either. **The halves are independent** — which is exactly the *optimal substructure* a DP requires.

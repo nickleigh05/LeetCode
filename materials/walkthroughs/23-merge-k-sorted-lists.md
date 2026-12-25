@@ -38,14 +38,16 @@ The only question is **how fast you can find that minimum**, and how cheaply you
 - Scan all k heads each time → O(k) per node → **O(N·k)** total. At k = 10⁴, dead.
 - You need the minimum in better than linear time, with cheap updates.
 
-**That is exactly what a [min-heap](../data-structures/heap.md) is for**: O(1) to peek the minimum, O(log k) to remove it, O(log k) to insert the replacement.
-
-🤔 **Before you open the next section:** the heap only ever needs to hold *one node per list* — never all N. Why is that enough?
+🤔 **Before you open the next section:** which data structure hands you the minimum cheaply, and also lets you add and remove items cheaply?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+**That is exactly what a [min-heap](../data-structures/heap.md) is for**: O(1) to peek the minimum, O(log k) to remove it, O(log k) to insert the replacement.
+
+🤔 **Before you read on:** the heap only ever needs to hold *one node per list* — never all N. Why is that enough?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

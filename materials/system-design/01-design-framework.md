@@ -2,7 +2,7 @@
 
 *Four steps, forty-five minutes — the procedure that turns "design Twitter" from a panic into a plan.*
 
-[← Prev](00f-foundations-drills.md) · [Next →](02-caching.md)
+[← Prev](00f-foundations-drills.md) · [🗺 System Design](roadmap.md) · [Next →](02-caching.md)
 
 ---
 
@@ -79,6 +79,7 @@ POST /follow             {followee_id}    → 200
 
 **Key Properties:**
 - **Every box gets a sentence.** "Cache, because reads outnumber writes 50:1." If you can't attach the sentence, erase the box.
+- **Sketch the data model.** Two or three main tables or key shapes, plus the key each main read looks up by. It comes after the API and before you argue about engines.
 - **Breadth before depth.** Cover every functional requirement shallowly before going deep anywhere — depth is Step 4's job, and diving early is how candidates run out of clock with half a system on the board.
 - **End with an offer:** "That's the high level — where would you like to go deeper?" You've just handed the interviewer a menu instead of waiting for an ambush.
 
@@ -145,4 +146,4 @@ This lesson's exercise is *every* design on the ladder — the framework is the 
 
 **Up next:** [Caching](02-caching.md) — the highest-leverage box you'll draw in Step 3, and the first deep dive most interviewers reach for.
 
-[← Prev](00f-foundations-drills.md) · [Next →](02-caching.md)
+[← Prev](00f-foundations-drills.md) · [🗺 System Design](roadmap.md) · [Next →](02-caching.md)

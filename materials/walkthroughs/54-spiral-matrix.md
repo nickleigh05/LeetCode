@@ -36,6 +36,13 @@ Given an `m × n` `matrix`, return **all its elements in spiral order** — star
 
 The instinct is to simulate a walker: track a position and a direction, step forward, turn right when you hit a wall or a visited cell, and keep a `visited` grid. That works — but it needs O(m·n) extra space for the visited markers, and turning logic that's fiddly to get right.
 
+🤔 **Before you open the next section:** after you've walked the top row, what shape is the part you haven't visited? How little would you need to remember to describe it?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The cleaner model is to stop thinking about a walker and think about four shrinking walls.**
 
 Keep `top`, `bottom`, `left`, `right` — the boundaries of the *unvisited rectangle*. Then one full loop of the spiral is four passes:
@@ -51,12 +58,7 @@ After those four passes the unvisited region is a strictly smaller rectangle, an
 
 The subtlety — and it's where nearly all bugs in this problem live — is that after passes 1 and 2, the rectangle may have already collapsed. If only one row remained, pass 1 consumed it and pass 3 would walk it **again backwards**. So passes 3 and 4 each need a guard.
 
-🤔 **Before you open the next section:** passes 3 and 4 have `if` guards but passes 1 and 2 don't. Why is the asymmetry correct rather than an oversight?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** passes 3 and 4 have `if` guards but passes 1 and 2 don't. Why is the asymmetry correct rather than an oversight?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -71,7 +73,7 @@ The subtlety — and it's where nearly all bugs in this problem live — is that
 
 **That's the reusable idea: when a traversal has geometric structure, encode it in bounds rather than in visited state.** Same instinct as [Jump Game](55-jump-game.md), where reachability was an interval describable by one number instead of a set.
 
-**Why the guards are asymmetric** — the answer to section 1's question, and the crux of the problem.
+**Why the guards are asymmetric** — the answer to the question above, and the crux of the problem.
 
 At the top of each loop iteration, the `while` condition has just confirmed `top <= bottom` and `left <= right`, so **passes 1 and 2 are guaranteed to have a valid row and column to walk.** No guard needed.
 

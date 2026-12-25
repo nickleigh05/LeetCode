@@ -40,6 +40,13 @@ getNewsFeed(1)   →  [5]
 | a user follows themselves implicitly | Their own tweets always appear; handle it without a special case |
 | up to 3·10⁴ calls | Feed construction should not scan every tweet ever posted |
 
+🤔 **Before you open the next section:** each user's own tweets are already in time order. Which problem have you solved that combines several sorted lists, and when could you stop early?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The key structural observation.** Each user's tweets are stored in the order they were posted, so **each user's list is already sorted by time** (newest at the end).
 
 Building a feed means merging several sorted lists and taking the first 10 — which is **exactly [Merge k Sorted Lists](23-merge-k-sorted-lists.md)**, with users in place of linked lists.
@@ -52,12 +59,7 @@ And you already know the tool for that: a **heap holding one candidate per list*
 
 ⚠️ And a Python wrinkle: `heapq` is a min-heap, but you want the **newest** (largest timestamp) first. This solution handles it by making time count **downward** — so newer tweets have *smaller* numbers and the min-heap surfaces them naturally.
 
-🤔 **Before you open the next section:** when you pop the newest tweet from some user, which tweet should replace it in the heap — and how do you know where to find it?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** when you pop the newest tweet from some user, which tweet should replace it in the heap — and how do you know where to find it?
 
 | Approach | `getNewsFeed` | Verdict |
 |---|---|---|

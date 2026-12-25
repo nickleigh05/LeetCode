@@ -41,6 +41,13 @@ So the day index alone doesn't describe your situation. Standing on day `i`, wha
 - **Holding** → you can *sell* (collect `prices[i]`, then skip a day) or *do nothing*.
 - **Not holding** → you can *buy* (pay `prices[i]`) or *do nothing*.
 
+🤔 **Before you open the next section:** which two facts fully describe your position at the start of a day? And how would you express "skip a day" after a sale?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 That gives the state: **`(day, holding)`** — a day index and a boolean. Two dimensions, which is what puts this problem in Unit 14 even though the second dimension has only two values.
 
 And the transitions:
@@ -55,12 +62,7 @@ not holding:  max( dfs(i+1, False),             ← keep waiting
 
 The cooldown is that single `i+2`. Selling jumps **two** days forward instead of one — the skipped day is the cooldown, and it's expressed as an index jump rather than a third state.
 
-🤔 **Before you open the next section:** why is *buying* recorded as a negative number rather than tracked separately as a cost to subtract later? What does it let you avoid storing in the state?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why is *buying* recorded as a negative number rather than tracked separately as a cost to subtract later? What does it let you avoid storing in the state?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -76,7 +78,7 @@ The cooldown is that single `i+2`. Selling jumps **two** days forward instead of
 
 **Why the state needs two dimensions.** The day index alone doesn't tell you what your legal moves are — you also need to know whether you're holding. Note this is *not* the same as needing a third "in cooldown" state: because a sell jumps directly to `i+2`, the cooldown day is skipped rather than represented. That's a genuine simplification, and it's worth calling out, since many write-ups use a three-state machine (hold / sold / rest). Both are correct; the two-state-plus-index-jump version has fewer moving parts.
 
-**Why negative numbers for buying** (section 1's question). Recording a buy as `-prices[i]` means the running value is always **net profit so far** — one number that already accounts for the purchase. The alternative, remembering the purchase price so you can subtract it at sale time, would require **carrying that price in the state**, turning it into `(day, holding, buy_price)` and blowing up the state space. **Folding the cost in immediately keeps the state small**, and that's the trick worth internalizing.
+**Why negative numbers for buying** (the question above). Recording a buy as `-prices[i]` means the running value is always **net profit so far** — one number that already accounts for the purchase. The alternative, remembering the purchase price so you can subtract it at sale time, would require **carrying that price in the state**, turning it into `(day, holding, buy_price)` and blowing up the state space. **Folding the cost in immediately keeps the state small**, and that's the trick worth internalizing.
 
 **Why top-down here rather than bottom-up?** The recursion mirrors the decision structure exactly — at each day, list your options and take the max — so it reads like the problem statement. The bottom-up version is leaner (O(1) space) but requires reindexing the recurrence to run forwards, which is easy to get wrong under pressure. **Write the memoized version, then say you could roll it into O(1) space.** With n ≤ 5000, recursion depth is a real consideration though — see section 5.
 

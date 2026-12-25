@@ -33,6 +33,13 @@ nums = [0]           →  true     already at the last index
 
 Start with the honest brute force: from each index, try every jump length, recurse. That's exponential. Memoizing on the index gives O(n²) — for each of n positions, scan up to n destinations. Both work; both are more than this problem needs.
 
+🤔 **Before you open the next section:** you don't need the path, only whether the end is reachable. If you can reach index 7, which other indices can you definitely reach too?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The reframing that collapses it: **you don't care about paths at all.**
 
 Ask instead — *what is the farthest index I could possibly be at, given everything I've seen so far?* Call it `farthest`. Then:
@@ -47,12 +54,7 @@ The key realization is that **reachability is an interval, not a set.** If you c
 
 That's why one variable suffices and why no path bookkeeping is needed.
 
-🤔 **Before you open the next section:** why is it safe to take `max(farthest, i + nums[i])` at *every* index, rather than deciding which index to actually jump from? What would you lose by committing to a specific jump?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why is it safe to take `max(farthest, i + nums[i])` at *every* index, rather than deciding which index to actually jump from? What would you lose by committing to a specific jump?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -64,7 +66,7 @@ That's why one variable suffices and why no path bookkeeping is needed.
 
 **The decision:** the **forward greedy frontier** — one pass, one variable.
 
-**Why the greedy is safe** — the answer to section 1's question, and the thing to be able to argue. At index `i` you are *not* committing to a jump. You're recording a **fact**: the reach from `i` is `i + nums[i]`, and since reachability is an interval, the union of all reaches seen so far is just their maximum. **Taking the max at every index loses nothing, because you never had to choose.** There's no scenario where jumping from an earlier index gets you *farther* than the best `i + nums[i]` you've recorded — that's exactly what the max is over.
+**Why the greedy is safe** — the answer to the question above, and the thing to be able to argue. At index `i` you are *not* committing to a jump. You're recording a **fact**: the reach from `i` is `i + nums[i]`, and since reachability is an interval, the union of all reaches seen so far is just their maximum. **Taking the max at every index loses nothing, because you never had to choose.** There's no scenario where jumping from an earlier index gets you *farther* than the best `i + nums[i]` you've recorded — that's exactly what the max is over.
 
 Contrast a greedy that *does* commit, like "always jump the maximum distance." That one is wrong: `[2,3,1,1,4]` — jumping 2 from index 0 lands on index 2 (value 1), then index 3 (value 1), then index 4. It happens to work here, but the strategy can skip over a high-value cell. **The frontier greedy avoids the trap by never committing to a landing spot at all.**
 

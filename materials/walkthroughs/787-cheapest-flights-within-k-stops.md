@@ -39,16 +39,18 @@ src = 0, dst = 2, k = 0                       →  500
 
 The whole problem is the third row. Adding a hop limit to shortest-path **breaks the greedy assumption Dijkstra's is built on**, and understanding *why* is the entire point of this problem — it's the reason it sits in Advanced Graphs rather than next to [Network Delay Time](743-network-delay-time.md).
 
-Here's the failure, concretely, using example 1 with `k = 1`. Dijkstra's from node 0 reaches node 2 most cheaply via `0 → 1 → 2` at price 200. It **finalizes** node 2 at 200 and never reconsiders it. From node 2, `dst` costs 200 more — total 400, but that route used 2 stops. It's illegal, and Dijkstra's has already thrown away the information needed to notice or recover.
-
-The deeper issue: Dijkstra's records **one number per node** — the cheapest price. But the cheapest way to reach a node isn't necessarily the best way *given a remaining hop budget*. A costlier route with fewer hops can be strictly better. **One number per node is not enough state.**
-
-🤔 **Before you open the next section:** if "cheapest at node X" isn't sufficient, what *is* the right thing to track? What extra dimension does the state need — and is there an algorithm that naturally proceeds one hop at a time?
+🤔 **Before you open the next section:** run Dijkstra's on example 1 with `k = 1`. Which price does it lock in for node 2, and why is that a problem once stops are limited?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+Here's the failure, concretely, using example 1 with `k = 1`. Dijkstra's from node 0 reaches node 2 most cheaply via `0 → 1 → 2` at price 200. It **finalizes** node 2 at 200 and never reconsiders it. From node 2, `dst` costs 200 more — total 400, but that route used 2 stops. It's illegal, and Dijkstra's has already thrown away the information needed to notice or recover.
+
+The deeper issue: Dijkstra's records **one number per node** — the cheapest price. But the cheapest way to reach a node isn't necessarily the best way *given a remaining hop budget*. A costlier route with fewer hops can be strictly better. **One number per node is not enough state.**
+
+🤔 **Before you read on:** if "cheapest at node X" isn't sufficient, what *is* the right thing to track? What extra dimension does the state need — and is there an algorithm that naturally proceeds one hop at a time?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

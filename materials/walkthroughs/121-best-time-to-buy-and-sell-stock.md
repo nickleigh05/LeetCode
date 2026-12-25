@@ -30,11 +30,7 @@ prices = [7,6,4,3,1]    →  0     (only losses — don't trade)
 | "**0** if no profit" | Not trading is allowed. Never return a negative |
 | n up to 10⁵ | O(n²) = 10¹⁰ → dead. Target **O(n)** |
 
-The trap worth naming: this is **not** `max(prices) − min(prices)`. On `[7,1,5,3,6,4]` that would be right by luck, but on `[5,1]`… actually let's use a clearer one: `[3,10,1,2]`. Max−min gives `10 − 1 = 9`, but the 10 comes *before* the 1 — you can't sell before buying. The real answer is `7`.
-
-So the reframe: walk forward, and at each day ask **"if I sold today, what's the best I could have done?"** That's today's price minus the *cheapest price seen so far*. Take the best of those over all days.
-
-And notice what that means — **the only thing you need to remember about the entire past is one number**: the minimum so far.
+The trap worth naming: this is **not** `max(prices) − min(prices)`. On `[3,10,1,2]`, max − min gives `10 − 1 = 9`, but the 10 comes *before* the 1 — you can't sell before buying. The real answer is `7`.
 
 🤔 **Before you open the next section:** if you're standing on day `i` and want the best profit from selling today, what exactly do you need to know about days `0..i-1`? How much of that history must you actually store?
 
@@ -42,6 +38,10 @@ And notice what that means — **the only thing you need to remember about the e
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+So the reframe: walk forward, and at each day ask **"if I sold today, what's the best I could have done?"** That's today's price minus the *cheapest price seen so far*. Take the best of those over all days.
+
+And notice what that means — **the only thing you need to remember about the entire past is one number**: the minimum so far.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

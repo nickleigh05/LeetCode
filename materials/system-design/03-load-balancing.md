@@ -2,7 +2,7 @@
 
 *Many copies of your server, one front door — and the machine that decides who answers the doorbell.*
 
-[← Prev](02-caching.md) · [Next →](04-databases-at-scale.md)
+[← Prev](02-caching.md) · [🗺 System Design](roadmap.md) · [Next →](04-databases-at-scale.md)
 
 ---
 
@@ -150,4 +150,4 @@ The stateless fleet carries the read path in [**Design a News Feed →**](../sd-
 
 **Up next:** [SQL vs NoSQL & Indexing](04-databases-at-scale.md) — the fleet scaled sideways; now the box behind it, where the data actually lives, and the choice interviewers love to probe.
 
-[← Prev](02-caching.md) · [Next →](04-databases-at-scale.md)
+[← Prev](02-caching.md) · [🗺 System Design](roadmap.md) · [Next →](04-databases-at-scale.md)

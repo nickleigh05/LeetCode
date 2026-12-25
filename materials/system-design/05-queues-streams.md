@@ -2,7 +2,7 @@
 
 *Not everything has to happen now — the box that turns "do it" into "promise it's done."*
 
-[← Prev](04-databases-at-scale.md) · [Next →](06-first-designs.md)
+[← Prev](04-databases-at-scale.md) · [🗺 System Design](roadmap.md) · [Next →](06-first-designs.md)
 
 ---
 
@@ -88,7 +88,7 @@ Every design has work that doesn't belong on the request path: sending the email
 - **Exponential backoff with jitter** — wait 1s, 2s, 4s, 8s between attempts, each ± random noise. Immediate retries hammer a struggling downstream exactly when it can least afford it; jitter stops thousands of failed messages retrying in one synchronized wave (the same herd logic as [jittered TTLs](02-caching.md)).
 - **Cap the attempts, then dead-letter** — after N failures, move the message to a **dead-letter queue (DLQ)**: a side queue for messages that will never succeed on their own (malformed payload, deleted user). Without a DLQ, one **poison message** retries forever, clogging a worker and burying the alert in noise. The DLQ gets monitoring and a human.
 
-**Use when:** every consumer you draw. "Retries with exponential backoff and jitter, three attempts, then the DLQ" is one sentence and covers the whole failure path.
+**Use when:** every consumer you draw. "Retries with exponential backoff and jitter, four attempts, then the DLQ" is one sentence and covers the whole failure path.
 
 ### Delivery Semantics — At-Least-Once & Idempotency
 
@@ -147,4 +147,4 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 
 **Up next:** [Putting It Together — Your First Design](06-first-designs.md) — lessons 01–05 are the toolkit; now watch one full design run start to finish, then climb the ladder yourself.
 
-[← Prev](04-databases-at-scale.md) · [Next →](06-first-designs.md)
+[← Prev](04-databases-at-scale.md) · [🗺 System Design](roadmap.md) · [Next →](06-first-designs.md)

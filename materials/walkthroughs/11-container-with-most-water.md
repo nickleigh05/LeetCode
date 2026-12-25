@@ -41,16 +41,18 @@ Water spills over the **shorter** wall, so the shorter line alone determines the
 | n up to 10⁵ | O(n²) = 10¹⁰ → dead. You need **O(n)** or O(n log n) |
 | heights can be **0** | A zero-height line gives zero area. No crash, just useless |
 
-Now think about where to start. **Width is maximized at the two extreme ends** — that's the widest container possible. Any other pair is narrower, so it can only win by being *taller*.
-
-That reframes the search: begin at maximum width, then look for the height gains that justify giving width up.
-
-🤔 **Before you open the next section:** starting at both ends, you must move one pointer inward — which loses width. If you move the **taller** line's pointer, can the area ever improve? Work through why not.
+🤔 **Before you open the next section:** which pair of lines gives the greatest possible width? If you gave up some of that width, what would have to be true for the area to still improve?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+Now think about where to start. **Width is maximized at the two extreme ends** — that's the widest container possible. Any other pair is narrower, so it can only win by being *taller*.
+
+That reframes the search: begin at maximum width, then look for the height gains that justify giving width up.
+
+🤔 **Before you read on:** starting at both ends, you must move one pointer inward — which loses width. If you move the **taller** line's pointer, can the area ever improve? Work through why not.
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

@@ -31,6 +31,13 @@ nums1 = [1,2], nums2 = [3,4]   →  2.5      (merged: [1,2,3,4] → (2+3)/2)
 | "**O(log(m+n))**" | ⚠️ Rules out merging, which is O(m+n). And log of a *sum* means you binary search one of them |
 | either array can be **empty** | `m` or `n` can be 0 — the code must survive that |
 
+🤔 **Before you open the next section:** suppose you decide how many elements of the first array belong in the left half. How many must then come from the second array, and how would you know the split is right?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Start from what the median actually is.** Forget medians as "the middle value" and think of it as a **partition**:
 
 > Split the combined data into a **left half** and a **right half** of equal size, such that *every element on the left is ≤ every element on the right*. The median lives at that boundary.
@@ -57,12 +64,7 @@ valid  ⟺  a_left <= b_right   AND   b_left <= a_right
 
 Within each array, left ≤ right is automatic (they're sorted). Only the cross-comparisons can fail.
 
-🤔 **Before you open the next section:** if `a_left > b_right`, you took too many elements from A. Should `i` go up or down — and does that suggest a search strategy?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if `a_left > b_right`, you took too many elements from A. Should `i` go up or down — and does that suggest a search strategy?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

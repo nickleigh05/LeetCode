@@ -39,6 +39,13 @@ s = "a"    →  [["a"]]
                      both      first    second    none
 ```
 
+🤔 **Before you open the next section:** you're standing at position `start`. What are you deciding there, and which options can you reject straight away?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **But cast recursively it's simpler still.** Standing at position `start`, the only decision is *"where does the next piece end?"* Try every possible end, and if that piece is a palindrome, recurse from there:
 
 ```
@@ -56,12 +63,7 @@ s = "a"    →  [["a"]]
 
 **The structural difference from the earlier problems.** [Subsets](78-subsets.md) chose *which elements* to take; here you choose *where to cut*. But the skeleton is identical — the "choice" is just a substring length instead of an element.
 
-🤔 **Before you open the next section:** the recursion advances by the length of the piece just taken. What does `start` reaching the end of the string tell you?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the recursion advances by the length of the piece just taken. What does `start` reaching the end of the string tell you?
 
 | Approach | How it works | Verdict |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 *One full design, narrated start to finish — then the ladder is yours.*
 
-[← Prev](05-queues-streams.md) · [Next →](07-replication.md)
+[← Prev](05-queues-streams.md) · [🗺 System Design](roadmap.md) · [Next →](07-replication.md)
 
 ---
 
@@ -98,4 +98,4 @@ First rung: [**Design a URL Shortener →**](../sd-practice/01-url-shortener.md)
 
 **Up next:** [Replication](07-replication.md) — the Mastery Track begins: what happens when one database isn't enough, and the copies you make to survive losing it.
 
-[← Prev](05-queues-streams.md) · [Next →](07-replication.md)
+[← Prev](05-queues-streams.md) · [🗺 System Design](roadmap.md) · [Next →](07-replication.md)

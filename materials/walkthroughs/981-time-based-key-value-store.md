@@ -38,6 +38,13 @@ get("foo", 5)   →  "bar2"
 | return `""` if none | A defined not-found result |
 | up to 2·10⁵ calls | O(n) per `get` would be 4·10¹⁰ overall. Need **O(log n)** |
 
+🤔 **Before you open the next section:** every `get` is really two lookups. What are they, and how does the strictly increasing guarantee help with the second one?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Two independent lookups are happening, and separating them is the key design move:
 
 1. **Which key?** → a hash map, O(1).
@@ -47,12 +54,7 @@ The second is a **predecessor query**: not "find this exact value" but "find the
 
 **Why the increasing-timestamps guarantee matters so much.** Without it, each `set` would need an O(n) insertion to keep the list sorted, or you'd sort on every `get`. With it, `set` is a plain O(1) append and the list is sorted for free. **Always look for a constraint like this — it's the difference between an easy solution and a hard one.**
 
-🤔 **Before you open the next section:** if the target timestamp doesn't exist exactly, standard binary search returns "not found". How do you get it to return the *closest earlier* entry instead?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if the target timestamp doesn't exist exactly, standard binary search returns "not found". How do you get it to return the *closest earlier* entry instead?
 
 | Approach | `set` | `get` | Verdict |
 |---|---|---|---|

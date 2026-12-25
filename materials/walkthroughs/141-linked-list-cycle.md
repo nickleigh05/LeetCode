@@ -36,6 +36,13 @@ head = [1],   no cycle                        →  false
 
 **The obvious solution first.** Walk the list, storing each node in a [hash set](../data-structures/hashset.md). If you meet a node already in the set, there's a cycle; if you reach `None`, there isn't. O(n) time, **O(n) space** — and the follow-up specifically asks you to beat that.
 
+🤔 **Before you open the next section:** imagine two people walking along the list instead of one. What could differ between them so that a loop gives itself away?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **So how do you detect a loop with no memory?** Think about a running track. Two runners start together, one twice as fast. On a straight track the fast one finishes and leaves. On a **circular** track the fast one laps the slow one and they meet again — inevitably.
 
 That's Floyd's cycle detection, the "tortoise and hare":
@@ -45,12 +52,7 @@ That's Floyd's cycle detection, the "tortoise and hare":
 
 **Why they must meet, not jump past each other.** Once both are inside the cycle, the gap between them shrinks by exactly **1** every step (fast moves 2, slow moves 1). A quantity decreasing by exactly 1 must hit 0 — it can't skip over. That's the proof, and it's the thing to be able to state.
 
-🤔 **Before you open the next section:** if `fast` moved **three** steps per iteration instead of two, would they still be guaranteed to meet?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if `fast` moved **three** steps per iteration instead of two, would they still be guaranteed to meet?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

@@ -31,8 +31,15 @@ nums = [3,3,3,3,3]    →  3
 | "**without modifying** the array" | ⚠️ Rules out sorting, and rules out the classic index-marking trick |
 | "**constant extra space**" | ⚠️ Rules out a hash set. Together these two constraints are the whole problem |
 | "exactly one repeated number" | But it "may be repeated **more than once**" — `[3,3,3,3,3]` is legal |
-| values in `[1, n]`, **never 0** | ⚠️ Quietly essential. Index 0 is never a pointer *target*, so it can't be inside a cycle |
+| values in `[1, n]`, **never 0** | ⚠️ Quietly essential. Ask yourself why the range starts at 1 and not at 0 |
 | n up to 10⁵ | O(n) or O(n log n); O(n²) is dead |
+
+🤔 **Before you open the next section:** every value is between 1 and n, so every value is also a valid index. What happens if you start at index 0 and keep jumping to the index you just read?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 Take away sorting and hashing and there's nothing obvious left. The unlock is a **reframe**:
 
@@ -57,12 +64,7 @@ index:  0 1 2 3 4
 
 Now the problem reads: *find where a cycle begins in a linked list* — with no linked list anywhere in sight. That's [Floyd's algorithm](../algorithms/floyd-cycle-detection.md), from [problem 141](141-linked-list-cycle.md).
 
-🤔 **Before you open the next section:** why does having two indices point to the same place guarantee a loop, rather than just a fork?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why does having two indices point to the same place guarantee a loop, rather than just a fork?
 
 | Approach | How it works | Time | Space | Modifies? | Verdict |
 |---|---|---|---|---|---|

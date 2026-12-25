@@ -2,7 +2,7 @@
 
 *When the data outgrows one machine, split it by key — and split it so you can keep growing.*
 
-[← Prev](07-replication.md) · [Next →](09-consistency-consensus.md)
+[← Prev](07-replication.md) · [🗺 System Design](roadmap.md) · [Next →](09-consistency-consensus.md)
 
 ---
 
@@ -48,10 +48,10 @@
   "cyd"    91   91 % 3 = 1   "cyd"    91   91 % 4 = 3   ← moved
   "dee"    12   12 % 3 = 0   "dee"    12   12 % 4 = 0   ← stayed (luck)
 
-  Changing N remaps ~N/(N+1) of ALL keys — at N=4, ~80% move at once.
+  Going from N to N+1 nodes remaps ~N/(N+1) of ALL keys — 3 → 4 moves ~75%.
 ```
 
-**What it is:** The LeetCode instinct — bucket by `hash(key) % N` — applied to machines. It works perfectly *until N changes*. Add or lose one node and nearly every key's owner changes simultaneously: a cache goes ~80% cold in one moment (the database eats the full load — a self-inflicted [stampede](02-caching.md)), or a database reshuffles most of its bytes over the network at once.
+**What it is:** The LeetCode instinct — bucket by `hash(key) % N` — applied to machines. It works perfectly *until N changes*. Add or lose one node and nearly every key's owner changes simultaneously: a cache goes ~75% cold in one moment (the database eats the full load — a self-inflicted [stampede](02-caching.md)), or a database reshuffles most of its bytes over the network at once.
 
 **Key Properties:**
 - The problem isn't hashing — it's that **`% N` couples every key's placement to the cluster size**.
@@ -81,7 +81,7 @@
 **Key Properties:**
 - **Only neighbors are affected by membership changes** — the property the whole design exists for.
 - Plain consistent hashing has two flaws: random node positions make **uneven arcs**, and a dying node dumps its whole arc on *one* neighbor. **Virtual nodes** fix both — each physical machine appears at ~100–200 points on the ring, so arcs average out and a dead node's load scatters across everyone.
-- This is how Cassandra, DynamoDB, and every serious distributed cache place data. Saying "consistent hashing with virtual nodes" — and *why* — is the expected answer to "how do keys map to nodes?"
+- This is how Cassandra, DynamoDB, and Memcached clients place data. Redis Cluster uses a close relative: a fixed 16,384 hash slots, with slots moved between nodes when the cluster changes. Saying "consistent hashing with virtual nodes" — and *why* — is the expected answer to "how do keys map to nodes?"
 
 **Use when:** Any partitioned system where nodes join and leave — which is all of them. It's *the* named algorithm of system design interviews; know it the way you know binary search.
 
@@ -148,4 +148,4 @@ Partitioning is the centerpiece of [**Design a Distributed Cache →**](../sd-pr
 
 **Up next:** [Consistency Models & Consensus](09-consistency-consensus.md) — you've copied data and split data; now the hard question: what are readers *promised*, and how do machines agree on anything?
 
-[← Prev](07-replication.md) · [Next →](09-consistency-consensus.md)
+[← Prev](07-replication.md) · [🗺 System Design](roadmap.md) · [Next →](09-consistency-consensus.md)

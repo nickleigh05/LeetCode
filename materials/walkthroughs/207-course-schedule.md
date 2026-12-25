@@ -39,9 +39,16 @@ Conversely, **if there's no cycle, a valid order always exists**: at every momen
 
 So the question reduces exactly to: **does this directed graph contain a cycle?**
 
-A directed graph with no cycles is a **DAG** (directed acyclic graph), and ordering its nodes so every edge points forward is a **[topological sort](../algorithms/topological-sort.md)**. So an equivalent phrasing: *does a topological ordering exist?*
-
 **The edge direction is worth getting right.** `[a, b]` means "take b before a", so the dependency flows `b → a`. Reversing this is the single most common bug in the problem — and it often still produces a plausible-looking answer.
+
+🤔 **Before you open the next section:** which courses could you take on day one? Once you've taken them, what changes for the rest?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+A directed graph with no cycles is a **DAG** (directed acyclic graph), and ordering its nodes so every edge points forward is a **[topological sort](../algorithms/topological-sort.md)**. So an equivalent phrasing: *does a topological ordering exist?*
 
 **The approach that follows naturally.** Repeatedly take any course with **no unmet prerequisites**, then remove it, which may free others:
 
@@ -55,12 +62,7 @@ A directed graph with no cycles is a **DAG** (directed acyclic graph), and order
 
 **Counting how many you managed to take is the cycle test** — if it's fewer than `numCourses`, the remainder are stuck in a cycle.
 
-🤔 **Before you open the next section:** what should you track per course so that "no unmet prerequisites" is an O(1) check rather than a scan?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what should you track per course so that "no unmet prerequisites" is an O(1) check rather than a scan?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

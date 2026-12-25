@@ -36,6 +36,13 @@ s1 = "", s2 = "", s3 = ""                       →  true
 
 There's a length check hiding in plain sight: **if `len(s1) + len(s2) != len(s3)`, it's immediately false.** Every character of `s3` must come from exactly one of the two, so the totals have to match. Free rejection, and it also makes the main logic safe.
 
+🤔 **Before you open the next section:** greedy would say "whenever `s1[i]` matches, take it." Try that on `s1 = "a"`, `s2 = "ab"`, `s3 = "aab"` — and then think about what happens when *both* strings offer the same character.
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Now the crucial observation, and it's the one that makes the whole thing work. Suppose you've consumed `i` characters from `s1` and `j` from `s2`. How many characters of `s3` have you built?
 
 **Exactly `i + j`.** Always. Every character you take from either string appends one to `s3`.
@@ -48,13 +55,6 @@ From state `(i, j)`, trying to produce `s3[i+j]`:
 - **Take from `s2`** — legal if `s2[j] == s3[i+j]`, then continue from `(i, j+1)`.
 
 Either working is enough.
-
-🤔 **Before you open the next section:** greedy would say "whenever `s1[i]` matches, take it." Try that on `s1 = "a"`, `s2 = "ab"`, `s3 = "aab"` — and then think about what happens when *both* strings offer the same character.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@ Both ranges include their endpoint (`m` and `n`), which harmlessly recomputes `d
 **Option one: take the next character from `s1`.** Three conditions, [short-circuiting](../syntax/logical-operators.md) left to right:
 
 1. `i < m` — there *is* a character left in `s1`. This must come first; without it `s1[i]` raises `IndexError` at the boundary.
-2. `s1[i] == s3[i + j]` — it's the character `s3` needs right now. **`i + j` is the derived position in `s3`** — the observation from section 1, appearing in code.
+2. `s1[i] == s3[i + j]` — it's the character `s3` needs right now. **`i + j` is the derived position in `s3`** — the observation from section 2, appearing in code.
 3. `dp[i + 1][j]` — and the rest works out after consuming it.
 
 All three must hold for this route to be viable.

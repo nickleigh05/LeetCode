@@ -35,6 +35,13 @@ intervals = [[1,5],[5,9]]             →  1     touching at a point needs no se
 
 [Meeting Rooms](252-meeting-rooms.md) asked *"is there any overlap?"* This asks *"how many overlap at the busiest moment?"* — a count instead of a boolean, and that changes the tool.
 
+🤔 **Before you open the next section:** if you only watched a counter of rooms in use as the day went by, which moments would make it change?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The reframing that dissolves the problem:
 
 > **The answer is the maximum number of meetings in progress at any single instant.**
@@ -52,12 +59,7 @@ Sort all 2n events by time, sweep through them keeping a running count, and reco
 
 That last point is the real insight: **you never track which meeting is in which room.** You only count.
 
-🤔 **Before you open the next section:** if a meeting ends at time 5 and another starts at time 5, should the sweep process the end or the start first — and what does each choice compute?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if a meeting ends at time 5 and another starts at time 5, should the sweep process the end or the start first — and what does each choice compute?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -73,7 +75,7 @@ That last point is the real insight: **you never track which meeting is in which
 
 **Why this beats simulating rooms.** Tracking assignments means, per meeting, finding a room whose last meeting has ended — O(n) per meeting unless you keep the rooms in a heap. And the assignment is information the question never asked for. **Counting is strictly less work than scheduling.**
 
-**The tie-breaking question** — the answer to section 1's. When a meeting ends at exactly the same time another starts, processing the **end first** frees the room for reuse, giving 1 room for `[[1,5],[5,9]]`. Processing the **start first** would give 2. The problem's convention is that touching meetings can share, so **ends must win ties.**
+**The tie-breaking question** — the answer to the question above. When a meeting ends at exactly the same time another starts, processing the **end first** frees the room for reuse, giving 1 room for `[[1,5],[5,9]]`. Processing the **start first** would give 2. The problem's convention is that touching meetings can share, so **ends must win ties.**
 
 In the code below, that's enforced by the comparison `starts[start_ptr] < ends[end_ptr]`: a start only claims a room if it happens **strictly before** the earliest pending end. On a tie the condition is false, so the `else` branch fires and the room is released first. **One character — `<` rather than `<=` — encodes the entire tie-break rule.**
 

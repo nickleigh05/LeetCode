@@ -36,6 +36,13 @@ root = []   →  []
 
 **Why DFS doesn't fit.** Depth-first dives to the bottom of one branch before touching the next, so it visits `3, 9, 20, 15, 7` in an order that jumps between levels. You'd have to tag each value with its depth and regroup afterwards — possible, but working against the traversal instead of with it.
 
+🤔 **Before you open the next section:** you want to handle nodes in the order you discover them. Which structure hands items back in that order, and how would you tell where one level stops and the next starts?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Breadth-first is the natural match.** Visit all nodes at distance 0, then distance 1, then 2 — which is exactly "level by level."
 
 The mechanism is a **queue**, and the reason is the discipline:
@@ -49,12 +56,7 @@ A queue processes nodes in discovery order. Since a node's children are discover
 
 **The one genuine subtlety:** the queue mixes levels as you go (processing level 1 appends level 2 nodes behind it). So how do you know where a level ends?
 
-🤔 **Before you open the next section:** at the exact moment you start a new level, what does the queue contain — and what does its *length* tell you?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** at the exact moment you start a new level, what does the queue contain — and what does its *length* tell you?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

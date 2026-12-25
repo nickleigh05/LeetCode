@@ -31,6 +31,13 @@ nums = [2,1,1,2]      →  4      rob houses 0 and 3 — note they're NOT adjace
 
 The constraint being **local** is the fact that unlocks everything. If robbing house `i` were forbidden by something ten houses away, you'd need much more state. But it only conflicts with `i-1` — so when you're deciding about house `i`, the **only** thing about the past that matters is whether you took `i-1`.
 
+🤔 **Before you open the next section:** the greedy "rob every other house" gives 1 + 3 = 4 on `[1,2,3,1]` — correct. Try it on `[2,1,1,2]`. What does it give, and what's the real answer? What does that tell you about fixed-stride strategies?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Now the standard DP question: *stand at house `i` and ask what your options are.*
 
 - **Skip it.** Your total is whatever the best was through house `i-1`.
@@ -44,13 +51,6 @@ best(i) = max( best(i−1),                 ← skip house i
 ```
 
 Compare that to [Climbing Stairs](70-climbing-stairs.md): same two-cell window, same shape. The difference is that 70 **added** the two branches (counting every route) while this one takes the **max** (choosing the best route). Third problem in this unit, same skeleton.
-
-🤔 **Before you open the next section:** the greedy "rob every other house" gives 1 + 3 = 4 on `[1,2,3,1]` — correct. Try it on `[2,1,1,2]`. What does it give, and what's the real answer? What does that tell you about fixed-stride strategies?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

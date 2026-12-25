@@ -31,8 +31,8 @@ This problem is the **synthesis** of the two before it — it takes one rule fro
 
 | The statement says | Which really means | Comes from |
 |---|---|---|
-| "each number used **only once**" | ⚠️ Advance with `i + 1`, **not** `i` | the opposite of [Combination Sum](39-combination-sum.md) |
-| "may contain **duplicates**" | ⚠️ Skip repeated values at the same loop level | [Subsets II](90-subsets-ii.md) |
+| "each number used **only once**" | ⚠️ Once you take an element, it's gone | the opposite of [Combination Sum](39-combination-sum.md) |
+| "may contain **duplicates**" | ⚠️ Equal values can lead you to the same answer twice | [Subsets II](90-subsets-ii.md) |
 | "**unique** combinations" | Compared by contents, not by which indices produced them | [Subsets II](90-subsets-ii.md) |
 | sums to `target` | Track a shrinking remainder | [Combination Sum](39-combination-sum.md) |
 
@@ -40,7 +40,14 @@ This problem is the **synthesis** of the two before it — it takes one rule fro
 
 So with `candidates = [1,1,6]`, the combination `[1,1,6]` is **valid** — there are genuinely two 1s available, and each is used once. What's forbidden is using the *same* 1 twice.
 
-That's why `i + 1` is the right advance: it moves past the specific occurrence just consumed, while leaving any later duplicates of that value available.
+🤔 **Before you open the next section:** the two problems before this one each solved half of it. Which rule would you take from each?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+Advancing with `i + 1` is the right way to handle the no-reuse rule: it moves past the specific occurrence just consumed, while leaving any later duplicates of that value available.
 
 **And the duplicate-combination rule is separate.** With `[1,1,6]` and target 7, the combination `[1,6]` can be formed using either 1 — producing the same answer twice. That must be prevented, and it's the same skip rule as [Subsets II](90-subsets-ii.md).
 
@@ -51,12 +58,7 @@ That's why `i + 1` is the right advance: it moves past the specific occurrence j
 | `backtrack(i + 1, …)` | reusing the **same occurrence** |
 | `if i > start and c[i] == c[i-1]: continue` | producing the **same combination twice** |
 
-🤔 **Before you open the next section:** with `[1,1,6]` and target 7, why does `[1,6]` need suppressing while `[1,1,...]` must still be reachable?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** with `[1,1,6]` and target 7, why does `[1,6]` need suppressing while `[1,1,...]` must still be reachable?
 
 | Approach | Verdict |
 |---|---|

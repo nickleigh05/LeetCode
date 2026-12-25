@@ -29,7 +29,7 @@ grid = [["1","1","0","0","0"],          →  3
 <details>
 <summary><b>1 · Scan the problem</b> — what the words are telling you</summary>
 
-This is the gateway problem for the unit. **The "scan every cell, flood-fill from each unvisited start" pattern you learn here recurs in half of Unit 11.**
+This is the gateway problem for the unit. **The pattern you learn here recurs in half of Unit 11.**
 
 | The statement says | Which really means |
 |---|---|
@@ -47,6 +47,13 @@ This is the gateway problem for the unit. **The "scan every cell, flood-fill fro
 
 This is an **implicit graph** — the structure is defined by the rules of adjacency rather than stored anywhere. Recognizing that is the whole unlock, because it means every graph algorithm applies to grids.
 
+🤔 **Before you open the next section:** you scan the grid and hit a piece of land. What must you do before moving on, so the same island isn't counted again?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The counting insight.** An island is a connected component of land cells. So:
 
 1. Scan every cell.
@@ -56,12 +63,7 @@ This is an **implicit graph** — the structure is defined by the rules of adjac
 
 The flood-fill is what makes the counting correct: after step 3, every cell of that island is marked, so the scan won't count any of them again. **Each island is discovered exactly once — at whichever of its cells the scan reaches first.**
 
-🤔 **Before you open the next section:** what would happen to the count if you incremented on every land cell but forgot to mark the rest of the island?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what would happen to the count if you incremented on every land cell but forgot to mark the rest of the island?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

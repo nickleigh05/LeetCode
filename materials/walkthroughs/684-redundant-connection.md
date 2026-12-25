@@ -39,6 +39,13 @@ edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]  →  [1,4]
 
 **Which edge is "redundant"?** Any edge on the cycle could be removed to restore a tree — the cycle `1—2—3—1` breaks if you delete any of its three edges. So the problem needs a tie-break, and it picks **the last one in the input order**.
 
+🤔 **Before you open the next section:** add the edges one at a time, in order. What must already be true of an edge's two endpoints for it to close a cycle?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The observation that makes this simple.** Process the edges **in order**, building the graph incrementally:
 
 > **An edge closes a cycle exactly when its two endpoints are already connected.**
@@ -57,12 +64,7 @@ And because you're processing in input order, **the first edge that closes a cyc
 
 **So you need one operation:** *"are these two nodes already connected?"* — answered incrementally as edges arrive. That's **[union-find](../data-structures/union-find.md)**.
 
-🤔 **Before you open the next section:** why does answering this incrementally, rather than building the whole graph and then hunting for the cycle, make the "last edge" requirement disappear?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why does answering this incrementally, rather than building the whole graph and then hunting for the cycle, make the "last edge" requirement disappear?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 *What are readers promised — and how do machines that can't trust each other agree on anything?*
 
-[← Prev](08-partitioning.md) · [Next →](10-delivery-semantics.md)
+[← Prev](08-partitioning.md) · [🗺 System Design](roadmap.md) · [Next →](10-delivery-semantics.md)
 
 ---
 
@@ -39,7 +39,7 @@ Copying data ([replication](07-replication.md)) and splitting data ([partitionin
 
 ### CAP & PACELC — Interview Vocabulary
 
-**What it is:** **CAP**: when a network **P**artition happens, a distributed system must choose between **C**onsistency (refuse to answer rather than answer wrong) and **A**vailability (always answer, possibly stale). Partitions are not optional — networks fail — so the real statement is: *when* (not if) the network splits, pick C or P... pick C or A.
+**What it is:** **CAP**: when a network **P**artition happens, a distributed system must choose between **C**onsistency (refuse to answer rather than answer wrong) and **A**vailability (always answer, possibly stale). Partitions are not optional — networks fail — so the real statement is: *when* (not if) the network splits, pick C or A.
 
 **PACELC** is the useful extension: if **P**artition, choose **A** or **C**; **E**lse (normal operation), choose **L**atency or **C**onsistency. It captures the everyday trade CAP misses — even with a healthy network, synchronous replication costs latency.
 
@@ -47,7 +47,7 @@ Copying data ([replication](07-replication.md)) and splitting data ([partitionin
 |---|---|---|---|
 | PA/EL | Available | Fast | Dynamo-style stores, Cassandra (default) |
 | PC/EC | Consistent | Consistent | Spanner, etcd, ZooKeeper |
-| PC/EL | Consistent | Fast | MongoDB (roughly) |
+| PC/EL | Consistent | Fast | PNUTS (Yahoo) — a rare combination |
 
 **The honest caveat — say it:** real systems are more nuanced than the triangle. "CP vs AP" is a spectrum per operation, not a badge per database; most systems are tunable (Cassandra with `QUORUM` reads behaves very differently than with `ONE`). Use CAP as one sentence of framing — "under partition I'd rather this endpoint be unavailable than wrong" — not as a taxonomy you defend.
 
@@ -142,4 +142,4 @@ Consensus carries [**Design a Distributed Queue →**](../sd-practice/13-distrib
 
 **Up next:** [Delivery Semantics & Idempotency](10-delivery-semantics.md) — consensus made machines agree on state; now make messages between services survive retries without double-charging anyone.
 
-[← Prev](08-partitioning.md) · [Next →](10-delivery-semantics.md)
+[← Prev](08-partitioning.md) · [🗺 System Design](roadmap.md) · [Next →](10-delivery-semantics.md)

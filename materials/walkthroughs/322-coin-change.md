@@ -33,15 +33,7 @@ coins = [1,3,4],  amount = 6    →  2      3 + 3  (greedy would say 4+1+1 = 3 c
 
 The DP question, asked as always by standing at the goal and looking back: **you need to make `amount`. What was the last coin you used?**
 
-It was one of the coins in the array. If it was coin `c`, then before placing it you had made `amount - c`, using the fewest coins possible for *that* amount. So:
-
-```
-minCoins(amount) = 1 + min( minCoins(amount − c) for every coin c ≤ amount )
-```
-
-The `1 +` is the coin you just placed. The `min` picks the best last coin — and crucially you **try all of them**, because there's no way to know in advance which leads to the best total.
-
-That last point is the crux of this problem. Example 4 is there on purpose: with `coins = [1,3,4]` and `amount = 6`, taking the biggest coin first (4) leaves 2, needing 1+1 — three coins total. Taking 3+3 needs only two. **The locally largest coin is not always part of the best answer.**
+Example 4 is there on purpose: with `coins = [1,3,4]` and `amount = 6`, taking the biggest coin first (4) leaves 2, needing 1+1 — three coins total. Taking 3+3 needs only two. **The locally largest coin is not always part of the best answer.**
 
 🤔 **Before you open the next section:** with US coins (1, 5, 10, 25), grabbing the largest coin that fits always gives the optimal answer. With `[1,3,4]` it doesn't. What's different about those two coin systems — and can you tell which kind you have just by looking at it?
 
@@ -49,6 +41,14 @@ That last point is the crux of this problem. Example 4 is there on purpose: with
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+It was one of the coins in the array. If it was coin `c`, then before placing it you had made `amount - c`, using the fewest coins possible for *that* amount. So:
+
+```
+minCoins(amount) = 1 + min( minCoins(amount − c) for every coin c ≤ amount )
+```
+
+The `1 +` is the coin you just placed. The `min` picks the best last coin — and crucially you **try all of them**, because there's no way to know in advance which leads to the best total.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

@@ -2,7 +2,7 @@
 
 *Every byte on more than one machine — durability, read scale, and the ugly ten seconds after the leader dies.*
 
-[← Prev](06-first-designs.md) · [Next →](08-partitioning.md)
+[← Prev](06-first-designs.md) · [🗺 System Design](roadmap.md) · [Next →](08-partitioning.md)
 
 ---
 
@@ -121,4 +121,4 @@ Replication is the load-bearing wall of [**Design a Distributed Cache →**](../
 
 **Up next:** [Partitioning & Consistent Hashing](08-partitioning.md) — replication copies the data; partitioning *splits* it. The flagship bridge from your hash-map instincts to distributed systems.
 
-[← Prev](06-first-designs.md) · [Next →](08-partitioning.md)
+[← Prev](06-first-designs.md) · [🗺 System Design](roadmap.md) · [Next →](08-partitioning.md)

@@ -44,7 +44,7 @@ This isn't a substitute for understanding — it's a first-pass filter to narrow
 | "range sum", "range update", many queries over a fixed array | [Prefix sums](01b-prefix-sums.md) or [segment trees](20-segment-trees.md) |
 | "union", "connected", "same group", merge sets | [Union-Find](12-union-find.md) |
 
-Keywords aren't proof — they're a hypothesis to test against Step 3.
+Keywords aren't proof — they're a hypothesis to test against Step 3. The full dictionary, with tiebreakers and drills, is [00h](00h-lc-vocab.md).
 
 ## Step 3 — Let the constraints do the talking
 
@@ -52,14 +52,15 @@ Competitive programmers use this trick constantly: **the input size bound tells 
 
 | n (input size) | Required complexity | Rules out | Rules in |
 |---|---|---|---|
-| n ≤ ~10–12 | O(2ⁿ) or O(n!) fine | nothing | brute force, backtracking, bitmask DP |
+| n ≤ ~12 | O(n!) fine | nothing | brute force, trying every ordering |
+| n ≤ ~20 | O(2ⁿ) fine | O(n!) | backtracking over subsets, bitmask DP |
 | n ≤ ~500 | O(n³) fine | — | triple-nested loops, simple 2D DP |
 | n ≤ ~5,000 | O(n²) fine | O(n³) | nested loops, simple DP |
 | n ≤ ~10⁵–10⁶ | O(n log n) needed | any O(n²) | sorting, binary search, heap, two pointers, sliding window |
 | n ≤ ~10⁸ | O(n) needed | O(n log n) sometimes too slow | single pass, hashing, prefix sums |
 | huge / streaming | O(1) or O(log n) per op | almost everything | hashing, binary search, heaps, math |
 
-**How to use this:** if you see n ≤ 20, stop looking for a clever O(n) trick — the problem *wants* you to try all subsets or permutations. If you see n ≤ 10⁵, an O(n²) double loop will time out, so a brute force that "obviously works" is actually a signal to look for the hash map / two-pointer / sorting alternative that collapses it to O(n) or O(n log n).
+**How to use this:** if you see n ≤ 20, stop looking for a clever O(n) trick — the problem *wants* you to try all subsets (or, at n ≤ 12, all orderings). If you see n ≤ 10⁵, an O(n²) double loop will time out, so a brute force that "obviously works" is actually a signal to look for the hash map / two-pointer / sorting alternative that collapses it to O(n) or O(n log n).
 
 ## Step 4 — A decision tree you can actually run in your head
 

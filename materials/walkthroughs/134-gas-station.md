@@ -38,9 +38,16 @@ Only `gas[i] - cost[i]` ever matters — the **net** fuel change at station `i`.
 
 > Find a starting point on a circular array of net values such that **every prefix sum from that point stays non-negative.**
 
+🤔 **Before you open the next section:** if the total gas is less than the total cost, can any start work? And if you start at `s` and run dry at `f`, what does that say about starting somewhere in between?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Now two observations, and together they give the whole algorithm.
 
-**First — the feasibility test is global.** If `sum(gas) < sum(cost)`, the total fuel available is less than the total needed, so **no** start can work: going all the way around costs more than the circuit provides. And the converse holds too — if `sum(gas) >= sum(cost)`, a valid start is **guaranteed to exist**. That's not obvious, and it's the fact the whole solution leans on. (Section 2 proves it.)
+**First — the feasibility test is global.** If `sum(gas) < sum(cost)`, the total fuel available is less than the total needed, so **no** start can work: going all the way around costs more than the circuit provides. And the converse holds too — if `sum(gas) >= sum(cost)`, a valid start is **guaranteed to exist**. That's not obvious, and it's the fact the whole solution leans on. (It's proved below.)
 
 **Second — failure is informative.** Suppose you start at station `s` and run out of fuel arriving at station `f`. The naive response is to try `s+1` next. But something stronger is true:
 
@@ -50,12 +57,7 @@ Why? Because starting at `s`, your tank was non-negative at every station up to 
 
 So a failure at `f` doesn't eliminate one candidate — **it eliminates the entire block from `s` through `f`**. Jump the candidate start to `f + 1` and keep going. That's what turns O(n²) into a single pass.
 
-🤔 **Before you open the next section:** if the total gas is enough, and every failed prefix lets you skip forward, why does the *last* candidate you land on have to be correct — without ever wrapping around to verify it?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if the total gas is enough, and every failed prefix lets you skip forward, why does the *last* candidate you land on have to be correct — without ever wrapping around to verify it?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -76,7 +78,7 @@ That's the proof, and it also *is* the alternative solution: find the minimum pr
 
 **Why the greedy pass finds that same station.** Every time the running tank dips below zero at station `i`, the algorithm resets the candidate to `i + 1`. The **last** such reset lands exactly on the station after the global minimum prefix — because that's the deepest dip, and no later dip occurs after it. So a single left-to-right pass converges on the right answer with no wraparound needed.
 
-**And that's the answer to section 1's question.** You never verify the final candidate by driving the circle, because you don't need to: the total check already proved *some* start works, the skip argument proved every earlier candidate fails, and uniqueness means the survivor is it. **The verification is replaced by a proof.** That's the elegance of the solution, and it's what to articulate in an interview — the code looks almost too simple otherwise.
+**And that's the answer to the question above.** You never verify the final candidate by driving the circle, because you don't need to: the total check already proved *some* start works, the skip argument proved every earlier candidate fails, and uniqueness means the survivor is it. **The verification is replaced by a proof.** That's the elegance of the solution, and it's what to articulate in an interview — the code looks almost too simple otherwise.
 
 **Why not the prefix-sum version?** It's equally valid and arguably more obviously correct. It costs O(n) space if you materialize the prefixes (though a running minimum makes it O(1) too). The greedy version is shorter; mention both.
 
@@ -125,7 +127,7 @@ Collect the fuel at station `i`, then spend what it costs to leave. The **net** 
 ```
 **The greedy reset, and the whole algorithm lives here.**
 
-A negative tank means the current candidate can't reach station `i + 1`. And by the skip argument from section 1, **no station from `start` through `i` can either** — anyone starting in that range arrives with less fuel than you had.
+A negative tank means the current candidate can't reach station `i + 1`. And by the skip argument from section 2, **no station from `start` through `i` can either** — anyone starting in that range arrives with less fuel than you had.
 
 So jump the candidate all the way past the failure and start fresh with an empty tank. Note it's `i + 1`, not `start + 1`: you're discarding the entire failed block at once, which is what makes the pass linear instead of quadratic.
 

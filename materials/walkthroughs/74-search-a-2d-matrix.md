@@ -32,10 +32,17 @@ target = 13  →  false
 | The statement says | Which really means |
 |---|---|
 | each row sorted | Ordered *within* a row |
-| "**first of each row > last of the previous**" | ⚠️ **The critical property.** The rows chain together — reading the matrix row by row gives one **fully sorted sequence** |
-| "**O(log(m·n))**" | Not O(m + log n), not O(log m + log n) — a **single** binary search over all m·n cells |
+| "**first of each row > last of the previous**" | ⚠️ **The critical property.** It ties the rows to each other, not just the numbers inside a row |
+| "**O(log(m·n))**" | Not O(m + n) and not O(m + log n). You can't even afford to look at every row |
 | return `true`/`false` | Existence only; no position needed |
 | m, n ≤ 100 | At most 10,000 cells → 14 comparisons |
+
+🤔 **Before you open the next section:** read the matrix row by row, left to right. What do you notice about the numbers, and what does that let you do?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 The second property is doing all the work, and it's easy to skim past. It means the matrix isn't really 2-D for search purposes:
 
@@ -49,12 +56,7 @@ The second property is doing all the work, and it's easy to skim past. It means 
 
 So the question becomes purely mechanical: **can you binary search a 1-D sequence you never actually build?**
 
-🤔 **Before you open the next section:** if the matrix were flattened into a list, index `k` would hold `matrix[?][?]`. Work out both coordinates in terms of `k` and the row width.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if the matrix were flattened into a list, index `k` would hold `matrix[?][?]`. Work out both coordinates in terms of `k` and the row width.
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

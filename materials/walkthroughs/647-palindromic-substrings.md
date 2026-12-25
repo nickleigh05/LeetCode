@@ -30,6 +30,13 @@ s = "aaa"    →  6     "a"×3, "aa"×2, "aaa"  — the two "aa"s are different 
 | every single character is a palindrome | So the answer is always **at least n**. Useful sanity check |
 | `n <= 1000` | n² = 10⁶ fine, n³ = 10⁹ not. Same budget as problem 5 |
 
+🤔 **Before you open the next section:** how would you adapt [problem 5](5-longest-palindromic-substring.md) to count palindromes instead of tracking the longest?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Since this is the counting twin of [problem 5](5-longest-palindromic-substring.md), the structural insight is identical: **every palindrome is built outward from a center**, so pick centers and grow them rather than picking substrings and testing them.
 
 But there's one extra observation that makes the counting version *even simpler* than the longest version, and it's the thing worth arriving at yourself:
@@ -40,12 +47,7 @@ So from center `i` in `"aaa"`: `"a"` (1 step), `"aaa"` (2 steps). Two palindrome
 
 That turns the whole problem into: **sum the expansion depths over all centers.** No comparison, no tracking a best, no slicing — just a counter.
 
-🤔 **Before you open the next section:** you know there are 2n−1 centers. If every one of them expanded all the way to the string's edge, what string would that be, and how many palindromic substrings would it have? Does your formula match `"aaa"` → 6?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** you know there are 2n−1 centers. If every one of them expanded all the way to the string's edge, what string would that be, and how many palindromic substrings would it have? Does your formula match `"aaa"` → 6?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

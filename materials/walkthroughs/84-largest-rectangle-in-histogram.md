@@ -40,6 +40,13 @@ heights = [2,4]  →  4
 | n up to 10⁵ | O(n²) = 10¹⁰ → dead. Target **O(n)** |
 | heights can be **0** | A zero bar splits the histogram — nothing spans it |
 
+🤔 **Before you open the next section:** take one bar and make the rectangle exactly as tall as that bar. How far left and right can it stretch, and what stops it?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The reframe that makes it tractable.** Instead of enumerating rectangles by their left and right edges (n² of them), enumerate by **height**. Every maximal rectangle has some bar whose full height it uses — so ask, for each bar `i`:
 
 > *"If my rectangle is exactly `heights[i]` tall, how far left and right can it extend?"*
@@ -56,12 +63,7 @@ That's now n subproblems of the form *"find the nearest shorter bar to the left/
 
 **The key realization for the one-pass version:** when a new shorter bar arrives, it *is* the right boundary for every taller bar still waiting. So you can compute each bar's rectangle at the moment it gets popped.
 
-🤔 **Before you open the next section:** a bar is popped because a shorter bar arrived. At that instant, do you know both of its boundaries? Where did the left one come from?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** a bar is popped because a shorter bar arrived. At that instant, do you know both of its boundaries? Where did the left one come from?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

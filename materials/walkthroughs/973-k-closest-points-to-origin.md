@@ -40,18 +40,20 @@ Since you only ever *compare* distances and never report them, the square root i
 
 That's a genuinely reusable instinct: *when a monotonic transformation sits between you and a comparison, drop it.*
 
+🤔 **Before you open the next section:** you need the `k` closest, in any order. If you hold on to your best `k` so far, which of them would you want to find quickly when a new point arrives?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The second decision: which structure.** Sorting all n points by distance and taking the first k is O(n log n) and perfectly correct. But you don't need the full ranking — only the *membership* of the top k, and the problem explicitly says order doesn't matter.
 
 So the same reasoning as [703](703-kth-largest-element-in-a-stream.md) applies: **keep a heap of size k, evicting the worst candidate as better ones arrive.**
 
 ⚠️ And the same counterintuitive twist: finding the k **closest** uses a **max**-heap — because the element you need to evict is the *farthest* one currently held.
 
-🤔 **Before you open the next section:** the heap holds your k best candidates so far. When a new point arrives and the heap is full, which stored point do you need instant access to?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the heap holds your k best candidates so far. When a new point arrives and the heap is full, which stored point do you need instant access to?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

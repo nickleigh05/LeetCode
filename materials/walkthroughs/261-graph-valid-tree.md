@@ -40,6 +40,13 @@ n = 5, edges = [[0,1],[1,2],[2,3],[1,3],[1,4]]  →  false
 | no self-loops or repeats | Simplifies the cycle detection |
 | n up to 2000, edges up to 5000 | O(V + E) or near-linear expected |
 
+🤔 **Before you open the next section:** how many edges does a tree on `n` nodes have? If you knew the count was right, what would still be left to check?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The counting fact that shortcuts everything.** A tree on `n` nodes has **exactly `n − 1` edges**. Why:
 
 - **Fewer than n−1** → not enough edges to connect everything. Some component is isolated.
@@ -50,8 +57,6 @@ So `len(edges) == n - 1` is a **necessary** condition — a free O(1) early exit
 ⚠️ **But it isn't sufficient**, and that's the trap the problem is testing:
 
 ```
-n = 4, edges = [[0,1],[1,0]... ]  — no, repeats are excluded. Better:
-
 n = 4, edges = [[0,1],[1,2],[0,2]]     3 edges = n − 1 ✓
       0 —— 1
        \  /                    but node 3 is ISOLATED,
@@ -66,12 +71,7 @@ Exactly n−1 edges, yet neither connected nor acyclic. **The count alone proves
 
 If it's acyclic with n−1 edges it must be connected (a forest with k components has n−k edges, so k=1). And if it's connected with n−1 edges it must be acyclic. **So after the edge-count check, verifying *either* property confirms the other** — you only have to test one.
 
-🤔 **Before you open the next section:** you need to detect whether adding an edge creates a cycle. What does it mean, in terms of connectivity, if an edge's two endpoints are *already* connected?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** you need to detect whether adding an edge creates a cycle. What does it mean, in terms of connectivity, if an edge's two endpoints are *already* connected?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

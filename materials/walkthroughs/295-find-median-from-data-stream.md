@@ -38,6 +38,13 @@ findMedian()  →  2.0      ([1,2,3] → 2)
 
 **Why the earlier heap technique doesn't transfer.** In [Kth Largest in a Stream](703-kth-largest-element-in-a-stream.md) you could **discard** everything below the top k, because the k-th largest only ever rises. Here you can't discard anything — a new value can shift the median in either direction, so **every number stays relevant forever**.
 
+🤔 **Before you open the next section:** if the numbers seen so far were sorted, which one or two would you need to look at? How could you keep just those within easy reach as new numbers arrive?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The reframe.** Think of the sorted data as split into two halves:
 
 ```
@@ -59,12 +66,7 @@ And "largest of a set" and "smallest of a set" are exactly what heaps give in O(
 
 **Keep the two halves balanced** (sizes differing by at most 1) and the median is always one or both of those roots — an O(1) read.
 
-🤔 **Before you open the next section:** two invariants must hold after every insert. One is about sizes. What's the other, about the *values*?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** two invariants must hold after every insert. One is about sizes. What's the other, about the *values*?
 
 | Approach | `addNum` | `findMedian` | Verdict |
 |---|---|---|---|

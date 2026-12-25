@@ -35,6 +35,13 @@ root = []                       →  0
 | empty tree allowed | Depth 0 — which is also the base case |
 | n up to 10⁴ | ⚠️ A skewed tree would be 10⁴ deep — beyond Python's default recursion limit of 1000 |
 
+🤔 **Before you open the next section:** think of the [three-step tree skeleton](226-invert-binary-tree.md). If someone handed you the depths of the left and right subtrees, how would you get the depth of this tree? And what's the depth of an empty one?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Apply the [three-step tree skeleton](226-invert-binary-tree.md):
 
 1. **Base case:** an empty tree has depth **0**.
@@ -58,12 +65,7 @@ depth = 1 + 2 = 3 ✅
 
 **The base returning 0 is what makes the node-counting come out right.** A leaf computes `1 + max(0, 0) = 1` — correct, since a single node is depth 1. Return 1 from the base case instead and every depth is inflated by one.
 
-🤔 **Before you open the next section:** if you changed `max` to `min`, what would you be computing — and would the answer still be correct for a tree with a missing child?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if you changed `max` to `min`, what would you be computing — and would the answer still be correct for a tree with a missing child?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

@@ -45,6 +45,13 @@ The decomposition is straightforward:
   [2,1]   [4,3]   [5]        then reconnect:  2→1→4→3→5
 ```
 
+🤔 **Before you open the next section:** after reversing `[1,2]`, which links around the group have to change? And what must you check and save before you touch the group at all?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Reversing a chunk you already know how to do.** The difficulty is entirely in the **seams** — after reversing a group, its head and tail have swapped roles, and you must:
 
 1. Point the **previous** group's tail at the reversed group's **new head**.
@@ -55,12 +62,7 @@ Get any one of those wrong and the list fragments or loops.
 
 **The other trap:** you can only reverse a group *after confirming k nodes exist*. Reverse first and discover the group was short, and you've already corrupted the list — with no easy way back in a singly linked list.
 
-🤔 **Before you open the next section:** after reversing `[1,2]` to `[2,1]`, which node is the group's new tail — and what did it point to before you touched anything?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** after reversing `[1,2]` to `[2,1]`, which node is the group's new tail — and what did it point to before you touched anything?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

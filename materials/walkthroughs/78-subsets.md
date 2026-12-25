@@ -33,6 +33,13 @@ This is the foundational problem of the unit. **The `append` → recurse → `po
 | "any order" | No sorting of the output |
 | **`n <= 10`** | ⚠️ A tiny bound — the classic signal that an **exponential** solution is expected |
 
+🤔 **Before you open the next section:** go through `[1,2,3]` one element at a time. What decision do you make about each one, and how many results does that give?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The reframe.** Don't think about "generating subsets". Think about walking through the elements and making **one binary decision each**:
 
 ```
@@ -59,12 +66,7 @@ choose  →  explore  →  UN-choose
 
 The un-choose step is what makes one shared list serve all 2ⁿ paths without them contaminating each other.
 
-🤔 **Before you open the next section:** if you append the current subset to your results without copying it, what will all 2ⁿ entries in your output look like at the end?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if you append the current subset to your results without copying it, what will all 2ⁿ entries in your output look like at the end?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

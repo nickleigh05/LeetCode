@@ -43,6 +43,13 @@ nums = [0]      →  [[], [0]]
 
 `[2]` appears twice — once from index 1, once from index 2. Same for `[1,2]`. The algorithm distinguishes them by *position*; the problem compares them by *content*.
 
+🤔 **Before you open the next section:** what could you do to the array first so that equal values are easy to spot? Then which of the two 2's should be allowed to start a branch?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The fix, and the reasoning behind it.** Sort first so equal values sit next to each other. Then, **within a single loop level**, only allow the *first* of a run of equal values to start a branch:
 
 ```
@@ -58,12 +65,7 @@ at one recursion level, scanning [1, 2, 2]:
 
 The condition `i > start` is exactly what separates these two cases: `start` marks where this level's loop began, so `i > start` means "this isn't the first candidate I'm trying here."
 
-🤔 **Before you open the next section:** why is `i > start` the right test, rather than `i > 0`?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why is `i > start` the right test, rather than `i > 0`?
 
 | Approach | How it works | Verdict |
 |---|---|---|

@@ -27,8 +27,6 @@ add(4)   →  8
 <details>
 <summary><b>1 · Scan the problem</b> — what the words are telling you</summary>
 
-This is the introductory problem for the unit, and the **size-k heap** idea it teaches reappears in almost every problem that follows.
-
 | The statement says | Which really means |
 |---|---|
 | "in a **stream**" | ⚠️ Values arrive over time and `add` is called repeatedly — so you need **cheap incremental updates**, not a from-scratch computation each time |
@@ -37,6 +35,15 @@ This is the introductory problem for the unit, and the **size-k heap** idea it t
 | up to 10⁴ adds | Re-sorting per call would be 10⁴ × 10⁴ log — too slow |
 
 **The naive approach and why it fails.** Store everything, sort on each `add`, return index `k-1`. That's O(n log n) **per call** — 10⁴ calls over a growing list is far too slow.
+
+🤔 **Before you open the next section:** once you've seen more than `k` values, which of them can never matter again? Of the ones you keep, which is the answer?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+This is the introductory problem for the unit, and the **size-k heap** idea it teaches reappears in almost every problem that follows.
 
 **The realization.** To answer "what's the k-th largest?", you don't need all n values. You only need the **k largest ones** — everything smaller is irrelevant and can be discarded forever.
 
@@ -52,12 +59,7 @@ So the structure needs two things: **fast access to its minimum**, and **fast in
 
 ⚠️ **The counterintuitive part worth pausing on:** finding the k-th *largest* uses a **min**-heap. The heap holds the k biggest values, and its root — the smallest of them — is the answer.
 
-🤔 **Before you open the next section:** if the heap already holds k values and a new one arrives, what's the cheapest way to decide whether it belongs?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if the heap already holds k values and a new one arrives, what's the cheapest way to decide whether it belongs?
 
 | Approach | `add` cost | Space | Verdict |
 |---|---|---|---|

@@ -39,6 +39,13 @@ Start from the version without wildcards, [Valid Parentheses](20-valid-parenthes
 
 The `*` breaks that, because now the counter isn't a single number. After processing `"(*"`, the count of unmatched `(` could be **0** (star as `)`), **1** (star empty), or **2** (star as `(`).
 
+🤔 **Before you open the next section:** after `"(*"` the count could be 0, 1 or 2. What do you notice about the counts that are possible at any moment, and how few numbers would describe them?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The naive fix is to branch — try all three at every star, 3ᵏ paths. The insight that avoids it:
 
 > **The set of possible counts is always a contiguous range.** So track its two endpoints instead of the set.
@@ -54,12 +61,7 @@ Then the two rules from the no-wildcard version lift naturally:
 - **If `low < 0`**, that particular path is dead but others survive — so **clamp `low` to 0** rather than failing.
 - **At the end**, valid iff `low == 0` is achievable — i.e. some assignment leaves nothing unmatched.
 
-🤔 **Before you open the next section:** why clamp `low` at 0 instead of letting it go negative? What would a negative "fewest unmatched open parens" even mean, and what goes wrong if you keep it?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why clamp `low` at 0 instead of letting it go negative? What would a negative "fewest unmatched open parens" even mean, and what goes wrong if you keep it?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -81,7 +83,7 @@ Then the two rules from the no-wildcard version lift naturally:
 
 Since every transformation maps an interval to an interval, **no gaps ever appear**, and two numbers capture the full state. That's what collapses 3ᵏ branches into O(1) space — and it's the same compression idea as [Jump Game](55-jump-game.md), where reachable indices formed an interval describable by one endpoint.
 
-**Why clamp `low` at 0** — the answer to section 1's question. A negative count of unmatched `(` is meaningless: it would represent having closed more parens than were opened, which isn't a *state*, it's a **failure** of that particular assignment. But other assignments in the range may still be alive. Clamping says *"the paths that went negative are dead; the best remaining case is 0 unmatched."* **Letting `low` drift negative would then require a spurious `)` later just to climb back**, and the final `low == 0` test would accept invalid strings.
+**Why clamp `low` at 0** — the answer to the question above. A negative count of unmatched `(` is meaningless: it would represent having closed more parens than were opened, which isn't a *state*, it's a **failure** of that particular assignment. But other assignments in the range may still be alive. Clamping says *"the paths that went negative are dead; the best remaining case is 0 unmatched."* **Letting `low` drift negative would then require a spurious `)` later just to climb back**, and the final `low == 0` test would accept invalid strings.
 
 Concretely: `"())"` — without clamping, `low` ends at `−1`, and a later `(` could push it back to 0, wrongly reporting valid.
 

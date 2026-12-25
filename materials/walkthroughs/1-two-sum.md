@@ -31,14 +31,16 @@ nums = [3, 3],         target = 6   →  [0, 1]
 | "less than O(n²)?" | The problem is *telling you* the nested loop is the wrong answer |
 | nothing about sortedness | Unsorted — but note you're asked for indices, so sorting would **destroy the answer** unless you track originals |
 
-The reframe that cracks it: don't hunt for *a pair*. Walk the array once and, at each number, ask a question with a single definite answer — **"have I already seen `target - num`?"**
-
-🤔 **Before you open the next section:** you need to look up a value and get back *where it was*. Which structure does that in O(1), and how does it differ from the one [Contains Duplicate](217-contains-duplicate.md) used?
+🤔 **Before you open the next section:** if you're standing on a number `x`, exactly which other value would complete the pair? How could you find out whether you've already walked past it, without rescanning?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The reframe that cracks it: don't hunt for *a pair*. Walk the array once and, at each number, ask a question with a single definite answer — **"have I already seen `target - num`?"**
+
+🤔 **Before you read on:** you need to look up a value and get back *where it was*. Which structure does that in O(1), and how does it differ from the one [Contains Duplicate](217-contains-duplicate.md) used?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

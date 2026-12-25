@@ -39,6 +39,13 @@ But the phrase "for every `i` from 0 to n" is a strong hint. **When you're compu
 
 So: **how does the bit count of `i` relate to the bit count of some smaller number?**
 
+🤔 **Before you open the next section:** write 13 and 6 in binary, one above the other. What do you notice?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Look at what `i >> 1` (integer division by 2) does to a binary number — it drops the **lowest bit**:
 
 ```
@@ -62,12 +69,7 @@ Check it: `bits(13) = bits(6) + 1`. And `bits(6) = bits(3) + 0`, `bits(3) = bits
 
 **Every answer depends on a strictly smaller index**, so filling the array left to right means the value you need is always already computed. **O(1) per number, O(n) overall.**
 
-🤔 **Before you open the next section:** `i // 2` is always strictly less than `i` for `i >= 1`. Why does that guarantee the left-to-right fill is safe — and what's the one index that can't use the recurrence?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** `i // 2` is always strictly less than `i` for `i >= 1`. Why does that guarantee the left-to-right fill is safe — and what's the one index that can't use the recurrence?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -92,7 +94,7 @@ And the reuse is genuine, not incidental. The bits of `13` literally *contain* t
 
 The second is arguably more elegant — the `+ 1` is unconditional, no parity test needed — and it reuses the identity from problem 191. The first is more intuitive if you think in terms of halving. **Both are O(n); pick either and mention the other.**
 
-**Why the base case is index 0** — the answer to section 1's second question. `bits(0) = 0`, and it's the one value the recurrence can't produce: `0 // 2` is `0`, so it would depend on itself. The zero-initialized array supplies it for free, which is why the loop starts at 1.
+**Why the base case is index 0** — the answer to the second question above. `bits(0) = 0`, and it's the one value the recurrence can't produce: `0 // 2` is `0`, so it would depend on itself. The zero-initialized array supplies it for free, which is why the loop starts at 1.
 
 **Why the left-to-right fill is safe.** For any `i >= 1`, `i // 2 < i` strictly. So when the loop reaches index `i`, index `i // 2` was filled on an earlier iteration. **No forward references, no ordering hazard** — the same guarantee that makes bottom-up DP work in [Climbing Stairs](70-climbing-stairs.md).
 

@@ -31,16 +31,16 @@ strs = ["a"]     →  [["a"]]
 | word length ≤ 100 | Per-word work is cheap and bounded — you can afford to do real work on each word, just not on each *pair* |
 | lowercase letters, and `""` is valid | A 26-slot count is viable, and your code must not choke on the empty string |
 
-The key move: stop thinking about *comparing* words. Instead give each word a **canonical form** — a label that is identical for anagrams and different for everything else. Then grouping is just "put words with the same label in the same bucket."
-
-For "eat", "tea", "ate" that label could be `"aet"` — sort the letters and they all collapse to the same string.
-
 🤔 **Before you open the next section:** what could you compute *from a single word* that comes out identical for all its anagrams? Can you name two different options?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The key move: stop thinking about *comparing* words. Instead give each word a **canonical form** — a label that is identical for anagrams and different for everything else. Then grouping is just "put words with the same label in the same bucket."
+
+For "eat", "tea", "ate" that label could be `"aet"` — sort the letters and they all collapse to the same string.
 
 The real decision here isn't the data structure — it's obviously a [hash map](../data-structures/hashmap.md) of label → list of words. **The decision is what to use as the label.**
 

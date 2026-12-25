@@ -2,7 +2,7 @@
 
 The Design Ladder works like the DSA practice sets: attempt first, then peek. Work the design on paper against the [framework template](../appendix/templates/system-design/template.md) for a full 45 minutes before opening any step below — the struggle *is* the practice.
 
-[← Back to the lesson](../system-design/05-queues-streams.md)
+[← Back to the lesson](../system-design/05-queues-streams.md) · [🗺 System Design](../system-design/roadmap.md)
 
 ---
 
@@ -112,7 +112,7 @@ The numbers just decided the shape: queues for burst-vs-provider impedance match
 
 **"Your SMS provider is down for an hour. Walk me through it."** — Workers see failures, back off, stop pulling; the SMS queue absorbs (~3.6M messages/hour ≈ 4 GB — Step 2 already sized it). Other channels are untouched because the queues are separate. Meanwhile the adapter's health check fails over to the second provider for new sends. When the primary recovers, drain the backlog *rate-limited* — blasting an hour of backlog at full speed just triggers the provider's rate limiter and a second incident. If the queue ever approaches real limits, apply **backpressure** at the API: reject new *marketing* enqueues first, keep accepting transactional.
 
-**"A user got the same notification twice. Where's your bug?"** — Trace both layers. Layer 1: the producer retried the API call — caught by the **Idempotency-Key** on the write path (dedupe against recent keys before enqueueing). Layer 2: a worker sent, then crashed before acking; the message redelivered — caught by a per-`(notification_id, channel)` sent-marker checked before calling the provider. At-least-once delivery *plus* idempotent processing is how you fake exactly-once — name that framing explicitly.
+**"A user got the same notification twice. Where's your bug?"** — Trace both layers. Layer 1: the producer retried the API call — caught by the **Idempotency-Key** on the write path (dedupe against recent keys before enqueueing). Layer 2: a worker sent, then crashed before acking; the message redelivered — caught by a per-`(notification_id, channel)` sent-marker checked before calling the provider. One gap remains: a crash *between* the send and writing the marker still duplicates, so pass the provider an idempotency key too, where it accepts one. At-least-once delivery *plus* idempotent processing is how you fake exactly-once — name that framing explicitly.
 
 **"A marketing blast of 5M is queued and a user requests a password-reset OTP. When does it arrive?"** — If they share a queue: after the blast — unacceptable. And "priority fields" inside one queue don't help; most brokers won't reorder. The answer is **separate queues as priority lanes**: `sms-transactional` and `sms-marketing`, with transactional workers always provisioned and marketing workers throttled first. The OTP jumps the line because it was never in the same line.
 

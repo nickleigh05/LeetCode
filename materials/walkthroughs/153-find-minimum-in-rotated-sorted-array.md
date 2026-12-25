@@ -48,6 +48,13 @@ Two ascending runs. Everything in the left run is **greater** than everything in
 
 **Why plain [704](704-binary-search.md) doesn't apply:** there's no target to compare against, and the array isn't globally sorted so `nums[mid] < nums[mid+1]` tells you nothing about direction on its own.
 
+🤔 **Before you open the next section:** pick any `mid`. What could you compare `nums[mid]` with to tell which of the two runs it landed in?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **But there's still a monotonic property to exploit.** Compare `nums[mid]` against the **last** element, `nums[right]`:
 
 - **`nums[mid] > nums[right]`** → `mid` is in the *left* (higher) run. The cliff must be to its **right**.
@@ -55,12 +62,7 @@ Two ascending runs. Everything in the left run is **greater** than everything in
 
 One comparison, half the array gone. That's binary search on a *rotated* array.
 
-🤔 **Before you open the next section:** why compare against `nums[right]` rather than `nums[left]`? Try both on the already-sorted `[1,2,3]` and see which one misleads you.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why compare against `nums[right]` rather than `nums[left]`? Try both on the already-sorted `[1,2,3]` and see which one misleads you.
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

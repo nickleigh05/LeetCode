@@ -35,6 +35,13 @@ s = "babgbag", t = "bag"      →  5
 
 Look closely at `"rabbbit"` → `"rabbit"`. There are three `b`s in `s` and only two needed in `t`. The three answers correspond to which two of the three `b`s you keep. **That's the whole problem: counting position choices, not distinct outputs.**
 
+🤔 **Before you open the next section:** you're at a character of `s` that matches the next one you need in `t`. Do you have to use it? And what are your options when it doesn't match?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Now the recurrence. Let `dp[i][j]` = the number of ways `s[i:]` can form `t[j:]`. Stand at `(i, j)` and consider `s[i]` — the character you're deciding about:
 
 **Whatever else is true, you may always skip `s[i]`** and try to form `t[j:]` from `s[i+1:]`. Skipping a character of the source is always allowed.
@@ -50,12 +57,7 @@ They're **added**, not chosen between, because these are different ways of build
 
 That asymmetry is the heart of it: a **mismatch leaves one option**, a **match leaves two**. Compare [Longest Common Subsequence](1143-longest-common-subsequence.md), where a match *commits* (there's never a reason not to pair matching characters when maximizing length). Here, declining a match is a genuinely different subsequence and must be counted.
 
-🤔 **Before you open the next section:** what is `dp[i][n]` — the number of ways `s[i:]` can form the *empty* string? Careful: it's not 0. And what about `dp[m][j]` for `j < n`?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what is `dp[i][n]` — the number of ways `s[i:]` can form the *empty* string? Careful: it's not 0. And what about `dp[m][j]` for `j < n`?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -71,7 +73,7 @@ That asymmetry is the heart of it: a **mismatch leaves one option**, a **match l
 
 **Why the state is `(i, j)`.** A subproblem is fully described by how much of `s` and how much of `t` remain. The path taken to get there — which earlier characters you skipped or used — is irrelevant to how many completions exist. That's the memoization precondition, and it's why 2^m subsequences collapse into m × n states.
 
-**The base cases, answering section 1's question.** Two of them, and they're asymmetric:
+**The base cases, answering the question above.** Two of them, and they're asymmetric:
 
 - **`dp[i][n] = 1` for every `i`.** Once `t` is fully matched, there is exactly **one** way to finish: use nothing more from `s`. Not 0 — the empty target is satisfied by the empty selection, and that's a real, countable way. This is the seed the entire table is built from.
 - **`dp[m][j] = 0` for `j < n`.** If `s` is exhausted but `t` isn't, there's no way to finish. This comes free from the zero-initialized table.

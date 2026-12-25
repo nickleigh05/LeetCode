@@ -29,6 +29,13 @@ text1 = "abc",   text2 = "def"   →  0      nothing in common
 | "return the **length**" | You don't have to produce the string. A simplification worth noticing, though here it doesn't change the approach |
 | both lengths `<= 1000` | m × n = 10⁶ — fine. 2ⁿ is not. So the intended shape is **O(m·n)** |
 
+🤔 **Before you open the next section:** compare the *last* character of each string. What can you conclude if they match? And if they don't?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Here's the reasoning that gets you to the recurrence. Since one index can't describe the state, use **two**: let `dp[i][j]` be the LCS length of the **prefixes** `text1[:i]` and `text2[:j]`.
 
 Now stand at that state and look at the **last** character of each prefix — `text1[i-1]` and `text2[j-1]`. There are exactly two cases.
@@ -50,12 +57,7 @@ That's the whole algorithm: **diagonal + 1 on a match, max of up-and-left otherw
 
 The one claim worth being able to defend is the greedy step in the match case — *why is it always safe to pair matching characters?* If two prefixes end in the same character, some optimal LCS can be rearranged to end with that pairing without getting shorter. So taking it costs nothing.
 
-🤔 **Before you open the next section:** what is `dp[0][j]` — the LCS of an *empty* prefix and anything? Get that right and the entire table has a foundation; get it wrong and every value is off.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what is `dp[0][j]` — the LCS of an *empty* prefix and anything? Get that right and the entire table has a foundation; get it wrong and every value is off.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -73,7 +75,7 @@ The one claim worth being able to defend is the greedy step in the match case �
 
 **Why prefixes rather than suffixes?** Either works. Prefixes with a 1-indexed table are the convention, because it lets row 0 and column 0 hold the base cases naturally.
 
-**The base case, answering section 1's question: `dp[0][j] = dp[i][0] = 0`.** The LCS of anything with an empty string is 0 — there's nothing to have in common. Sizing the table `(m+1) × (n+1)` and filling with zeros gives you this for free, with no special-case branch anywhere. That's why the extra row and column exist.
+**The base case, answering the question above: `dp[0][j] = dp[i][0] = 0`.** The LCS of anything with an empty string is 0 — there's nothing to have in common. Sizing the table `(m+1) × (n+1)` and filling with zeros gives you this for free, with no special-case branch anywhere. That's why the extra row and column exist.
 
 **The 1-indexing offset.** Because row `i` represents the *first `i` characters*, the character it refers to is `text1[i - 1]`. That `-1` appears in every comparison and is the single most common source of bugs here. The payoff is base cases that need no code.
 

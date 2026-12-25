@@ -30,19 +30,19 @@ n = 1  →  ["()"]
 
 The reframe: you're building a string one character at a time, and at each position there are only two choices — `(` or `)`. That's a binary decision tree of depth `2n`.
 
-But most branches are dead. The skill here is knowing **when each choice is legal**, so you never build a string you'd have to throw away:
-
-- **You may add `(`** if you haven't used all `n` opens yet.
-- **You may add `)`** if there's an unmatched `(` waiting — that is, if `close_count < open_count`.
-
-That second rule is the whole insight. A string is well-formed exactly when, at every prefix, closes never exceed opens. Enforce it *as you build* and every string you finish is automatically valid — no validation step needed.
-
 🤔 **Before you open the next section:** given a partial string like `"(()"`, what are your legal next characters? What information do you need to answer that — the whole string, or just two numbers?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+But most branches are dead. The skill here is knowing **when each choice is legal**, so you never build a string you'd have to throw away:
+
+- **You may add `(`** if you haven't used all `n` opens yet.
+- **You may add `)`** if there's an unmatched `(` waiting — that is, if `close_count < open_count`.
+
+That second rule is the whole insight. A string is well-formed exactly when, at every prefix, closes never exceed opens. Enforce it *as you build* and every string you finish is automatically valid — no validation step needed.
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

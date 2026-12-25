@@ -31,6 +31,13 @@ s = "AABABBA", k = 1  →  4     ("AABA" → change the B → "AAAA")
 | n up to 10⁵ | Need **O(n)** |
 | "**uppercase** English letters" | Alphabet fixed at **26** — so a count map is O(1) space |
 
+🤔 **Before you open the next section:** take one substring, say `"AABABBA"`. Which letter would you convert everything to, and how many replacements would that cost?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The whole problem reduces to one formula. Take any window of length `L`, and let `max_count` be the frequency of its most common character. Keep those, change everything else:
 
 ```
@@ -47,12 +54,7 @@ That's it. The rest is the standard window skeleton from [Longest Substring With
 
 Why keeping the most frequent character is optimal: you must convert everything that isn't your target letter, so choosing the letter with the highest count minimizes the conversions. No search required — it's forced.
 
-🤔 **Before you open the next section:** you need `max_count` for the current window. Recomputing it by scanning the 26 counts every step works — but is it even necessary to *decrease* it when the window shrinks? Think about what `longest` actually records.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** you need `max_count` for the current window. Recomputing it by scanning the 26 counts every step works — but is it even necessary to *decrease* it when the window shrinks? Think about what `longest` actually records.
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

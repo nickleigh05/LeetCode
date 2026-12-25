@@ -104,3 +104,8 @@ Numbers are LeetCode problem numbers. E = easy, M = medium. Some clusters have f
 - 15: sorting + opposite ends
 - 143: fast and slow pointers + reversal
 - 347: frequency counting + heap
+
+## Progress
+
+| Problem | Cluster | Solved | Needed help? | Re-solve 1 (2-3 days) | Re-solve 2 (+1 week) |
+|---|---|---|---|---|---|

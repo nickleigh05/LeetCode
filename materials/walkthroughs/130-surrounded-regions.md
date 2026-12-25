@@ -36,6 +36,13 @@ before:  X X X X          after:  X X X X
 
 **The definition worth restating.** A region of `'O'`s is captured **unless** some cell in it touches the border. One escape route saves the entire component.
 
+🤔 **Before you open the next section:** one link to the border saves a whole region. Where could you start a search so that you only ever visit cells that survive?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Why the direct approach is awkward.** For each `'O'` region, flood-fill it and check whether any cell is on the border. That works, but you must explore the whole region *before* deciding, then go back and flip it — two passes per region, with bookkeeping to remember which cells belonged to which region.
 
 **The inversion that simplifies everything:** instead of finding what's *captured*, find what's **safe**.
@@ -57,12 +64,7 @@ So flood-fill inward from every border `'O'`, marking everything reachable as sa
 'X' → 'X'    (unchanged)
 ```
 
-🤔 **Before you open the next section:** why does the temporary marker have to be a *third* symbol, rather than just flipping safe cells to `'X'` and back?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why does the temporary marker have to be a *third* symbol, rather than just flipping safe cells to `'X'` and back?
 
 | Approach | How it works | Verdict |
 |---|---|---|

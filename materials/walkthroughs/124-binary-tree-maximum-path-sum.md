@@ -47,6 +47,13 @@ The **path sum** is the sum of the node values in the path. Return the **maximum
      2     3
 ```
 
+🤔 **Before you open the next section:** suppose you know the best downward branch on each side of a node. What's the best path that peaks there, and how much of it can that node offer to its parent?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 So for each node, the best path peaking there is `node.val + best_left_branch + best_right_branch`.
 
 **Now the part that makes this Hard.** Negative values mean a branch can be a *liability*. In the second example, the root `-10` has left branch 9 and right branch 42 — but the best answer, 42, comes from ignoring the root entirely.
@@ -60,12 +67,7 @@ So each branch contributes `max(branch_value, 0)` — **take it only if it helps
 
 Two different quantities, from one traversal.
 
-🤔 **Before you open the next section:** if a node returned `val + left + right` to its parent, what shape would the resulting "path" have — and why is that illegal?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if a node returned `val + left + right` to its parent, what shape would the resulting "path" have — and why is that illegal?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

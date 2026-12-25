@@ -47,6 +47,13 @@ root = []                     →  []
 
 Following only right children gives `[1, 3]` and misses node 4 — which **is** visible, because level 2 has no other node. Node 3 has no children, so 4 is the rightmost thing at its depth.
 
+🤔 **Before you open the next section:** which node of each level can you actually see, and which traversal hands you the tree one level at a time?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 So the real rule is:
 
 > **For each level, take the node furthest to the right.**
@@ -55,12 +62,7 @@ Which reframes it completely: this isn't a path-following problem, it's a **leve
 
 Instead of collecting every value in a level, keep only the **last** one.
 
-🤔 **Before you open the next section:** in the level-order loop, nodes are dequeued left to right. Which iteration index corresponds to the node you can see?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** in the level-order loop, nodes are dequeued left to right. Which iteration index corresponds to the node you can see?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

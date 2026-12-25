@@ -2,7 +2,7 @@
 
 *Where the state went. Three shapes of data, four guarantees, and the tree structure secretly powering every fast query.*
 
-[← Prev](00c-servers-scaling.md) · [Next →](00e-estimation.md)
+[← Prev](00c-servers-scaling.md) · [🗺 System Design](roadmap.md) · [Next →](00e-estimation.md)
 
 ---
 
@@ -24,7 +24,7 @@ Relational databases group writes into **transactions** — all-or-nothing units
 
 - **Atomicity** — all of it happens, or none of it does. A money transfer debits *and* credits, never just one.
 - **Consistency** — every rule the schema declares (balances non-negative, IDs unique) holds before and after.
-- **Isolation** — concurrent transactions can't see each other's half-finished work; it's *as if* they ran one at a time.
+- **Isolation** — concurrent transactions can't see each other's half-finished work; it's *as if* they ran one at a time. That's the strictest setting. Most databases default to a weaker one, so [two writers can still collide](04-databases-at-scale.md#two-writers-one-row).
 - **Durability** — once committed, it survives a crash. The database said "OK," so it's on disk.
 
 When an interviewer says "this is payments," they're fishing for the word **transaction**. Give it to them.
@@ -64,4 +64,4 @@ The interview default: **start relational**, because most data is relational and
 
 **Up next:** [Back-of-Envelope Estimation](00e-estimation.md) — the arithmetic that tells you whether you even *need* more than one database. It's the Big-O of system design.
 
-[← Prev](00c-servers-scaling.md) · [Next →](00e-estimation.md)
+[← Prev](00c-servers-scaling.md) · [🗺 System Design](roadmap.md) · [Next →](00e-estimation.md)

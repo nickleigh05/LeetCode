@@ -2,7 +2,7 @@
 
 The Design Ladder works like the DSA practice sets: attempt first, then peek. Work the design on paper against the [framework template](../appendix/templates/system-design/template.md) for a full 45 minutes before opening any step below — the struggle *is* the practice.
 
-[← Back to the lesson](../system-design/10-delivery-semantics.md)
+[← Back to the lesson](../system-design/10-delivery-semantics.md) · [🗺 System Design](../system-design/roadmap.md)
 
 ---
 
@@ -90,10 +90,10 @@ The numbers just decided the *shape* of the effort: zero exotic infrastructure �
 **The double-entry ledger — the source of truth.** Every movement is a **balanced pair of entries** — debit one account, credit another, summing to zero:
 
 ```
-buyer_receivable   -49.99   │  A $49.99 sale = two balanced pairs:
-platform_cash      +49.99   │  money in from buyer,
-platform_cash       -44.99  │  then the seller's share moved
-seller_payable      +44.99  │  to what we owe them (fee stays).
+buyer_receivable    -4999   │  A $49.99 sale = two balanced pairs:
+platform_cash       +4999   │  money in from buyer,
+platform_cash       -4499   │  then the seller's share moved
+seller_payable      +4499   │  to what we owe them (fee stays).
 ```
 
 Rules worth stating as rules: the ledger is **append-only** — corrections are new reversing entries, never edits (immutability *is* the audit trail); **balances are derived, not mutated** — a balance is the sum of an account's entries, so it can always be rebuilt and always explained; every entry carries the `payment_id` it came from, so any cent traces to its cause.

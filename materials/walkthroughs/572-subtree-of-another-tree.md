@@ -29,6 +29,17 @@ root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]  →  false
 | "**a** subtree of `root`" | Any node could be the match — you must try them all |
 | n ≤ 2000, m ≤ 1000 | O(n·m) = 2·10⁶ — comfortably fast |
 
+**The trap in the second example is worth staring at.** `root`'s node 4 has children `[1, 2]` — matching `subRoot` — *except* node 1 has an extra child `0`. A partial-match check would say yes; the full same-tree check correctly says no, because "subtree" means *everything below that node*.
+
+**Matching values aren't enough.** Finding a node whose value equals `subRoot.val` is necessary but not sufficient; you still have to verify the entire structure below it. And a tree can contain many nodes with the same value, so you can't stop at the first one.
+
+🤔 **Before you open the next section:** you've already solved [Same Tree](100-same-tree.md). How could you use it here, and at which nodes of `root` would you have to call it?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The decomposition is two questions stacked:
 
 1. *"Are these two trees identical?"* → [problem 100](100-same-tree.md), already solved.
@@ -36,16 +47,7 @@ The decomposition is two questions stacked:
 
 So the shape is: **walk `root`; at each node, run the same-tree check.**
 
-**The trap in the second example is worth staring at.** `root`'s node 4 has children `[1, 2]` — matching `subRoot` — *except* node 1 has an extra child `0`. A partial-match check would say yes; the full same-tree check correctly says no, because "subtree" means *everything below that node*.
-
-**The second insight — matching values aren't enough.** Finding a node whose value equals `subRoot.val` is necessary but not sufficient; you still have to verify the entire structure below it. And a tree can contain many nodes with the same value, so you can't stop at the first one.
-
-🤔 **Before you open the next section:** you're combining two recursions — one walking `root` and one comparing two trees. Which logical operator joins "match here" with "match somewhere in a child"?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** you're combining two recursions — one walking `root` and one comparing two trees. Which logical operator joins "match here" with "match somewhere in a child"?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

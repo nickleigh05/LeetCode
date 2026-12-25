@@ -35,6 +35,13 @@ The two obvious solutions each satisfy exactly one requirement and fail the othe
 
 So: what operation makes a pair of identical values disappear, costs nothing to store, and doesn't care about order?
 
+🤔 **Before you open the next section:** try the bitwise operators on a number and itself, then on a number and 0. Which one makes a pair vanish and leaves a single number alone?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **XOR.** Its three relevant properties:
 
 ```
@@ -54,12 +61,7 @@ Put those together. XOR every element of the array into a running total. Because
 
 **Every pair annihilates itself to 0, and the lone value survives.** The array's actual order is irrelevant, which is why a single pass with no bookkeeping works.
 
-🤔 **Before you open the next section:** the accumulator starts at `0`. Why is that the right starting value specifically — what would happen if it started at 1, and what does the choice have to do with `a ^ 0 = a`?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the accumulator starts at `0`. Why is that the right starting value specifically — what would happen if it started at 1, and what does the choice have to do with `a ^ 0 = a`?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -79,7 +81,7 @@ Put those together. XOR every element of the array into a running total. Because
 
 XOR is the only common operation with all three. Addition is commutative and associative but *not* self-inverse (`a + a = 2a`, not 0). Multiplication has the same problem. **XOR's self-inverse property is exactly the "cancel out a pair" behaviour the problem describes**, which is why the fit feels so exact — you're not adapting a tool, you're using the one that matches.
 
-**Why `0` is the correct starting value** — the answer to section 1's question. XOR's identity element is 0, since `a ^ 0 = a`. Starting the accumulator at 0 means the first element passes through unchanged, so the accumulator is always exactly "the XOR of everything seen so far." Starting at 1 would leave a stray `^ 1` corrupting every bit position where 1 has a bit — the answer would come out wrong by exactly 1 in the lowest bit.
+**Why `0` is the correct starting value** — the answer to the question above. XOR's identity element is 0, since `a ^ 0 = a`. Starting the accumulator at 0 means the first element passes through unchanged, so the accumulator is always exactly "the XOR of everything seen so far." Starting at 1 would leave a stray `^ 1` corrupting every bit position where 1 has a bit — the answer would come out wrong by exactly 1 in the lowest bit.
 
 **Why negatives are fine.** Python's integers are arbitrary-precision with two's-complement semantics for bitwise ops, so `(-5) ^ (-5) == 0` just as it does for positives. The cancellation is purely bitwise and doesn't care about sign — worth verifying rather than assuming, since some bit tricks *do* break on negatives.
 

@@ -38,6 +38,13 @@ The naive approach fails instructively: to place `Lₙ` after `L₀` you walk to
 
 The problem is that a singly linked list is fundamentally *forward-only*, and the target order needs backward access.
 
+🤔 **Before you open the next section:** you need the second half in reverse order, but you can only walk forwards. What could you change about the list itself to make that possible?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **So make the backward part forward.** If you reversed the second half, then walking *forward* through it would visit `Lₙ, Lₙ₋₁, Lₙ₋₂, …` — exactly the sequence you need. Now both halves are traversed front-to-back, and you can interleave them with two simple pointers.
 
 That decomposes into three routines you already have:
@@ -48,12 +55,7 @@ That decomposes into three routines you already have:
 3. Zipper the two halves    →  alternate, like problem 21's merge
 ```
 
-🤔 **Before you open the next section:** how do you find the middle of a list in one pass, without first counting its length?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** how do you find the middle of a list in one pass, without first counting its length?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

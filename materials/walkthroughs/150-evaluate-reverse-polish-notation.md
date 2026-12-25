@@ -33,16 +33,16 @@ Valid operators are `+`, `-`, `*`, `/`. Division between two integers **truncate
 
 **Why postfix exists.** In infix (`2 + 1 * 3`) you need precedence rules and parentheses to know what binds to what. Postfix encodes that structure in the *order* — `["2","1","+","3","*"]` is unambiguous with no precedence rules at all. That's why compilers and calculators convert to it.
 
-Now the mechanical question: when you read `+`, which two numbers does it combine? The **two most recently seen** values that haven't been consumed yet. And when you compute the result, it becomes a value that a *later* operator might consume — so it goes back into the same pool.
-
-> "The most recent unconsumed values, and results re-enter the pool" — that's push and pop. A [stack](../data-structures/stack.md).
-
 🤔 **Before you open the next section:** when you evaluate `["5","1","2","+","4","*","-"]`, what does the first `-` operate on? Track which values are "waiting" at each step.
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+Now the mechanical question: when you read `+`, which two numbers does it combine? The **two most recently seen** values that haven't been consumed yet. And when you compute the result, it becomes a value that a *later* operator might consume — so it goes back into the same pool.
+
+> "The most recent unconsumed values, and results re-enter the pool" — that's push and pop. A [stack](../data-structures/stack.md).
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

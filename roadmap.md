@@ -24,6 +24,8 @@
 
 `░░░░░░░░░░░░░░░░░░░░░░░░` **0/301**
 
+[Study plan](lists/other/foolproof.md) · [Pattern clusters](lists/other/burnout.md) · [Code templates](materials/appendix/templates/README.md) · [Guides](materials/guides/_index.md)
+
 ---
 
 <details>
@@ -844,3 +846,5 @@ $\color{#e67e22}{\textbf{Medium}}$
 </details>
 
 ## Leetcode Contests → [leetcode.com/contest](https://leetcode.com/contest/)
+
+Other Roadmaps → [System Design](materials/system-design/roadmap.md) · [Cloud](materials/cloud/roadmap.md)

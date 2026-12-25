@@ -42,6 +42,13 @@ INF  -1 INF  -1                1  -1   2  -1
 
 **The naive approach and why it's too slow.** For each empty room, BFS outward until you hit a gate. That's O(m·n) per room across O(m·n) rooms → **O((m·n)²)** ≈ 3.9 × 10⁹.
 
+🤔 **Before you open the next section:** searching from every room is too slow. Where else could you search from, and could you do it all in one go?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The inversion: search from the gates, not the rooms.** Instead of asking each room *"where's my nearest gate?"*, ask each gate *"which rooms are nearest to me?"* — and run **all gates at once**.
 
 This is **multi-source BFS**, exactly as in [Rotting Oranges](994-rotting-oranges.md):
@@ -59,12 +66,7 @@ level 2:  every room adjacent to those           → distance 2
 
 **Why unreachable rooms need no special case.** They're never dequeued, so they're never overwritten — and they keep their initial `INF`. **The absence of a visit is the answer**, the same trick as [Surrounded Regions](130-surrounded-regions.md).
 
-🤔 **Before you open the next section:** what serves as the `visited` marker here, given that the grid is being filled with distances anyway?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what serves as the `visited` marker here, given that the grid is being filled with distances anyway?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

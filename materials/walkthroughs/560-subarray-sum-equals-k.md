@@ -34,6 +34,13 @@ nums = [1,-1,0],  k = 0  →  3      ([1,-1], [0], [1,-1,0])
 
 A sliding window works when growing the window *monotonically* increases the sum and shrinking it decreases it. That lets you say "sum too big ⇒ shrink from the left." With negative numbers, extending the window can *decrease* the sum, so "too big" gives you no information about which direction to move. The whole basis for the technique is gone. If every value were positive, [Minimum Size Subarray Sum](209-minimum-size-subarray-sum.md) style windowing would work fine — here it does not.
 
+🤔 **Before you open the next section:** if you knew the sum of everything up to `i` and the sum of everything up to `j`, how would you get the sum of the stretch between them?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 So: contiguous ranges, arbitrary signs, need a count. That points straight at **prefix sums**.
 
 The reframe that solves it — and it's worth deriving rather than memorizing:
@@ -46,12 +53,7 @@ The reframe that solves it — and it's worth deriving rather than memorizing:
 
 So standing at position `j` with running sum `curr`, the number of subarrays ending here equals **the number of earlier prefix sums equal to `curr - k`**. That's a counting question about things you've already seen — which is the [Two Sum](1-two-sum.md) move, and it means a hash map.
 
-🤔 **Before you open the next section:** if you're at index `j` with running sum `curr`, what would an earlier prefix sum have to equal for the chunk between it and `j` to total exactly `k`?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if you're at index `j` with running sum `curr`, what would an earlier prefix sum have to equal for the chunk between it and `j` to total exactly `k`?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -230,7 +232,7 @@ Best case is O(1): on `[0, 0, 0, …]` every prefix is 0, so the map holds a sin
 | "Why `{0: 1}`?" | It represents the empty prefix. Without it, any subarray starting at index 0 is missed — `[1,1,1], k=2` returns 1 instead of 2. |
 | "Why look up before inserting?" | With `k = 0`, inserting first lets `curr` match itself, counting an empty subarray. |
 | "Count subarrays **divisible by k**." | [LeetCode 974](https://leetcode.com/problems/subarray-sums-divisible-by-k/) — same skeleton, key on `curr % k` (careful with Python's sign handling on negatives). |
-| "2-D version — submatrices summing to target?" | [LeetCode 1074](https://leetcode.com/problems/matrix-sum-queries/) — fix a pair of rows, collapse columns to 1-D, run this algorithm. O(rows² · cols). |
+| "2-D version — submatrices summing to target?" | [LeetCode 1074](https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/) — fix a pair of rows, collapse columns to 1-D, run this algorithm. O(rows² · cols). |
 | "Subarray with sum **at most** k?" | Different problem — needs sorting/BIT over prefix sums, or a window if all values are positive. |
 
 **Traps:**

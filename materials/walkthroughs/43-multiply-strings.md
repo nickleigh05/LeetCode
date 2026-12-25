@@ -37,6 +37,13 @@ Since you can't convert, you have to do what you did on paper in primary school:
 
 The whole problem is **getting the placement right**, so derive it rather than guessing.
 
+🤔 **Before you open the next section:** multiply 123 by 45 on paper. Which column does each pair of digits land in, and how does that depend on their two positions?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Index the strings from the left, so `num1[i]` is at position `i`. Its **place value** — how many powers of ten it carries — is `m - 1 - i`, where `m = len(num1)`. Likewise `num2[j]` has place value `n - 1 - j`.
 
 Multiplying them gives something at place value `(m - 1 - i) + (n - 1 - j)` = `m + n - 2 - i - j`.
@@ -57,12 +64,7 @@ Two more things follow:
 - **The result array needs `m + n` slots.** The product of an m-digit and an n-digit number has at most `m + n` digits (999 × 99 = 98,901: 3 + 2 = 5 digits), and at least `m + n - 1`. So `m + n` is always enough, and sometimes one too many — hence a leading zero to strip.
 - **Order doesn't matter for accumulation.** Every pair contributes to its own `i + j + 1` slot, and carries always move left, so you can process the pairs in any order as long as carries propagate correctly.
 
-🤔 **Before you open the next section:** the code adds `total // 10` to `result[i+j]` with `+=` rather than `=`. Why must it accumulate rather than overwrite — and can `result[pos_high]` grow beyond 9?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the code adds `total // 10` to `result[i+j]` with `+=` rather than `=`. Why must it accumulate rather than overwrite — and can `result[pos_high]` grow beyond 9?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -80,7 +82,7 @@ The single-array version collapses all of that: **since every partial product al
 
 **Why the carry handling is simpler than it looks.** You might expect to need a full carry-propagation pass at the end. You don't, because the code normalizes as it goes: after adding a product into `result[pos_low]`, it immediately reduces that slot to a single digit and pushes the overflow left. The invariant is that **every position to the right of the current one is already a single digit**.
 
-**Why `result[pos_high]` can temporarily exceed 9** — part of the answer to section 1's question. The `+=` accumulates carries from multiple digit pairs before that position is itself processed. That's fine: when the loop later reaches `pos_high` as a `pos_low`, it does `total = digit_product + result[pos_low]`, and the `% 10` / `// 10` split normalizes whatever has accumulated there. **The array holds intermediate values that aren't valid digits, and that's by design** — they're all resolved before the join.
+**Why `result[pos_high]` can temporarily exceed 9** — part of the answer to the question above. The `+=` accumulates carries from multiple digit pairs before that position is itself processed. That's fine: when the loop later reaches `pos_high` as a `pos_low`, it does `total = digit_product + result[pos_low]`, and the `% 10` / `// 10` split normalizes whatever has accumulated there. **The array holds intermediate values that aren't valid digits, and that's by design** — they're all resolved before the join.
 
 The `+=` rather than `=` is essential for the same reason: several pairs contribute carries to the same position, and overwriting would discard all but the last.
 
@@ -126,7 +128,7 @@ Right-to-left mirrors how you'd do it on paper, and it means carries flow toward
 ```
 **One digit times one digit**, at most 9 × 9 = 81 — so the product is always one or two digits.
 
-`pos_low` and `pos_high` are the derivation from section 1 made concrete: the product's units go at `i + j + 1`, and its tens carry into `i + j`. Naming them rather than inlining the arithmetic is what keeps the next three lines readable.
+`pos_low` and `pos_high` are the derivation from section 2 made concrete: the product's units go at `i + j + 1`, and its tens carry into `i + j`. Naming them rather than inlining the arithmetic is what keeps the next three lines readable.
 
 [`int()`](../syntax/type-conversion.md) converts a single character — permitted, since it's not converting the whole number.
 → [type-conversion](../syntax/type-conversion.md) · [arithmetic-operators](../syntax/arithmetic-operators.md) · [variables-assignment](../syntax/variables-assignment.md)
@@ -148,7 +150,7 @@ Right-to-left mirrors how you'd do it on paper, and it means carries flow toward
 - `total % 10` — the single digit that stays here.
 - `total // 10` — everything above 9, carried one position left.
 
-**`+=` on `pos_high`, not `=`** — the answer to section 1's question. Multiple digit pairs and multiple carries land on the same position, and overwriting would discard all but the most recent. Accumulating is what makes the column sums correct.
+**`+=` on `pos_high`, not `=`** — the answer to section 2's question. Multiple digit pairs and multiple carries land on the same position, and overwriting would discard all but the most recent. Accumulating is what makes the column sums correct.
 
 And yes, `result[pos_high]` can temporarily exceed 9. That's fine: it gets normalized when the loop reaches it as a `pos_low`, or — for the leftmost position — it's guaranteed to already be a single digit, because the product can't have more than `m + n` digits.
 → [integer-division-modulo](../syntax/integer-division-modulo.md) · [arithmetic-operators](../syntax/arithmetic-operators.md)

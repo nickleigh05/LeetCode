@@ -35,6 +35,13 @@ root = [5,3,6,2,4,null,null,1], k = 3  →  3
 | `k <= n` | Always valid; no "doesn't exist" case |
 | the **follow-up** | Hints that repeated queries on a changing tree need a different design |
 
+🤔 **Before you open the next section:** in what order would you have to visit the nodes of a BST to see its values from smallest to largest?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The observation that makes this easy.** An **inorder** traversal of a BST — visit *left subtree, then node, then right subtree* — produces the values in **strictly ascending order**.
 
 Why: at any node, everything in the left subtree is smaller and everything in the right is larger. Visiting left-first means you emit all the smaller values, then the node, then all the larger ones. Recursively, that's sorted order.
@@ -53,12 +60,7 @@ That's also the same fact underpinning [Validate Binary Search Tree](98-validate
 
 **The efficiency point.** You don't need the whole sorted sequence — only its k-th element. So you should be able to **stop after k nodes** rather than traversing everything.
 
-🤔 **Before you open the next section:** a recursive inorder traversal naturally visits all n nodes. How would you make it stop early — and is that awkward with recursion?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** a recursive inorder traversal naturally visits all n nodes. How would you make it stop early — and is that awkward with recursion?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

@@ -50,6 +50,13 @@ def isBalanced(root):
 
 Correct, but **O(n²)** — `height()` re-walks each subtree once per ancestor, so nodes near the bottom get counted over and over.
 
+🤔 **Before you open the next section:** the recursion that measures height already visits every node from the bottom up. How could that one pass also tell you that a subtree is unbalanced?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The fix, and the actual lesson.** The recursion that computes height is *already* visiting every node bottom-up. So instead of asking about height and balance separately, make one traversal answer both:
 
 > **Return the height — unless the subtree is unbalanced, in which case return a sentinel that means "already failed."**
@@ -58,12 +65,7 @@ Overloading the return value like this lets a single `int` carry two facts. And 
 
 **Why `-1` is a safe sentinel:** heights are always ≥ 0, so `-1` can never be a legitimate height. It's unambiguous.
 
-🤔 **Before you open the next section:** you need a function that reports both a height *and* a failure. What's the cheapest way to encode "failed" in a value that's normally a non-negative integer?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** you need a function that reports both a height *and* a failure. What's the cheapest way to encode "failed" in a value that's normally a non-negative integer?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

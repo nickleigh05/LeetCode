@@ -31,6 +31,13 @@ m = 1, n = 1   →  1      already there
 
 Apply the same backwards question as every DP, just in two dimensions: **you're standing at cell `(r, c)`. Where did you come from?**
 
+🤔 **Before you open the next section:** every path from corner to corner consists of exactly the same number of moves, no matter which route you take. How many moves, and how many of them are "down"? If you can answer that, there's a closed form hiding here.
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Only two possibilities, because the moves are only right and down: you arrived from **above** `(r-1, c)` or from the **left** `(r, c-1)`. Those two cases are disjoint — they differ in your last move — so the counts add:
 
 ```
@@ -40,13 +47,6 @@ paths(r, c) = paths(r−1, c) + paths(r, c−1)
 And the base cases fall out of the geometry: **the entire first row and first column are 1**. There's exactly one way to travel in a straight line — along the top edge you can only ever go right, along the left edge you can only ever go down.
 
 That's [Climbing Stairs](70-climbing-stairs.md) promoted to a grid. Same "sum the ways from the places you could have come from," same counting, one more dimension.
-
-🤔 **Before you open the next section:** every path from corner to corner consists of exactly the same number of moves, no matter which route you take. How many moves, and how many of them are "down"? If you can answer that, there's a closed form hiding here.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

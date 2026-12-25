@@ -39,18 +39,20 @@ words = ["abc","ab"]                     →  ""   (a prefix can never sort afte
 | "return `""` if invalid" | Two failure modes to find. One is a **cycle** in the constraints; the other is hinted at by example 4 |
 | lowercase letters only | At most 26 nodes. The graph is tiny regardless of input size |
 
+🤔 **Before you open the next section:** take the adjacent words `wrt` and `wrf`. What does that pair tell you about the order of letters, and what does it tell you nothing about?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The recognition step: *"I have pairwise ordering constraints and I need a total order consistent with all of them"* is **exactly** the job description of a [topological sort](../algorithms/topological-sort.md). Same as [Course Schedule II](210-course-schedule-ii.md), just with letters instead of courses.
 
 The real work is **extracting the edges.** How does word-sorting tell you about letter order? Compare two adjacent words character by character. Everything matching tells you nothing. The **first position where they differ** is the one that decided their order — so if `wrt` comes before `wrf`, then `t < f`. And once you've found that first difference, **every later character is irrelevant** and you must stop: `wrt` vs `wrf` says nothing about `r` vs `f`.
 
 That's one edge per adjacent pair, at most. Not one per differing character.
 
-🤔 **Before you open the next section:** example 4 is `["abc","ab"]`, and it returns `""` without any cycle. What's wrong with it? What does real dictionary ordering say about a word and a word that starts with it?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** example 4 is `["abc","ab"]`, and it returns `""` without any cycle. What's wrong with it? What does real dictionary ordering say about a word and a word that starts with it?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

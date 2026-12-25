@@ -33,6 +33,13 @@ nums = [1,2,3]      →  3
 
 The temptation is to write a new DP with extra state — "did I rob house 0?" carried through the whole pass. That works, but it's more machinery than the problem needs.
 
+🤔 **Before you open the next section:** if you already knew whether house 0 was robbed, what would be left of the problem?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The better move is to **turn the new constraint into a case split.** The circle adds precisely one rule: *houses 0 and n-1 cannot both be robbed.* So consider the possibilities for house 0:
 
 - **House 0 is not robbed** → the wraparound can't fire, so houses `1 .. n-1` are just a plain line.
@@ -42,12 +49,7 @@ Either way you're left with a **linear** House Robber problem. Solve both and ta
 
 There's a subtle point that makes this airtight, and it's the thing to be ready to defend. Case 1 says "0 is not robbed," but solving `nums[1:]` doesn't *force* anything about house 0 — it merely makes it unavailable. Likewise `nums[:-1]` doesn't force you to rob house 0, only permits it. So the two cases **overlap**: a solution robbing neither endpoint appears in both. That's harmless. Overlap can't produce a wrong answer for a `max` — it would only be a problem if you were *counting*. What matters is that every legal solution appears in **at least one** case, and every candidate considered is **legal**. Both hold.
 
-🤔 **Before you open the next section:** if you just ran the linear solution on the whole array and then subtracted something when both endpoints were used — why would that be hard to get right? What's cleaner about splitting the problem before you start?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if you just ran the linear solution on the whole array and then subtracted something when both endpoints were used — why would that be hard to get right? What's cleaner about splitting the problem before you start?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

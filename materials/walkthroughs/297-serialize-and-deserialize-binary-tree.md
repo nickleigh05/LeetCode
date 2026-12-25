@@ -53,6 +53,13 @@ Consider serializing a plain preorder traversal with no null markers:
 
 Two different trees, one string. **The shape information was lost**, because nothing records where a child was missing.
 
+🤔 **Before you open the next section:** what is the least you could add to the string so that these two trees stop looking the same?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The fix: write a marker for every absent child.** Then the string encodes shape as well as values:
 
 ```
@@ -62,12 +69,7 @@ tree 2:  1, 2, 3, N, N, N, N      ← now distinguishable ✅
 
 That connects directly to [problem 105](105-construct-binary-tree-from-preorder-and-inorder-traversal.md), where preorder alone was insufficient and **inorder** supplied the missing boundaries. Here, **null markers** supply them instead — and they're cheaper, since you only need one traversal.
 
-🤔 **Before you open the next section:** with null markers included, why can the decoder rebuild the tree by reading the sequence strictly left to right, never needing to look ahead?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** with null markers included, why can the decoder rebuild the tree by reading the sequence strictly left to right, never needing to look ahead?
 
 | Approach | How it works | Verdict |
 |---|---|---|

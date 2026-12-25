@@ -36,6 +36,13 @@ Example 3 is the one to study. `"catsandog"` with `["cats","dog","sand","and","c
 
 That's the DP signal, and now the standard question: stand at position `i` and ask about the **first word**.
 
+🤔 **Before you open the next section:** if some word matches at position `i`, what has to be true of the rest of the string for the whole thing to work?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 If `s[i:]` can be segmented, then some dictionary word matches at position `i`, and the **remainder after it** can also be segmented. Try every word:
 
 ```
@@ -45,12 +52,7 @@ canBreak(i) = OR over words w of
 
 Compare to [Coin Change](322-coin-change.md): there, `amount` was consumed by coins; here, the string is consumed by words. Same unbounded structure. The difference is that coins subtract a value while words must *match characters* — so each branch has a verification step attached.
 
-🤔 **Before you open the next section:** what should `canBreak(n)` be — can the empty remainder be segmented? Compare your reasoning to `ways("") = 1` in [Decode Ways](91-decode-ways.md). What goes wrong if you say `False`?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what should `canBreak(n)` be — can the empty remainder be segmented? Compare your reasoning to `ways("") = 1` in [Decode Ways](91-decode-ways.md). What goes wrong if you say `False`?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -70,7 +72,7 @@ Compare to [Coin Change](322-coin-change.md): there, `amount` was consumed by co
 
 **Why bottom-up over memoized recursion?** Same complexity, no stack. n = 300 wouldn't overflow Python's limit, so this is a milder preference here than in Coin Change — but the iterative version is still easier to reason about, and the base case sits visibly at the top.
 
-**The base case, answering section 1's question: `dp[n] = True`.** The empty remainder *is* segmentable — into zero words. If you set it `False`, every chain terminates in failure and the answer is always `false`. It's the same "reaching the end is success" seed as [Decode Ways](91-decode-ways.md), and it's the value the entire array is built from.
+**The base case, answering the question above: `dp[n] = True`.** The empty remainder *is* segmentable — into zero words. If you set it `False`, every chain terminates in failure and the answer is always `false`. It's the same "reaching the end is success" seed as [Decode Ways](91-decode-ways.md), and it's the value the entire array is built from.
 
 </details>
 

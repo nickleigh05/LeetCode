@@ -41,6 +41,13 @@ s = "mississippi", p = "mis*is*p*."  →  false
 
 The crucial realization is that **`*` is never processed on its own.** The atomic unit of a pattern isn't a character — it's either a single character (or `.`), or a **two-character `x*` pair**. So when standing at position `j` in the pattern, the first thing to ask is: *is the next character a `*`?* That question determines everything.
 
+🤔 **Before you open the next section:** you're at one element of the pattern. What are your choices if no `*` follows it? And if one does?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Case A — no `*` follows** (`p[j]` is a plain character or `.`). Then `p[j]` must match `s[i]` exactly once. Match and advance both, or fail:
 
 ```
@@ -58,12 +65,7 @@ That second branch is the subtle one. After consuming one character you stay at 
 
 And "matches" means `p[j] == s[i]` **or** `p[j] == '.'`, with the additional requirement that `s[i]` exists at all.
 
-🤔 **Before you open the next section:** the zero-occurrence branch (`dp(i, j+2)`) doesn't look at `s[i]` at all. Why must it be tried even when `s` is completely exhausted? Think about `s = ""` with `p = "a*b*"`.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the zero-occurrence branch (`dp(i, j+2)`) doesn't look at `s[i]` at all. Why must it be tried even when `s` is completely exhausted? Think about `s = ""` with `p = "a*b*"`.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -82,7 +84,7 @@ And "matches" means `p[j] == s[i]` **or** `p[j] == '.'`, with the additional req
 
 **Why recursion rather than a bottom-up table.** They're equivalent, but the recursion mirrors the case analysis exactly — "look ahead for a `*`, then branch" — while the table version needs careful 1-indexed offsets and a separate initialization for the first row (patterns like `a*b*` matching an empty string). **Write the recursion; mention the table.**
 
-**Why the zero-occurrence branch comes first** and is unconditional — answering section 1's question. `dp(i, j+2)` skips the whole `x*` pair without consuming any input, and it must be available **even when `s` is exhausted**. With `s = ""` and `p = "a*b*"`, the only path to success is skipping both pairs. Guarding that branch behind a character match would make every trailing-`*` pattern fail on an empty remainder.
+**Why the zero-occurrence branch comes first** and is unconditional — answering the question above. `dp(i, j+2)` skips the whole `x*` pair without consuming any input, and it must be available **even when `s` is exhausted**. With `s = ""` and `p = "a*b*"`, the only path to success is skipping both pairs. Guarding that branch behind a character match would make every trailing-`*` pattern fail on an empty remainder.
 
 </details>
 

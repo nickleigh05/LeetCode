@@ -33,6 +33,13 @@ nums = [3,2,3,1,2,4,5,5,6], k = 4  →  4
 
 **Why you can do better.** Sorting produces a **total order** — it tells you the rank of *every* element. You asked for **one** rank. Almost all of that work is discarded.
 
+🤔 **Before you open the next section:** you only need one rank. What could you throw away as you go, so that you never sort the whole array?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Two ways to avoid it:
 
 **1. The size-k heap** — exactly [problem 703](703-kth-largest-element-in-a-stream.md)'s technique. Keep the k largest values in a min-heap; its root is the k-th largest. O(n log k) time, O(k) space.
@@ -41,12 +48,7 @@ Two ways to avoid it:
 
 ⚠️ **The key difference from [703](703-kth-largest-element-in-a-stream.md):** this array is **fixed and fully available**. That unlocks Quickselect, which needs random access to the whole array — impossible on a stream. Same question, different constraint, different optimal answer.
 
-🤔 **Before you open the next section:** if a partition step tells you the pivot landed at index `p`, and you want the element at index `t`, why do you only ever need to recurse into one half?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if a partition step tells you the pivot landed at index `p`, and you want the element at index `t`, why do you only ever need to recurse into one half?
 
 | Approach | Time | Space | Verdict |
 |---|---|---|---|

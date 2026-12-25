@@ -45,6 +45,13 @@ Two requirements pull in opposite directions:
 
 **Neither one alone can do it.** A hash map can't tell you what's oldest; a list can't find a key without scanning.
 
+🤔 **Before you open the next section:** a hash map finds the key, and an ordered structure tracks recency. How could you join the two so that each covers the other's weakness?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 So: **use both, and make them point at each other.**
 
 What ordered structure supports O(1) *removal from the middle*? Not an array — deleting from the middle shifts everything, O(n). But a **doubly linked list** can splice a node out in O(1) — *provided you already have a reference to that node.*
@@ -56,12 +63,7 @@ hash map:  key → node
 list:      MRU ←→ … ←→ LRU     (order = recency)
 ```
 
-🤔 **Before you open the next section:** why does the linked list need to be **doubly** linked? What breaks if each node only knows its `next`?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why does the linked list need to be **doubly** linked? What breaks if each node only knows its `next`?
 
 | Approach | `get` | `put` | Verdict |
 |---|---|---|---|

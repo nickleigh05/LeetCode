@@ -35,6 +35,13 @@ root = [1,2]        →  1
 | "number of **edges**" | ⚠️ Edges, not nodes. A two-node path has length **1**. This differs from [Maximum Depth](104-maximum-depth-of-binary-tree.md), which counts nodes |
 | n up to 10⁴ | O(n) expected; an O(n²) approach would be 10⁸ |
 
+🤔 **Before you open the next section:** draw any path and find its highest node. How long is the longest path that peaks there, in terms of that node's two subtrees?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The observation that cracks it.** Any path in a binary tree has a **highest point** — a single node where it stops going up and starts going down. Below that node, the path descends into the left subtree on one side and the right subtree on the other.
 
 ```
@@ -57,12 +64,7 @@ And the diameter is the maximum of that over **every** node — you don't know i
 
 One traversal, two results: the returned value (depth) and an accumulated side effect (the best diameter).
 
-🤔 **Before you open the next section:** the function needs to *return* a depth but also *record* a maximum. Where can that maximum live, given that recursion returns only one value?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the function needs to *return* a depth but also *record* a maximum. Where can that maximum live, given that recursion returns only one value?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

@@ -32,16 +32,18 @@ Given a string `s`, return `true` if it is a palindrome.
 | n up to 2·10⁵ | O(n) is expected. Comfortable, but don't do anything quadratic |
 | "printable ASCII" | Spaces, punctuation, digits all appear. Digits *are* alphanumeric and **do** count |
 
-The shape of a palindrome check is inherently symmetric: first vs. last, second vs. second-to-last, converging on the middle. That symmetry is what makes **two pointers** the natural fit — one cursor at each end, walking toward each other.
-
-The only complication is the junk. Rather than building a cleaned copy of the string first, you can skip junk *in place* as each pointer moves.
-
-🤔 **Before you open the next section:** you could clean the string first and then compare it to its reverse. What does that cost you that walking two pointers doesn't?
+🤔 **Before you open the next section:** cleaning the string and comparing it to its reverse works. How much extra memory does that take, and could you compare the characters without building a new string at all?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The shape of a palindrome check is inherently symmetric: first vs. last, second vs. second-to-last, converging on the middle. That symmetry is what makes **two pointers** the natural fit — one cursor at each end, walking toward each other.
+
+The only complication is the junk. Rather than building a cleaned copy of the string first, you can skip junk *in place* as each pointer moves.
+
+🤔 **Before you read on:** you could clean the string first and then compare it to its reverse. What does that cost you that walking two pointers doesn't?
 
 | Approach | How it works | Time | Extra space | Verdict |
 |---|---|---|---|---|

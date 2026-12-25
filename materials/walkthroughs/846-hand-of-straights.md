@@ -38,18 +38,20 @@ The observation in row 3 is the one that matters, so state it precisely:
 
 That's what makes a greedy possible. Normally "partition into groups" is a combinatorial nightmare, but here you never choose a *group* — you only choose a **starting value**, and everything else follows.
 
+🤔 **Before you open the next section:** look at the smallest card left in the hand. What do you know for certain about the group it ends up in?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Now, which starting value? Look at the **smallest card remaining in the whole hand**. It has to be in *some* group. And within that group it must be the smallest member — nothing smaller exists to sit below it. So the group containing it is forced: it runs from that card upward.
 
 **There is no choice to make.** The smallest remaining card's group is completely determined, so you form it, remove those cards, and repeat. If the required consecutive cards aren't available, the answer is `false` — not because you picked wrong, but because **there was nothing else to pick.**
 
 That's the strongest kind of greedy: not "this choice looks best" but **"this is the only legal choice."**
 
-🤔 **Before you open the next section:** if the smallest remaining card is a 5 and there are **three** copies of it, how many groups must start at 5? Could you handle them one at a time, or is there a shortcut?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if the smallest remaining card is a 5 and there are **three** copies of it, how many groups must start at 5? Could you handle them one at a time, or is there a shortcut?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -65,7 +67,7 @@ That's the strongest kind of greedy: not "this choice looks best" but **"this is
 
 Contrast [Coin Change](322-coin-change.md), where the greedy fails precisely because the largest coin *isn't* forced. Here the constraint structure removes the choice entirely.
 
-**The batching insight** — the answer to section 1's question. If the smallest remaining value has **three** copies, then three separate groups must start there, and each needs the same consecutive run. Rather than looping three times, you handle all three at once: require `count[next] >= 3` for each subsequent value and subtract 3.
+**The batching insight** — the answer to the question above. If the smallest remaining value has **three** copies, then three separate groups must start there, and each needs the same consecutive run. Rather than looping three times, you handle all three at once: require `count[next] >= 3` for each subsequent value and subtract 3.
 
 That's what `needed` does below, and it's a real optimization. Without it, a hand like 5000 copies of `1` plus 5000 of `2` and `3` would loop 5000 times; with it, one pass over three distinct values.
 
@@ -104,7 +106,7 @@ for card in sorted(count):
 ```
 **Iterate the distinct values in ascending order.** `sorted(count)` sorts the *keys*, not the full hand — so if there are many duplicates this is much shorter than `sorted(hand)`.
 
-Ascending order is what makes the greedy valid: each `card` you reach is the smallest value that still has cards left, which (by section 1) is forced to start a group.
+Ascending order is what makes the greedy valid: each `card` you reach is the smallest value that still has cards left, which (by section 2) is forced to start a group.
 → [sorting-key](../syntax/sorting-key.md) · [for-loop](../syntax/for-loop.md) · [dict-basics](../syntax/dict-basics.md)
 
 ```python

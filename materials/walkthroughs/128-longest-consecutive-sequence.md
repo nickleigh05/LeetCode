@@ -34,14 +34,16 @@ nums = [0,3,7,2,5,8,4,6,0,1]    →  9      (the run 0..8)
 
 The O(n) requirement is the entire problem. Sorting is ruled out by the complexity, so you need a way to measure run lengths **without ever putting the numbers in order**.
 
-The reframe that unlocks it: a run like `1,2,3,4` gets counted repeatedly if you start walking from every one of its members. But every run has exactly **one** starting element — and there's a local test for it: **`x` starts a run if and only if `x - 1` is absent.** Only walk from those, and each run is measured exactly once.
-
-🤔 **Before you open the next section:** if you could ask "is the value `x` present?" in O(1), how would you find where a run *begins* — and why does only starting there keep the total work linear?
+🤔 **Before you open the next section:** suppose you could ask "is the value `x` present?" in O(1). How would you measure a run, and which of its members would be a waste to start from?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The reframe that unlocks it: a run like `1,2,3,4` gets counted repeatedly if you start walking from every one of its members. But every run has exactly **one** starting element — and there's a local test for it: **`x` starts a run if and only if `x - 1` is absent.** Only walk from those, and each run is measured exactly once.
+
+🤔 **Before you read on:** if you could ask "is the value `x` present?" in O(1), how would you find where a run *begins* — and why does only starting there keep the total work linear?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

@@ -36,6 +36,13 @@ intervals = [[1,4],[2,3]]                  →  [[1,4]]
 
 Two intervals `[a, b]` and `[c, d]` overlap when `a <= d` **and** `c <= b`. That's a two-sided condition, and checking it for every pair is O(n²) — plus the chaining problem, since merging two intervals can create a new one that now overlaps something you already passed.
 
+🤔 **Before you open the next section:** if the intervals arrived in order of start time, what would you need to check to know whether the next one overlaps?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Sorting by start time collapses both difficulties at once.** Once the intervals are in ascending order of start, walk them left to right maintaining a "current merged interval." For each new interval:
 
 - Its start is **≥** the current merged interval's start (guaranteed by the sort).
@@ -45,14 +52,9 @@ Half the condition became free.
 
 And the chaining problem disappears too. **If a new interval doesn't overlap the current merged one, it can't overlap anything earlier either** — because everything earlier started even sooner and the merged interval already absorbed the largest end among them. So you can close the current group permanently and start a new one, never looking back.
 
-That's the answer to the question in the file's original prompt: sorting by start guarantees that anything overlapping the current group is **immediately next**, so one pass suffices.
+Sorting by start guarantees that anything overlapping the current group is **immediately next**, so one pass suffices.
 
-🤔 **Before you open the next section:** when you merge a new interval into the current one, the new end is `max(merged.end, interval.end)` rather than just `interval.end`. Which input makes that distinction matter?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** when you merge a new interval into the current one, the new end is `max(merged.end, interval.end)` rather than just `interval.end`. Which input makes that distinction matter?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -124,7 +126,7 @@ Grab the current group. `merged[-1]` is Python's [negative index](../syntax/list
 
 `interval[0] <= last_interval[1]` — the new interval starts at or before the group ends, so they overlap. This is the **one-sided** test the sort bought you: the other half (`last_interval[0] <= interval[1]`) is automatic, since sorting guarantees `last_interval[0] <= interval[0] <= interval[1]`.
 
-`max(last_interval[1], interval[1])` — **and this is the answer to section 1's question.** The new interval might be entirely *inside* the current group: `[[1,4],[2,3]]`. Writing `last_interval[1] = interval[1]` would shrink the group's end from 4 to 3, losing coverage. The `max` is what makes containment work.
+`max(last_interval[1], interval[1])` — **and this is the answer to section 2's question.** The new interval might be entirely *inside* the current group: `[[1,4],[2,3]]`. Writing `last_interval[1] = interval[1]` would shrink the group's end from 4 to 3, losing coverage. The `max` is what makes containment work.
 
 The mutation modifies the list in `merged` directly, since `last_interval` is a reference.
 → [comparison-operators](../syntax/comparison-operators.md) · [min-max-key](../syntax/min-max-key.md) · [nested-lists](../syntax/nested-lists.md)

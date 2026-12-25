@@ -44,6 +44,13 @@ That reduces the search from C(81, 9) ≈ 2.6 × 10¹¹ down to at most 9⁹ ≈
 
 **So the recursion is: one level per row.** At row `r`, try each column; if it's safe, place a queen and recurse to row `r + 1`.
 
+🤔 **Before you open the next section:** write `row - col` in every cell of a 4 × 4 board, then do the same with `row + col`. What do you notice along the diagonals?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The second insight — how to test diagonals in O(1).** Scanning the board for conflicts would be O(n) per check. Instead, notice the arithmetic:
 
 ```
@@ -62,12 +69,7 @@ row 3:     3    4    5    6
 
 **Each diagonal has a unique identity: `row - col` for one direction, `row + col` for the other.** So a set of "attacked diagonals" makes the check a single hash lookup.
 
-🤔 **Before you open the next section:** you now have three things to mark when placing a queen. What does that imply about the un-choose step?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** you now have three things to mark when placing a queen. What does that imply about the un-choose step?
 
 | Approach | How it works | Verdict |
 |---|---|---|

@@ -36,6 +36,13 @@ numbers = [-1,0],      target = -1  →  [1,2]
 
 The question to sit with: **what does sortedness let you do that you couldn't before?**
 
+🤔 **Before you open the next section:** add the smallest number and the largest. If that sum is too big, which of the two can you rule out completely?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Look at the two extremes — the smallest element and the largest. Their sum tells you something *decisive*:
 
 - If `smallest + largest > target`, the sum is too big. The largest element is too large to pair with **anything** (it's already paired with the smallest possible partner), so it can be discarded entirely.
@@ -43,12 +50,7 @@ Look at the two extremes — the smallest element and the largest. Their sum tel
 
 Either way you eliminate one element per comparison — and you never have to look at it again.
 
-🤔 **Before you open the next section:** if the sum of the two ends is too large, which pointer should move, and why is it safe to throw that element away forever?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if the sum of the two ends is too large, which pointer should move, and why is it safe to throw that element away forever?
 
 | Approach | How it works | Time | Extra space | Verdict |
 |---|---|---|---|---|

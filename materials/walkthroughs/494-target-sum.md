@@ -37,6 +37,13 @@ The brute force writes itself: at each index, branch on `+` and `−`, and when 
 
 Now the DP question — **do the branches ever collide?**
 
+🤔 **Before you open the next section:** take `[1,1,1]` and write out the running totals after two numbers. How many sign patterns are there, and how many different totals?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Consider `nums = [1, 1, 1]`. After two decisions there are four sign patterns, but only **three** distinct running totals: `+1+1 = 2`, `+1−1 = 0`, `−1+1 = 0`, `−1−1 = −2`. Two different paths arrive at the same place.
 
 And here's the key: **once you're at index 2 with a total of 0, it does not matter how you got there.** The number of ways to finish is identical for both. So the state that actually determines the future is just:
@@ -47,12 +54,7 @@ And here's the key: **once you're at index 2 with a total of 0, it does not matt
 
 Not the sign pattern, not the path — those are history, and history is irrelevant. That's exactly the condition for memoization, and the state having **two** components is what puts this in Unit 14.
 
-🤔 **Before you open the next section:** with `sum(nums) <= 1000`, how many distinct `(index, total)` pairs can there be? Compare that number to 2²⁰. Which one grows when you add another element to the array?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** with `sum(nums) <= 1000`, how many distinct `(index, total)` pairs can there be? Compare that number to 2²⁰. Which one grows when you add another element to the array?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

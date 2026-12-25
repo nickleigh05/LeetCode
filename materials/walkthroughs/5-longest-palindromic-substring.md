@@ -27,11 +27,18 @@ s = "a"       →  "a"
 |---|---|
 | "**substring**", not subsequence | **Contiguous.** That's a huge restriction and it's good news — there are only O(n²) substrings, not 2ⁿ subsequences |
 | "**longest**" | Optimization. You'll examine candidates and keep a running best |
-| "palindrome" | Symmetry around a center. That word should immediately make you think *two pointers moving outward*, not *compare the string to its reverse* |
+| "palindrome" | Symmetry around a center. Keep that picture in mind; it's more useful than *compare the string to its reverse* |
 | `"babad"` accepts either answer | Ties don't matter, so no tie-breaking logic is needed |
 | `n <= 1000` | n² = 10⁶ — **fine**. n³ = 10⁹ — **not fine**. That gap is the whole difficulty budget: you must avoid the brute force but needn't reach O(n) |
 
-Now the structural insight. There are O(n²) substrings, and checking each for palindromicity costs O(n) — that's the O(n³) you can't afford. So the question becomes: **how do you check many substrings without paying the check?**
+Now look at the cost. There are O(n²) substrings, and checking each for palindromicity costs O(n) — that's the O(n³) you can't afford. So the question becomes: **how do you check many substrings without paying the check?**
+
+🤔 **Before you open the next section:** `"racecar"` contains `"aceca"`, which contains `"cec"`. How could knowing that a short string is a palindrome make checking a longer one cheap?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 The answer comes from what a palindrome *is*. It's not an arbitrary string that happens to have a property — it's a structure **built outward from a center**. `"racecar"` is `"c"` wrapped in `"e…e"`, wrapped in `"c…c"`, wrapped in `"a…a"`, wrapped in `"r…r"`. Every palindrome has exactly one center, and every palindrome contains a smaller palindrome at its heart.
 
@@ -39,12 +46,7 @@ So instead of picking substrings and testing them, **pick centers and grow them.
 
 The one wrinkle: `"aba"` has a center *on* a character, while `"abba"` has a center *between* two characters. Odd and even lengths need separate treatment.
 
-🤔 **Before you open the next section:** how many centers are there in a string of length n? Count the character positions and the gaps between them — and once you have that number, what's the total cost of expanding from all of them?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** how many centers are there in a string of length n? Count the character positions and the gaps between them — and once you have that number, what's the total cost of expanding from all of them?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

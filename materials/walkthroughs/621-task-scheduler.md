@@ -39,9 +39,16 @@ tasks = ["A","A","A","B","B","B"], n = 0  →  6      (no cooldown)
 | **uppercase letters only** | ≤ 26 distinct task types — a bounded alphabet, which shapes the complexity |
 | task labels are interchangeable | Only the **counts** matter, never which specific letter |
 
-**The first realization: only counts matter.** `["A","A","B"]` and `["X","X","Y"]` are the same problem. So begin by counting frequencies — the actual letters are irrelevant.
+**Only counts matter.** `["A","A","B"]` and `["X","X","Y"]` are the same problem. So begin by counting frequencies — the actual letters are irrelevant.
 
-**The second: the most frequent task is the bottleneck.** In the first example, `A` appears 3 times with cooldown 2, so the A's alone force a skeleton:
+🤔 **Before you open the next section:** take `A` three times with a cooldown of 2 and sketch the timeline. Which task would you run first, and what can go in the gaps?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+**The most frequent task is the bottleneck.** In the first example, `A` appears 3 times with cooldown 2, so the A's alone force a skeleton:
 
 ```
 A _ _ A _ _ A          the gaps MUST be at least 2 wide
@@ -55,12 +62,7 @@ Everything else has to fit into those gaps — or the gaps stay idle.
 
 **The extra complication over a plain heap:** a task that's just run isn't available again for `n` units. So it can't go straight back into the heap — it has to **wait** somewhere until its cooldown expires. That's a second structure: a queue of cooling-down tasks, ordered by when they become ready.
 
-🤔 **Before you open the next section:** if a task has just been executed at time `t`, at what time does it become eligible again — and what makes a queue the right place to park it?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if a task has just been executed at time `t`, at what time does it become eligible again — and what makes a queue the right place to park it?
 
 | Approach | How it works | Verdict |
 |---|---|---|

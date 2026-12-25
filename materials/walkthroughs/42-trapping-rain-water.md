@@ -27,6 +27,23 @@ height = [4,2,0,3,2,5]  →  9
 <details>
 <summary><b>1 · Scan the problem</b> — what the words are telling you</summary>
 
+| The statement says | Which really means |
+|---|---|
+| "how much water is **trapped**" | Total volume — so per-column depths just **add up**. No merging of basins needed |
+| bars have **width 1** | Volume = depth, arithmetically. No area calculation |
+| n up to 2·10⁴ | O(n²) = 4·10⁸ is borderline-dead; aim for O(n) |
+| heights can be **0** | Flat gaps are normal, and water sits above them fine |
+| non-negative | No negative depths to reason about |
+
+⚠️ Note how this differs from [Container With Most Water](11-container-with-most-water.md), which looks like the same picture: there, intermediate bars are ignored and you want *one* best pair. Here, **every** bar matters — they're both the walls and the floor.
+
+🤔 **Before you open the next section:** pick one bar. How deep is the water directly above it, and which other bars decide that?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The reframe that makes this tractable: **stop thinking about pools, start thinking about columns.** Don't try to identify basins and measure them — instead ask, for each index independently, *how deep is the water directly above this bar?*
 
 For a single position `i`:
@@ -39,22 +56,7 @@ Water at `i` is held in by the tallest wall on each side, and it spills over whi
 
 Sum that over every index and you're done. One hard geometry problem became n independent easy ones.
 
-| The statement says | Which really means |
-|---|---|
-| "how much water is **trapped**" | Total volume — so per-column depths just **add up**. No merging of basins needed |
-| bars have **width 1** | Volume = depth, arithmetically. No area calculation |
-| n up to 2·10⁴ | O(n²) = 4·10⁸ is borderline-dead; aim for O(n) |
-| heights can be **0** | Flat gaps are normal, and water sits above them fine |
-| non-negative | No negative depths to reason about |
-
-⚠️ Note how this differs from [Container With Most Water](11-container-with-most-water.md), which looks like the same picture: there, intermediate bars are ignored and you want *one* best pair. Here, **every** bar matters — they're both the walls and the floor.
-
-🤔 **Before you open the next section:** the formula needs the max to the left *and* the max to the right of every index. The obvious way is to precompute two arrays. Can you get both without storing either?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the formula needs the max to the left *and* the max to the right of every index. The obvious way is to precompute two arrays. Can you get both without storing either?
 
 | Approach | How it works | Time | Extra space | Verdict |
 |---|---|---|---|---|

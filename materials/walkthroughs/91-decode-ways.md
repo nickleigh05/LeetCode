@@ -32,6 +32,13 @@ s = "10"      →  1      only "J" (10); the 0 cannot stand alone
 | a `0` alone decodes to nothing | There's no letter 0, so a standalone `"0"` kills the entire branch. This is the constraint that turns a clean Fibonacci into a conditional one |
 | `n <= 100` | Tiny. O(n) is overkill-fast; the difficulty here is **correctness on edge cases**, not performance |
 
+🤔 **Before you open the next section:** you're at position `i`. What are the only two moves you can make, and when is each one illegal?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The skeleton is Climbing Stairs. Stand at position `i` and ask what the *first* move can be:
 
 - **Take one digit** — valid if `s[i]` isn't `"0"`. Then the rest is however many ways `s[i+1:]` decodes.
@@ -49,12 +56,7 @@ The two guards are where all the failures live, so read them precisely:
 - `"27"` → 27 > 26, so no pair; only two singles.
 - `"06"` → the pair is 6, not "06" — a leading zero means it isn't a two-digit group at all. Testing `int(s[i:i+2]) <= 26` alone would wrongly accept it, which is exactly why the lower bound is **10**, not 1.
 
-🤔 **Before you open the next section:** what should `ways("")` be — the number of ways to decode an empty string? Think carefully: is it 0 or 1? Your answer determines whether the whole recursion returns anything at all.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what should `ways("")` be — the number of ways to decode an empty string? Think carefully: is it 0 or 1? Your answer determines whether the whole recursion returns anything at all.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -65,7 +67,7 @@ The two guards are where all the failures live, so read them precisely:
 
 **The decision:** the guarded recurrence, computed **backwards** with two rolling variables.
 
-**Why backwards?** Because the recurrence is naturally stated in terms of *suffixes*: `ways(i)` means "ways to decode `s[i:]`", which depends on `s[i+1:]` and `s[i+2:]`. Iterating from the end means those are already computed when you need them. You can equally define `dp[i]` over *prefixes* and go forwards — that version is just as correct and equally common. Suffix-backwards is chosen here because the base case is cleaner, which brings us to the question from section 1.
+**Why backwards?** Because the recurrence is naturally stated in terms of *suffixes*: `ways(i)` means "ways to decode `s[i:]`", which depends on `s[i+1:]` and `s[i+2:]`. Iterating from the end means those are already computed when you need them. You can equally define `dp[i]` over *prefixes* and go forwards — that version is just as correct and equally common. Suffix-backwards is chosen here because the base case is cleaner, which brings us to the question above.
 
 **`ways("") = 1`, not 0.** This trips everyone. The empty string has exactly **one** decoding: the empty message. Setting it to 0 makes every path multiply through zero and the answer is always 0. Think of it as *"you successfully consumed the whole string"* — reaching the end is a success, and it should be counted once. That single value seeds the entire computation.
 

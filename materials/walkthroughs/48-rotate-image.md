@@ -41,6 +41,13 @@ Check it on the 3×3: `(0,0)` holds 1 and lands at `(0, 2)` — top-left goes to
 
 The direct approach is to **cycle four elements at a time**: each element and the three positions it displaces form a 4-cycle, and you rotate the whole cycle with one temporary variable. Do that for every cell in the top-left quadrant and the matrix is rotated. It works, and the index expressions are genuinely nasty.
 
+🤔 **Before you open the next section:** a rotation is awkward to do in one step. Can you find two simple flips of the matrix that give the same result?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The much cleaner route is to factor the rotation into two simple operations.** Look at what a rotation does and ask whether two familiar flips compose into it:
 
 **Step 1 — transpose** (reflect across the main diagonal, swapping `[i][j]` with `[j][i]`):
@@ -61,12 +68,7 @@ The direct approach is to **cycle four elements at a time**: each element and th
 
 That's the answer. **Two reflections compose into a rotation** — a standard fact from geometry, and the reason this decomposition exists at all: reflecting across two lines that meet at angle θ produces a rotation by 2θ. The main diagonal and the vertical centre line meet at 45°, giving a 90° turn.
 
-🤔 **Before you open the next section:** the transpose loop below runs `for j in range(i + 1, n)` rather than `range(n)`. What would happen if it started at 0 instead?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the transpose loop below runs `for j in range(i + 1, n)` rather than `range(n)`. What would happen if it started at 0 instead?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -97,7 +99,7 @@ Four index expressions, each mixing `i`, `j`, and `n-1`, in an order that must b
 | 90° **counter-clockwise** | transpose, then reverse each **column** (or reverse rows first, then transpose) |
 | 180° | reverse each row **and** each column (or reverse the row order and each row) |
 
-**Why the transpose loop must start at `j = i + 1`** — the answer to section 1's question. If it started at 0, every pair would be swapped **twice**: once when visiting `(i, j)` and again at `(j, i)`. Two swaps cancel, so the matrix would come back unchanged. **Starting at `i + 1` visits each unordered pair exactly once**, and it also skips the diagonal, where `[i][i]` would swap with itself.
+**Why the transpose loop must start at `j = i + 1`** — the answer to the question above. If it started at 0, every pair would be swapped **twice**: once when visiting `(i, j)` and again at `(j, i)`. Two swaps cancel, so the matrix would come back unchanged. **Starting at `i + 1` visits each unordered pair exactly once**, and it also skips the diagonal, where `[i][i]` would swap with itself.
 
 **Why not `zip(*matrix)`?** `list(zip(*matrix))` transposes elegantly, but it constructs new tuples — O(n²) extra space and a violation of the constraint. Fine to mention as the idiomatic non-in-place answer; not what's being asked.
 

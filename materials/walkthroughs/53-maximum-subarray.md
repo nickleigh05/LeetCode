@@ -30,6 +30,13 @@ nums = [-3,-1,-2]                →  -1     all negative — the best is the le
 | values can be **negative** | Which is the entire problem. With all-positive input the answer is trivially the whole array |
 | `n <= 10⁵` | n² = 10¹⁰ — dead. **O(n) or O(n log n) required** |
 
+🤔 **Before you open the next section:** look only at subarrays that end exactly at index `i`. How does the best of them relate to the best one ending at `i - 1`?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The insight comes from asking a very specific question. Consider every subarray by **where it ends**, and define:
 
 > `best_ending_here(i)` = the largest sum of any subarray that ends exactly at index `i`.
@@ -52,12 +59,7 @@ Now the greedy reading of that same recurrence, which is why this problem sits i
 
 A negative prefix can only *reduce* whatever follows it. Carrying it forward is strictly worse than starting over — so you drop it, immediately and without regret. **That's the greedy choice, and its justification is one sentence.**
 
-🤔 **Before you open the next section:** this is [Kadane's algorithm](../algorithms/kadane-algorithm.md), and it's usually called DP. But it's also purely greedy. What makes it both — and is there a meaningful difference here?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** this is [Kadane's algorithm](../algorithms/kadane-algorithm.md), and it's usually called DP. But it's also purely greedy. What makes it both — and is there a meaningful difference here?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -73,7 +75,7 @@ A negative prefix can only *reduce* whatever follows it. Carrying it forward is 
 
 Contrast [Maximum Product Subarray](152-maximum-product-subarray.md), where the analogous greedy **fails**: a very negative running *product* is valuable, because one more negative flips it to a large positive. **Sums have no such reversal**, which is exactly why 53 is O(1) state and 152 needs two running values.
 
-**Is it greedy or DP?** (Section 1's question.) Both, honestly. The recurrence `best(i) = max(nums[i], best(i-1) + nums[i])` is textbook DP with a one-cell lookback — and applying the rolling-variable collapse from [Climbing Stairs](70-climbing-stairs.md) reduces it to O(1) space. But because the window is a single cell, the "table" is one number, and the decision at each step is a local, irrevocable choice. **When a DP's lookback shrinks to one cell and the choice is never revisited, it *is* a greedy algorithm.** Kadane's sits exactly on that boundary, which is why textbooks disagree about which chapter it belongs in.
+**Is it greedy or DP?** (The question above.) Both, honestly. The recurrence `best(i) = max(nums[i], best(i-1) + nums[i])` is textbook DP with a one-cell lookback — and applying the rolling-variable collapse from [Climbing Stairs](70-climbing-stairs.md) reduces it to O(1) space. But because the window is a single cell, the "table" is one number, and the decision at each step is a local, irrevocable choice. **When a DP's lookback shrinks to one cell and the choice is never revisited, it *is* a greedy algorithm.** Kadane's sits exactly on that boundary, which is why textbooks disagree about which chapter it belongs in.
 
 **Why not divide and conquer?** It's a legitimate O(n log n) solution and a classic teaching example — split the array, and the answer is the best in the left half, the best in the right half, or the best subarray *crossing* the midpoint (computed by extending outward from the middle). Worth being able to describe, since it's a common follow-up. But it's asymptotically worse and much longer to write.
 
@@ -110,7 +112,7 @@ Start at index **1**, since index 0 is already accounted for in the seeds. Itera
 - **`nums[i]`** — start fresh, discarding everything before.
 - **`cur_sum + nums[i]`** — extend the best subarray that ended at `i-1`.
 
-Take the larger. And note what this expression *quietly* does: it picks `nums[i]` precisely when `cur_sum < 0`, which is the greedy rule from section 1 — **drop a negative running sum** — expressed without an explicit `if`.
+Take the larger. And note what this expression *quietly* does: it picks `nums[i]` precisely when `cur_sum < 0`, which is the greedy rule from section 2 — **drop a negative running sum** — expressed without an explicit `if`.
 
 You could equally write `if cur_sum < 0: cur_sum = 0` before adding `nums[i]`. Same algorithm; the `max` form is more compact and makes the "extend or restart" choice explicit.
 → [min-max-key](../syntax/min-max-key.md) · [arithmetic-operators](../syntax/arithmetic-operators.md) · [kadane-algorithm](../algorithms/kadane-algorithm.md)

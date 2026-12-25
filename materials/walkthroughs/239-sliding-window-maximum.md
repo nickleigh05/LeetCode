@@ -45,16 +45,16 @@ A **maximum** doesn't work that way. Adding an element is easy — compare with 
 
 So the real question is: **what should you remember so that removals don't force a rescan?**
 
-The insight. Consider two elements in the window, `nums[i]` and `nums[j]` with `i < j` and `nums[i] <= nums[j]`. Can `nums[i]` ever be the answer for a future window? No — any future window containing `i` also contains `j` (since `j` is further right and windows only move right), and `nums[j]` is at least as large. **`nums[i]` is permanently useless.**
-
-So you only need to keep elements that are *strictly decreasing* from front to back. That collection is a **monotonic deque**, and its front is always the current maximum.
-
 🤔 **Before you open the next section:** if a smaller element arrives *after* a bigger one, can the smaller one ever be a window maximum? What if it arrives *before*?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The insight. Consider two elements in the window, `nums[i]` and `nums[j]` with `i < j` and `nums[i] <= nums[j]`. Can `nums[i]` ever be the answer for a future window? No — any future window containing `i` also contains `j` (since `j` is further right and windows only move right), and `nums[j]` is at least as large. **`nums[i]` is permanently useless.**
+
+So you only need to keep elements that are *strictly decreasing* from front to back. That collection is a **monotonic deque**, and its front is always the current maximum.
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|
@@ -73,7 +73,7 @@ Given that, `queue[0]` is *always* the index of the current window's maximum —
 
 Two maintenance rules keep the invariant true:
 
-1. **Back (before pushing `i`):** pop while `nums[back] < nums[i]`. Those elements are smaller *and* older, so by the argument in section 1 they can never be a maximum again. This is what keeps the deque decreasing.
+1. **Back (before pushing `i`):** pop while `nums[back] < nums[i]`. Those elements are smaller *and* older, so by the argument above they can never be a maximum again. This is what keeps the deque decreasing.
 2. **Front (after pushing):** if `queue[0]` has slid out of the window, pop it. This is why we store **indices, not values** — you can't tell from a value whether it's still in range.
 
 **Why a deque and not a stack or queue?** You need to remove from **both** ends: the back for the monotonic property, the front for the window boundary. `collections.deque` gives O(1) at both. A list would make `pop(0)` an O(n) shift, silently degrading the whole thing to O(n²).

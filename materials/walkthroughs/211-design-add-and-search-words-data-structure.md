@@ -54,6 +54,13 @@ A dot removes that determinism:
 search(".ad")  →  at the dot, ANY of b/d/m could be right
 ```
 
+🤔 **Before you open the next section:** at that dot, which children could lead to a match, and what should happen when one of them fails?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 You can't know which branch leads to a match without trying. So the walk becomes a **search over a tree of possibilities** — and "try each option, succeed if any works" is depth-first search with backtracking.
 
 **The structural shift is the lesson:**
@@ -63,12 +70,7 @@ You can't know which branch leads to a match without trying. So the walk becomes
 | [208](208-implement-trie-prefix-tree.md) `search` | a **walk** — one path | O(L) |
 | **211** `search` | a **DFS** — branch at each dot | O(26^d · L) |
 
-🤔 **Before you open the next section:** at a dot you recurse into every child. What should the function return if *one* branch matches but the others don't?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** at a dot you recurse into every child. What should the function return if *one* branch matches but the others don't?
 
 | Approach | How it works | Search time | Verdict |
 |---|---|---|---|

@@ -29,10 +29,19 @@ board = [["A","B","C","E"],       word = "ABCCED"  →  true
 | The statement says | Which really means |
 |---|---|
 | "**sequentially adjacent**" | A path through the grid, stepping up/down/left/right — a DFS over a 2-D grid |
-| "may not be used **more than once**" | ⚠️ Mark cells as visited *during* a path, and **un-mark on the way back** — that's the backtracking |
+| "may not be used **more than once**" | ⚠️ A cell is off-limits for the rest of **this** path. Is it off-limits for other paths too? |
 | return `true`/`false` | Existence only, so you can **return at the first success** |
 | the word can start **anywhere** | Try a search from every cell |
 | grid ≤ 6×6, word ≤ 15 | Tiny — exponential search is expected |
+
+**The shape of the search.** At each step you're at some grid cell, needing to match `word[i]`. You have up to 4 moves, and the word must be matched in order. That's a decision tree of depth `len(word)` with branching factor ≤ 4.
+
+🤔 **Before you open the next section:** you need to mark a cell as "in use" without allocating a separate structure. What could you overwrite it with, given the constraints?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 **Why the "no reuse" rule needs backtracking rather than a permanent visited set.** Consider `"ABCB"` on the example board: `A → B → C` works, but then the next `B` would have to be the same cell used at step 2. That must fail.
 
@@ -45,15 +54,6 @@ mark  →  explore all 4 neighbours  →  UN-mark
 ```
 
 That's exactly [Subsets](78-subsets.md)'s choose → explore → un-choose, but the "choice" is *"this cell is part of my current path"* rather than *"this element is in my subset"*.
-
-**The shape of the search.** At each step you're at some grid cell, needing to match `word[i]`. You have up to 4 moves, and the word must be matched in order. That's a decision tree of depth `len(word)` with branching factor ≤ 4.
-
-🤔 **Before you open the next section:** you need to mark a cell as "in use" without allocating a separate structure. What could you overwrite it with, given the constraints?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
 
 | Approach | How it works | Verdict |
 |---|---|---|

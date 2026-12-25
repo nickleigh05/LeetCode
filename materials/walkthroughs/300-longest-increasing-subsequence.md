@@ -31,6 +31,13 @@ nums = [7,7,7,7,7]             →  1      strictly increasing, so equal values 
 | "return the **length**" | You don't have to produce the sequence itself. That's a real simplification, and it's what makes the fast approach possible |
 | `n <= 2500` | n² = 6.25 × 10⁶ — **passes**. So O(n²) is acceptable here, and O(n log n) is the stretch answer rather than a requirement |
 
+🤔 **Before you open the next section:** say you already knew the length of the longest increasing subsequence ending at each earlier index. How would you use those to find the one ending at index `i`?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The classic DP framing: let `dp[i]` = the length of the longest increasing subsequence **ending at index `i`**. Then
 
 ```
@@ -45,12 +52,7 @@ If you're building an increasing subsequence of some length, and you have a choi
 
 Keep an array of those smallest tails, one per length. That array turns out to be **sorted** — which means binary search applies.
 
-🤔 **Before you open the next section:** if `tails[k]` is the smallest possible last element of an increasing subsequence of length `k+1`, why must `tails` be sorted in increasing order? What would a longer subsequence with a *smaller* tail imply about the shorter ones?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if `tails[k]` is the smallest possible last element of an increasing subsequence of length `k+1`, why must `tails` be sorted in increasing order? What would a longer subsequence with a *smaller* tail imply about the shorter ones?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -63,7 +65,7 @@ Keep an array of those smallest tails, one per length. That array turns out to b
 
 **Why the greedy "smallest tail" idea is valid.** For a subsequence of a given length, a smaller final element dominates a larger one: every future element that could extend the larger tail can also extend the smaller, and some can extend only the smaller. There's never a reason to prefer a bigger tail. So for each length you keep exactly one number — the minimum achievable tail — and nothing is lost.
 
-**Why `tails` is sorted** (the question from section 1). Suppose you have an increasing subsequence of length `k+1` ending at value `v`. Chop off its last element and you have one of length `k` ending at something **strictly less than `v`**. So the smallest tail at length `k` is at most that, which is `< v` — hence `tails[k-1] < tails[k]` always. The array is sorted **as a consequence of the problem's structure**, not by construction. That's what licenses the binary search, and it's the crux of the whole approach.
+**Why `tails` is sorted** (the question above). Suppose you have an increasing subsequence of length `k+1` ending at value `v`. Chop off its last element and you have one of length `k` ending at something **strictly less than `v`**. So the smallest tail at length `k` is at most that, which is `< v` — hence `tails[k-1] < tails[k]` always. The array is sorted **as a consequence of the problem's structure**, not by construction. That's what licenses the binary search, and it's the crux of the whole approach.
 
 **What each element does when it arrives.** Binary search for its position in `tails`:
 - It's **larger than everything** → it extends the longest subsequence found so far → **append**, and the LIS length grows by one.

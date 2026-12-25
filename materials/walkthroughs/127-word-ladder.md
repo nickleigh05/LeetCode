@@ -40,6 +40,13 @@ wordList = ["hot","dot","dog","lot","log"]   →  0     ("cog" isn't available)
 | all words the same length | Every transformation preserves length |
 | up to 5000 words, length ≤ 10 | Building all pairwise edges would be 5000² = 2.5 × 10⁷ comparisons |
 
+🤔 **Before you open the next section:** if every word were a dot, when would you draw a line between two of them? What would the answer be in that picture?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The reframe: this is a graph problem in disguise.** There's no graph in the input — just a list of strings. But:
 
 - **Each word is a node.**
@@ -65,12 +72,7 @@ The obvious way — compare every word against every other — is O(n²·L) = 2.
 
 **That's O(L·26) per word instead of O(n·L)** — a huge win when n = 5000 and L = 10. **Generating the neighbourhood beats searching it.**
 
-🤔 **Before you open the next section:** the sequence `hit → hot → dot → dog → cog` has 4 changes. What should `beginWord` be initialized to so the returned count is 5?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the sequence `hit → hot → dot → dog → cog` has 4 changes. What should `beginWord` be initialized to so the returned count is 5?
 
 | Approach | How it works | Verdict |
 |---|---|---|

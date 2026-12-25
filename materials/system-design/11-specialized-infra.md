@@ -2,7 +2,7 @@
 
 *Five components that each unlock a whole class of designs — know what they are, when to reach, and one sentence of how.*
 
-[← Prev](10-delivery-semantics.md)
+[← Prev](10-delivery-semantics.md) · [🗺 System Design](roadmap.md)
 
 ---
 
@@ -52,10 +52,10 @@ The core track gave you the universal boxes — cache, balancer, database, queue
 
 ```
   Docs:  d1 "cheap flights to tokyo"      Inverted index:
-         d2 "tokyo street food"           "tokyo"   → [d1, d2]
+         d2 "tokyo street food"           "tokyo"   → [d1, d2, d3]
          d3 "cheap tokyo hotels"          "cheap"   → [d1, d3]
                                           "flights" → [d1]
-  Query "cheap tokyo" → intersect [d1,d3] ∩ [d1,d2] → wait, "tokyo": [d1,d2,d3]
+  Query "cheap tokyo" → intersect [d1,d3] ∩ [d1,d2,d3]
                       → [d1, d3] → rank → results
 ```
 
@@ -80,7 +80,7 @@ The core track gave you the universal boxes — cache, balancer, database, queue
                                                       └───────┴───┴───┘  big cell
 ```
 
-**What it is:** "Find drivers within 2km" is unanswerable with B-trees on raw lat/lng — an index on latitude gives you a *band* around the equator, not a circle around a point. The fix is encoding 2D proximity into something 1D-indexable:
+**What it is:** "Find drivers within 2km" is unanswerable with B-trees on raw lat/lng — an index on latitude gives you a *band* right around the globe, not a circle around a point. The fix is encoding 2D proximity into something 1D-indexable:
 
 - **Geohash** — interleave latitude/longitude bits into a string; longer = more precise, and **nearby points share a prefix**, so a radius query becomes a *prefix query* — your grid intuition ([10b](../learning/10b-grids-primer.md)) turned into a string index.
 - **Quadtree** — recursively split any cell holding more than K points into four children; a radius query descends only into overlapping cells. Adaptive: dense downtown gets deep small cells, the ocean stays one node.
@@ -98,11 +98,11 @@ The core track gave you the universal boxes — cache, balancer, database, queue
 
 - **Bloom filter** — a bit array + k hash functions; insert sets k bits, lookup checks them. Answers **definitely-not / probably-yes**: false positives possible (tunable — ~1% at ~10 bits/element), **false negatives impossible**. A billion URLs in ~1.2 GB instead of a 60+ GB exact set. (Reference: [bloom filter](../data-structures/bloom-filter.md).)
 - **Count-min sketch** — a bloom filter for *counts*: a small 2D array of counters; increment one cell per hash row, read the minimum across rows. Overestimates only — perfect for **heavy hitters** (top hashtags, hot keys, rate-limit candidates) in fixed memory.
-- **HyperLogLog** — counts **distinct elements** (unique visitors, distinct search queries) in ~12 KB with ~1–2% error, using the max count of leading zero bits across hashed values as a cardinality estimate. Redis has it built in (`PFADD`/`PFCOUNT`) — say that.
+- **HyperLogLog** — counts **distinct elements** (unique visitors, distinct search queries) in ~12 KB with ~1% error, using the max count of leading zero bits across hashed values as a cardinality estimate. Redis has it built in (`PFADD`/`PFCOUNT`) — say that.
 
 **Key Properties:**
 - The common frame — say it once: **fixed small memory, one-sided or bounded error, no way to enumerate or delete** (deletion needs variants like counting bloom filters).
-- Classic pairing: bloom filter as a cheap *front* — a crawler checks "URL seen?" against the filter; "definitely not" (the overwhelming case) skips the expensive exact check entirely; "probably yes" falls through to the source of truth. The filter absorbs the fast path; correctness still lives in the exact store.
+- Classic pairing: bloom filter as a cheap *front* — a crawler checks "URL seen?" against the filter; "definitely not" skips the expensive exact check entirely; "probably yes" falls through to the source of truth. The filter absorbs the fast path; correctness still lives in the exact store.
 
 **Use when:** Crawler dedup at billions of URLs, "did this user already see this ad/notification," unique-view counters, trending/top-k. Any time exact bookkeeping at your Step-2 scale costs tens of GB for a yes/no or a rough count.
 
@@ -137,4 +137,4 @@ Each component headlines a rung of the ladder: blob storage + CDN carry [**Desig
 
 **Up next:** that's the full mastery track — every box on the whiteboard now has a lesson behind it. Put it together on the senior rungs of the design ladder: work up through the payment system, ride sharing, and the distributed queue, and treat each one as a timed mock.
 
-[← Prev](10-delivery-semantics.md)
+[← Prev](10-delivery-semantics.md) · [🗺 System Design](roadmap.md)

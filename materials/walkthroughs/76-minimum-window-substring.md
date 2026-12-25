@@ -35,6 +35,13 @@ s = "a",             t = "aa"   →  ""       (only one 'a' available, two neede
 | n up to 10⁵ | O(n²) is 10¹⁰ → dead. The follow-up asks for **O(n)** |
 | both cases of letters | 52 possible characters — use a dict, not a 26-slot array |
 
+🤔 **Before you open the next section:** in the earlier window problems you shrank when the window became *invalid*. Here you want the *smallest* valid one. When should you shrink, and when should you record?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The structural flip.** In [problems 3 and 424](3-longest-substring-without-repeating-characters.md), you grew the window and shrank only when it became **invalid**, recording the longest. Here it inverts:
 
 - Grow right until the window becomes **valid** (covers `t`).
@@ -46,12 +53,7 @@ s = "a",             t = "aa"   →  ""       (only one 'a' available, two neede
 
 **The efficiency problem.** Checking "does this window cover `t`?" by comparing full count maps is O(52) per step — survivable, but there's a cleaner way. Track a single counter of **how many distinct required characters are currently satisfied**, and compare it to the number of distinct characters in `t`. That turns validity into one integer comparison.
 
-🤔 **Before you open the next section:** you need to know when the window covers `t`. What's the smallest amount of state that tells you that, without re-examining the whole window each step?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** you need to know when the window covers `t`. What's the smallest amount of state that tells you that, without re-examining the whole window each step?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

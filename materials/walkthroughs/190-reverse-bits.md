@@ -35,6 +35,19 @@ n = 0b11111111111111111111111111111101   →  0b10111111111111111111111111111111
 
 The core operation is simple to state: **the bit at position `i` ends up at position `31 - i`.** Position 0 (the least significant) goes to position 31 (the most significant), and vice versa.
 
+**The critical detail — and it's a Python-specific trap — is that the loop must run exactly 32 times, not "until `n` becomes 0."**
+
+In C or Java, an `int` is 32 bits and its leading zeros are physically there. In Python, integers are arbitrary-precision: `n = 1` is just `1`, with no notion of 31 leading zeros. So a `while n:` loop would stop after one iteration and place that bit at the wrong position entirely.
+
+**The fixed 32 iterations are what supply the width that Python's integers don't carry.** That's the single most important thing to get right here, and it's why the loop is `range(32)` rather than a condition on `n`.
+
+🤔 **Before you open the next section:** how would you read just bit `i` of `n`? And how would you place a bit at position `31 - i` of the result?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 So you need two primitives:
 
 - **Read bit `i` of `n`:** shift right by `i` to bring that bit to the bottom, then mask with 1 to discard everything above it → `(n >> i) & 1`.
@@ -42,18 +55,7 @@ So you need two primitives:
 
 Do that 32 times and you're done.
 
-**The critical detail — and it's a Python-specific trap — is that the loop must run exactly 32 times, not "until `n` becomes 0."**
-
-In C or Java, an `int` is 32 bits and its leading zeros are physically there. In Python, integers are arbitrary-precision: `n = 1` is just `1`, with no notion of 31 leading zeros. So a `while n:` loop would stop after one iteration and place that bit at the wrong position entirely.
-
-**The fixed 32 iterations are what supply the width that Python's integers don't carry.** That's the single most important thing to get right here, and it's why the loop is `range(32)` rather than a condition on `n`.
-
-🤔 **Before you open the next section:** the code reads bit `i` and writes it to `31 - i`. There's an alternative formulation that shifts the result left and ORs in the *lowest* bit of `n` each time, with no explicit position arithmetic. Can you see why that also reverses the order?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the code reads bit `i` and writes it to `31 - i`. There's an alternative formulation that shifts the result left and ORs in the *lowest* bit of `n` each time, with no explicit position arithmetic. Can you see why that also reverses the order?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -72,7 +74,7 @@ In C or Java, an `int` is 32 bits and its leading zeros are physically there. In
 
 **In a fixed-width language the leading zeros exist physically; in Python you must supply them by iterating a fixed number of times.** Any solution that terminates based on `n`'s value is wrong here.
 
-**The shift-and-accumulate alternative** — the answer to section 1's question:
+**The shift-and-accumulate alternative** — the answer to the question above:
 
 ```python
 result = 0

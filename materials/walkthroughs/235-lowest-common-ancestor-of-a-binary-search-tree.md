@@ -39,6 +39,13 @@ p = 2, q = 4  →  2      (a node can be its own descendant)
 | both nodes **exist** | No "not found" case to handle |
 | n up to 10⁵ | O(n) works, but the BST structure gives you **O(h)** — much better |
 
+🤔 **Before you open the next section:** stand at any node and compare both values with it. What are the possible outcomes, and what does each one tell you about where the answer is?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The BST property is the entire solution.** In a BST, comparing a value to a node tells you *which subtree it must be in*. So standing at any node, there are exactly three possibilities:
 
 ```
@@ -57,12 +64,7 @@ p = 2, q = 4  →  2      (a node can be its own descendant)
 
 That third case is the insight: **the LCA is exactly the node where the two search paths diverge.** Above it, both paths go the same way; at it, they part. And if one target *is* the current node, it can't be beaten — nothing lower could still have it as a descendant.
 
-🤔 **Before you open the next section:** why does "the paths split here" guarantee this is the *lowest* such node, not just *a* common ancestor?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why does "the paths split here" guarantee this is the *lowest* such node, not just *a* common ancestor?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

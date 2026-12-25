@@ -48,18 +48,20 @@ The obvious implementation is two sets — `zero_rows` and `zero_cols` — which
 
 Now, how do you get to **O(1)**? You need somewhere to store m + n flags, and you're not allowed new memory. So the storage has to come from the matrix itself.
 
+🤔 **Before you open the next section:** you need m + n flags. Which m + n cells of the matrix could hold them without losing anything you still need?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The insight:** the matrix's **first row** and **first column** are exactly m + n cells — precisely the number of flags needed. Use `matrix[0][col]` to mean "column `col` needs zeroing" and `matrix[row][0]` to mean "row `row` needs zeroing."
 
 And it's self-consistent: if `matrix[r][c]` is 0, then row `r` and column `c` will both be zeroed anyway, so writing a 0 into `matrix[r][0]` and `matrix[0][c]` isn't destroying information — **those cells were destined to become 0 regardless.**
 
 There's one collision. `matrix[0][0]` would have to serve as the flag for row 0 *and* column 0 at once, and the first row and column are themselves part of the matrix — they might contain original zeros whose meaning gets overwritten by the marking. So they need **two separate boolean variables**, recorded before any marking begins.
 
-🤔 **Before you open the next section:** the final two steps zero the first row and first column *last*, after everything else. What would break if you zeroed them first?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the final two steps zero the first row and first column *last*, after everything else. What would break if you zeroed them first?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -77,7 +79,7 @@ There's one collision. `matrix[0][0]` would have to serve as the flag for row 0 
 
 **Why the corner needs special handling.** `matrix[0][0]` is in both the first row and the first column, so it can only carry one flag. Rather than resolve the ambiguity, the solution sidesteps it: **capture whether the first row and first column originally contained a zero into two separate booleans before any marking**, and apply those at the very end.
 
-**Why the order matters — the answer to section 1's question.** The first row and column are being used as *marker storage*, so they must stay readable until every interior cell has consulted them. If you zeroed the first row early, every column flag would read as "needs zeroing" and the whole matrix would go to 0.
+**Why the order matters — the answer to the question above.** The first row and column are being used as *marker storage*, so they must stay readable until every interior cell has consulted them. If you zeroed the first row early, every column flag would read as "needs zeroing" and the whole matrix would go to 0.
 
 **So the phases are strictly ordered:**
 1. Record the two booleans (read the border before touching it).

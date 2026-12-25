@@ -28,6 +28,13 @@ p = [1,2,1], q = [1,1,2]      →  false    (same shape, different values)
 | return `true`/`false` | A yes/no answer — a single mismatch is decisive, so you can bail immediately |
 | either tree can be empty | Two empty trees are the same; one empty and one not are different |
 
+🤔 **Before you open the next section:** you're standing on one node from each tree. List every case you can answer immediately, without looking at the children. Does the order you test them in matter?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The recursion is the [three-step skeleton](226-invert-binary-tree.md), but with **two arguments moving together**:
 
 1. **Base cases** — the interesting part, because there are now *three* of them.
@@ -46,12 +53,7 @@ The recursion is the [three-step skeleton](226-invert-binary-tree.md), but with 
 
 That sequencing is the whole lesson of this problem, and it recurs whenever you recurse on a pair.
 
-🤔 **Before you open the next section:** why can't you write the second check as `if p is None or q is None: return False` *before* the "both None" check?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** why can't you write the second check as `if p is None or q is None: return False` *before* the "both None" check?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

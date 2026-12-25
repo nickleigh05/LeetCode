@@ -32,6 +32,13 @@ digits = [9,9,9]     →  [1,0,0,0]      every digit rolls over
 
 The temptation on an "Easy" is to convert: join the digits into a string, `int()` it, add one, and split back out. In Python that actually **works**, because integers are arbitrary-precision. In Java or C++ it would overflow at 20 digits and fail. **The array representation exists precisely so you'll do digit arithmetic**, and treating it as a conversion exercise sidesteps the exercise.
 
+🤔 **Before you open the next section:** add one to `[1,2,9]` by hand, then to `[9,9,9]`. When does the work stop, and when does the array get longer?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 So think about how adding one behaves, digit by digit, from the right:
 
 - If the last digit is **less than 9**, increment it and you're done. `[1,2,3]` → `[1,2,4]`. **No carry, no further work.**
@@ -42,12 +49,7 @@ That last point is the insight worth naming: **the carry stops the instant it re
 
 And there's exactly one case where the loop runs off the left edge: **every digit was a 9.** Then the entire array is now zeros and a leading 1 must be prepended — `[9,9,9]` → `[1,0,0,0]`. That's the only situation where the array's **length changes**.
 
-🤔 **Before you open the next section:** the loop below returns from *inside* itself, and the `return [1] + digits` after the loop is reached only in one specific case. Which inputs reach it — and what does `digits` look like at that moment?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the loop below returns from *inside* itself, and the `return [1] + digits` after the loop is reached only in one specific case. Which inputs reach it — and what does `digits` look like at that moment?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -64,7 +66,7 @@ And there's exactly one case where the loop runs off the left edge: **every digi
 
 **Why the early return matters.** For a typical input like `[1,2,3]` the loop runs **once** and returns. Only pathological all-9s input walks the whole array. So although the worst case is O(n), the common case is O(1) — and structuring the code around an early return makes that automatic.
 
-**Why prepending is safe** — and the answer to section 1's question. The `return [1] + digits` line is reached **only** when the loop completed without returning, meaning every digit was 9 and every one has been set to 0. So `digits` is all zeros at that point, and prepending 1 gives the correct `[1,0,…,0]`.
+**Why prepending is safe** — and the answer to the question above. The `return [1] + digits` line is reached **only** when the loop completed without returning, meaning every digit was 9 and every one has been set to 0. So `digits` is all zeros at that point, and prepending 1 gives the correct `[1,0,…,0]`.
 
 The alternative — `digits.insert(0, 1)` — mutates in place but is O(n) anyway (every element shifts), so `[1] + digits` is no more expensive and reads better.
 

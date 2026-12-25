@@ -172,7 +172,7 @@ The union-find problems live in the [**Graphs practice set →**](../rmap-practi
 - [ ] I can write find (with path compression) and union (by rank/size) from memory.
 - [ ] I can explain why Union-Find beats DFS for incremental connectivity / cycle detection.
 - [ ] I know roughly why the amortized cost is near-O(1) (inverse Ackermann).
-- [ ] I solved a 🔴 Hard Union-Find problem (e.g. Redundant Connection II or Accounts Merge).
+- [ ] I solved a 🔴 Hard Union-Find problem (e.g. Redundant Connection II).
 
 ---
 

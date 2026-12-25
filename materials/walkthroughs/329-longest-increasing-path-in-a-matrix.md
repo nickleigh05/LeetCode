@@ -39,6 +39,13 @@ matrix = [[1]]            →  1
 
 The critical realization is in row 3. **Longest path in a general graph is NP-hard** — because a path can wander, revisit regions, and you must avoid cycles explicitly with a visited set. So why is this problem merely Hard rather than impossible?
 
+🤔 **Before you open the next section:** can an increasing path ever come back to a cell it has left? What does that save you from tracking, and what could you reuse?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Because "strictly increasing" makes the graph a DAG.** Every edge goes from a smaller value to a strictly larger one. You can never return to a cell you've left, because that would require the values to both increase and decrease around a loop. **There are no cycles, by construction.**
 
 That has two immediate consequences worth stating explicitly:
@@ -58,12 +65,7 @@ longest(r, c) = 1 + max( longest(neighbour) for each strictly-greater neighbour 
 
 with `longest(r, c) = 1` when no neighbour is larger — the cell alone is a path of length 1. The answer is the max over all cells.
 
-🤔 **Before you open the next section:** a plain DFS from every cell would explore the same sub-paths over and over — the cell containing `6` in example 1 is reached from several places. Does `longest(6's cell)` depend at all on how you arrived there? If not, what should you do about it?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** a plain DFS from every cell would explore the same sub-paths over and over — the cell containing `6` in example 1 is reached from several places. Does `longest(6's cell)` depend at all on how you arrived there? If not, what should you do about it?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -75,7 +77,7 @@ with `longest(r, c) = 1` when no neighbour is larger — the cell alone is a pat
 
 **The decision:** **DFS with memoization** — the recursion written directly, with a cache.
 
-**Why memoization is the whole problem.** `longest(r, c)` depends *only* on the cell's coordinates — never on the path taken to reach it. That's the answer to section 1's question, and it's the precondition for caching. In example 1, the cell holding `6` is a neighbour of several cells, and every one of them would recompute its entire downstream path. With the cache, each cell's answer is computed **once** and read thereafter.
+**Why memoization is the whole problem.** `longest(r, c)` depends *only* on the cell's coordinates — never on the path taken to reach it. That's the answer to the question above, and it's the precondition for caching. In example 1, the cell holding `6` is a neighbour of several cells, and every one of them would recompute its entire downstream path. With the cache, each cell's answer is computed **once** and read thereafter.
 
 That collapses an exponential exploration into **O(m·n)**: there are m·n states and each does O(4) work. **The number of paths is exponential; the number of states is m·n.** Same collapse as [Target Sum](494-target-sum.md) and [Longest Common Subsequence](1143-longest-common-subsequence.md).
 

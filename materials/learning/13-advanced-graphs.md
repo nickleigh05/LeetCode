@@ -284,7 +284,7 @@ Work the guided set with hints & solutions: [**Advanced Graphs — Practice →*
 - [ ] I can write Dijkstra with a heap from memory and explain why it fails on negative edges.
 - [ ] I can produce a topological order (Kahn's or DFS) and use it to detect a cycle in a DAG.
 - [ ] I know which algorithm fits: BFS vs. Dijkstra vs. topo sort vs. MST.
-- [ ] I solved a 🔴 Hard advanced-graph problem (e.g. Cheapest Flights or Swim in Rising Water).
+- [ ] I solved a 🔴 Hard advanced-graph problem (e.g. Swim in Rising Water).
 
 ---
 

@@ -31,6 +31,13 @@ nums = [9,6,4,2,3,5,7,0,1]  →  8
 | follow-up: O(1) space | Rules out the hash set, which is the obvious first answer |
 | `n <= 10⁴` | Small; the constraint that matters is space, not time |
 
+🤔 **Before you open the next section:** you know exactly which numbers *should* be there. What could you compute from the indices and the values that would expose the missing one, without storing what you've seen?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The observation that unlocks everything is in the third row, so state it precisely:
 
 > The array's **indices** are `0, 1, …, n-1`.
@@ -57,12 +64,7 @@ XOR them all: `0^1^2^3 ^ 3^0^1`. Regroup — legal, since XOR is commutative and
 
 The one wrinkle: indices only go up to `n-1`, but the value range goes up to `n`. So `n` needs to be XORed in manually — which is exactly what seeding the accumulator with `len(nums)` does.
 
-🤔 **Before you open the next section:** there's a completely different solution using the sum formula `n(n+1)/2`. It's arguably simpler. What's the one thing XOR gives you that the sum version doesn't?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** there's a completely different solution using the sum formula `n(n+1)/2`. It's arguably simpler. What's the one thing XOR gives you that the sum version doesn't?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -82,7 +84,7 @@ return len(nums) * (len(nums) + 1) // 2 - sum(nums)
 
 One line, O(n) time, O(1) space. **It satisfies every stated requirement.**
 
-**So what does XOR give you that the sum doesn't?** — the answer to section 1's question. **Overflow safety.**
+**So what does XOR give you that the sum doesn't?** — the answer to the question above. **Overflow safety.**
 
 The sum of `0..n` grows quadratically. At n = 10⁴ that's about 5 × 10⁷ — fine. But at n = 10⁵ or in a 32-bit language, `n(n+1)/2` can exceed the integer range **even though the answer itself is small**. Python's arbitrary-precision integers make this a non-issue, but in Java or C++ the sum version can overflow while the XOR version cannot — **XOR never produces a value larger than the largest input**, because it's bitwise.
 

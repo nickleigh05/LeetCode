@@ -31,6 +31,13 @@ candidates = [2],       target = 1   →  []
 | candidates ≥ 2, target ≤ 40 | ⚠️ Depth is bounded: at least 2 per step means at most **20** levels |
 | small bounds throughout | Exponential enumeration is expected |
 
+🤔 **Before you open the next section:** how would you make sure you generate `[2,2,3]` but never `[2,3,2]` or `[3,2,2]`, without checking for duplicates afterwards?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The reuse point.** In [Subsets](78-subsets.md) each element was decided once and you moved on. Here, choosing a 2 doesn't exhaust the 2 — you can take another. So after picking `candidates[i]`, the next call still starts at **`i`**, not `i + 1`.
 
 **The uniqueness point — this is the subtle one.** How do you generate `[2,2,3]` but *not* `[2,3,2]` and `[3,2,2]`, which are the same combination?
@@ -46,12 +53,7 @@ Every multiset then has exactly **one** representation — the one in sorted ind
 
 **The pruning point.** If you sort the candidates first, then once a candidate exceeds the remaining target, every later candidate does too — so you can `break` out of the loop entirely rather than `continue`.
 
-🤔 **Before you open the next section:** if the recursion passes `i` rather than `i + 1`, what stops it recursing forever on the same candidate?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if the recursion passes `i` rather than `i + 1`, what stops it recursing forever on the same candidate?
 
 | Approach | How it works | Verdict |
 |---|---|---|

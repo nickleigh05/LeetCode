@@ -32,15 +32,6 @@ n = 5, edges = [[0,1],[1,2],[2,3],[3,4]]  →  1
 | edges may be **empty** | Then every node is its own component → answer is `n` |
 | isolated nodes exist | ⚠️ A node with no edges is still a component. You must iterate over **all** n nodes, not just those appearing in edges |
 
-**This is [Number of Islands](200-number-of-islands.md) with an explicit graph.** There, the graph was implicit — cells and their orthogonal neighbours. Here it's given as an edge list, but the counting logic is identical:
-
-1. Scan every node.
-2. When you find an **unvisited** one, you've discovered a **new component** — increment.
-3. **Flood-fill** everything reachable from it, marking all as visited.
-4. Continue scanning.
-
-> **Each component is counted exactly once — at whichever of its nodes the scan reaches first.** Every other node in it gets marked during the flood-fill and skipped.
-
 **The one setup step that's new.** An edge list isn't traversable — given node 3, you can't ask "who are my neighbours?" without scanning all edges. So you first build an **adjacency list**:
 
 ```
@@ -59,6 +50,15 @@ edges [[0,1],[1,2],[3,4]]   →   graph[0] = [1]
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+**This is [Number of Islands](200-number-of-islands.md) with an explicit graph.** There, the graph was implicit — cells and their orthogonal neighbours. Here it's given as an edge list, but the counting logic is identical:
+
+1. Scan every node.
+2. When you find an **unvisited** one, you've discovered a **new component** — increment.
+3. **Flood-fill** everything reachable from it, marking all as visited.
+4. Continue scanning.
+
+> **Each component is counted exactly once — at whichever of its nodes the scan reaches first.** Every other node in it gets marked during the flood-fill and skipped.
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

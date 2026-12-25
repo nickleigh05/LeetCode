@@ -37,6 +37,13 @@ Return the number of good nodes.
 | the root is always good | It has no ancestors, so vacuously nothing exceeds it |
 | n up to 10⁵ | O(n) needed; and a skewed tree would be 10⁵ deep — mind the recursion limit |
 
+🤔 **Before you open the next section:** to judge one node, what do you need to know about its ancestors? Do you need all of them, or would a single number do?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The important reframe.** You don't need the whole ancestor list — only the **maximum** value among them. A node is good exactly when its value is at least that running maximum.
 
 And that maximum updates trivially as you descend:
@@ -54,12 +61,7 @@ This is a **top-down** problem, which makes it the odd one out in this unit:
 
 Here you carry context *down* as an extra argument, and count on the way back up. Recognizing which direction a problem needs is most of the battle in tree recursion.
 
-🤔 **Before you open the next section:** what should the initial "max so far" be when you call the function on the root — and why does the answer make the root automatically good?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what should the initial "max so far" be when you call the function on the root — and why does the answer make the root automatically good?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

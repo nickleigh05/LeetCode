@@ -45,6 +45,13 @@ grid = [[0,2]]  →  0           (no fresh oranges at all)
 | "`-1` if impossible" | Some fresh oranges may be unreachable — you must detect that |
 | "no cell has a fresh orange" | An initially all-clean grid answers **0**, not −1 |
 
+🤔 **Before you open the next section:** every rotten orange spreads at the same moment. Which traversal moves outward one step at a time, and what would you start it with?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Why this must be BFS, not DFS.** Every grid problem so far ([Number of Islands](200-number-of-islands.md), [Max Area of Island](695-max-area-of-island.md)) asked *"what's reachable?"* — and for that, DFS and BFS are interchangeable.
 
 This one asks *"how many steps?"*, and that changes everything:
@@ -66,12 +73,7 @@ Because they all start in the queue at level 0, BFS naturally expands them in lo
 
 **Detecting the impossible case.** Count the fresh oranges up front and decrement as each rots. If any remain when the queue empties, they were unreachable → `-1`.
 
-🤔 **Before you open the next section:** how does BFS know where one minute ends and the next begins, given the queue mixes cells from different levels as it grows?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** how does BFS know where one minute ends and the next begins, given the queue mixes cells from different levels as it grows?
 
 | Approach | How it works | Verdict |
 |---|---|---|

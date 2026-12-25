@@ -165,7 +165,7 @@ Work the guided set with hints & solutions: [**Greedy — Practice →**](../rma
 - [ ] I can state *why* the greedy choice is safe for a given problem (exchange argument), not just that it works.
 - [ ] I can recognize when greedy fails and DP is required instead.
 - [ ] I can write the interval-scheduling / Kadane-style greedy from memory.
-- [ ] I solved a 🔴 Hard greedy problem (e.g. Candy or Jump Game II).
+- [ ] I solved a 🔴 Hard greedy problem (e.g. Candy).
 
 ---
 

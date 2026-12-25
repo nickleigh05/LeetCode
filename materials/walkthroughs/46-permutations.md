@@ -29,6 +29,13 @@ nums = [1]      →  [[1]]
 | elements are **distinct** | No duplicate handling needed |
 | **`n <= 6`** | ⚠️ 6! = 720. The tiny bound signals factorial enumeration is expected |
 
+🤔 **Before you open the next section:** in [Subsets](78-subsets.md) the loop never goes back to earlier elements. What goes wrong if you keep that rule here, and what else could stop you using an element twice?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The structural inversion.** [Subsets](78-subsets.md) and [Combination Sum](39-combination-sum.md) both used a `start` index to enforce non-decreasing order — precisely so that permutations of the same selection *wouldn't* be generated separately.
 
 Here you want exactly what those problems suppressed. So **the `start` index goes away**: at every position, any unused element is a valid choice.
@@ -54,12 +61,7 @@ un-choose:  path.pop(),      used[i] = False
 
 Two things to undo instead of one — and both must be undone, or the search corrupts.
 
-🤔 **Before you open the next section:** [Subsets](78-subsets.md) needed no `used` tracker. What did the `start` index do that made it unnecessary?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** [Subsets](78-subsets.md) needed no `used` tracker. What did the `start` index do that made it unnecessary?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

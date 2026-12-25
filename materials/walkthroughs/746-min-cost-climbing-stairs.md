@@ -32,15 +32,6 @@ cost = [1,100,1,1,1,100,1,1,100,1]    →  6
 | "reach the **top of the floor**" | The destination is index `n` — **one past the end** of the array, and it costs nothing. Miss this and you'll return the cost of reaching the last *stair* instead |
 | `n <= 1000` | O(n) is trivially enough |
 
-The recurrence comes from the same backwards question as 70. You're at position `i`. Where did you come from? Either `i-1` via a 1-step, or `i-2` via a 2-step. But now, instead of *adding* the possibilities, you take the **cheaper** — and you pay for the stair you left:
-
-```
-minCost(i) = min( minCost(i−1) + cost[i−1],
-                  minCost(i−2) + cost[i−2] )
-```
-
-Read `minCost(i)` as "cheapest way to *arrive at* position i." Arriving is free; the payment happens for the stair you stood on to make the jump.
-
 Two rows above deserve a second look together: the destination is `n`, not `n-1`, and starting is free. Those two facts are the entire difference between this problem and the version most people submit first.
 
 🤔 **Before you open the next section:** in `[10,15,20]` the answer is 15, not 25. Which stairs did you actually pay for, and which did you skip entirely? What does that tell you about whether you must land on the last stair?
@@ -49,6 +40,15 @@ Two rows above deserve a second look together: the destination is `n`, not `n-1`
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The recurrence comes from the same backwards question as 70. You're at position `i`. Where did you come from? Either `i-1` via a 1-step, or `i-2` via a 2-step. But now, instead of *adding* the possibilities, you take the **cheaper** — and you pay for the stair you left:
+
+```
+minCost(i) = min( minCost(i−1) + cost[i−1],
+                  minCost(i−2) + cost[i−2] )
+```
+
+Read `minCost(i)` as "cheapest way to *arrive at* position i." Arriving is free; the payment happens for the stair you stood on to make the jump.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

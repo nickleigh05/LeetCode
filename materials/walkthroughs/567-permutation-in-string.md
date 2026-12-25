@@ -29,6 +29,13 @@ s1 = "ab", s2 = "eidboaoo"   →  false   ("bo","oa","ao"… none work)
 | lengths up to 10⁴ | O(n·m) = 10⁸ is borderline; **O(n)** is comfortable |
 | "**lowercase** English letters" | 26-letter alphabet → a fixed 26-slot array works, and it's O(1) space |
 
+🤔 **Before you open the next section:** how would you check whether one stretch of `s2` is a permutation of `s1`? When you move along by one letter, how much of that check really has to be redone?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Two ideas combine, and both are already in your toolkit:
 
 1. **"Is this window a permutation of `s1`?"** is an anagram check — compare letter counts, exactly as in [Valid Anagram](242-valid-anagram.md).
@@ -36,12 +43,7 @@ Two ideas combine, and both are already in your toolkit:
 
 The efficiency question: comparing counts from scratch at every position costs O(26) per window — fine, but you can do better. When the window slides one step right, only **two** letters change: one enters on the right, one leaves on the left. So the count array can be **updated in O(1)** rather than rebuilt.
 
-🤔 **Before you open the next section:** when a fixed-size window slides one position, how many entries of its letter-count array actually change — and what does that let you avoid doing?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** when a fixed-size window slides one position, how many entries of its letter-count array actually change — and what does that let you avoid doing?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

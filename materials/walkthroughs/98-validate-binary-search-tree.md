@@ -58,6 +58,13 @@ Apply it to the invalid example:
 
 …yet the tree is **not** a BST. Node 3 sits in 5's right subtree but is smaller than 5. **Local checks can't see that constraint**, because it comes from an ancestor two levels up.
 
+🤔 **Before you open the next section:** node 3 passes every local check but breaks a rule set by node 5. What would node 3 need to know about its ancestors to catch that?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The correct framing: every node inherits a valid range.**
 
 ```
@@ -75,12 +82,7 @@ Descending **left** tightens the upper bound to the current value; descending **
 
 This is a **top-down** problem — context flows from ancestors to descendants as parameters, just like [Count Good Nodes](1448-count-good-nodes-in-binary-tree.md), but carrying *two* bounds instead of one maximum.
 
-🤔 **Before you open the next section:** when you descend into the left child, which bound changes and what does it become? What about the right?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** when you descend into the left child, which bound changes and what does it become? What about the right?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

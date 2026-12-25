@@ -31,6 +31,17 @@ x = 2.00000,  n = -2   →  0.25000     2⁻² = 1/2² = 1/4
 
 The naive approach is `result = 1; for _ in range(n): result *= x`. Correct, and at n = 2³¹ it's 2.1 billion multiplications. Too slow.
 
+**Negative exponents** are handled by the identity `x⁻ⁿ = (1/x)ⁿ` — invert the base, flip the sign of the exponent, and proceed as normal.
+
+And there's a **genuine trap** in that flip. The constraint says `n >= -2³¹`, and in a fixed-width 32-bit signed integer, `-(-2³¹)` **overflows** — because `+2³¹` isn't representable. Python's arbitrary-precision integers make this a non-issue, but in Java or C++ you'd need to widen to a `long` first. **That's exactly why the constraint is stated so precisely**, and noticing it is worth saying out loud even in a language where it doesn't bite.
+
+🤔 **Before you open the next section:** how many multiplications do you need for `x⁸` if you can reuse results you already have? What about `x⁹`?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The speedup comes from a single algebraic identity:**
 
 ```
@@ -54,16 +65,7 @@ xⁿ  =  (x²)^(n/2)            if n is even
 
 Both cases halve the exponent, which is what guarantees the logarithmic depth.
 
-**Negative exponents** are handled by the identity `x⁻ⁿ = (1/x)ⁿ` — invert the base, flip the sign of the exponent, and proceed as normal.
-
-And there's a **genuine trap** in that flip. The constraint says `n >= -2³¹`, and in a fixed-width 32-bit signed integer, `-(-2³¹)` **overflows** — because `+2³¹` isn't representable. Python's arbitrary-precision integers make this a non-issue, but in Java or C++ you'd need to widen to a `long` first. **That's exactly why the constraint is stated so precisely**, and noticing it is worth saying out loud even in a language where it doesn't bite.
-
-🤔 **Before you open the next section:** the odd case returns `x * self.myPow(x * x, n // 2)`. For `n = 5`, that's `x * myPow(x², 2)` = `x · x⁴` = `x⁵` ✓. Check it for `n = 7` — does the integer division lose anything?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the odd case returns `x * self.myPow(x * x, n // 2)`. For `n = 5`, that's `x * myPow(x², 2)` = `x · x⁴` = `x⁵` ✓. Check it for `n = 7` — does the integer division lose anything?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -79,7 +81,7 @@ And there's a **genuine trap** in that flip. The constraint says `n >= -2³¹`, 
 
 **This is the same structural idea as binary search**: don't step through the space, halve it. Once you notice that `xⁿ` can be built from `x^(n/2)` with one extra multiplication, the logarithmic bound is forced.
 
-**Why the odd case works** — the answer to section 1's question. For `n = 7`, integer division gives `7 // 2 = 3`, so the call is `x · myPow(x², 3)` = `x · (x²)³` = `x · x⁶` = `x⁷` ✓. **The integer division discards exactly the factor that the leading `x *` puts back**, which is why the pairing is exact rather than approximate.
+**Why the odd case works** — the answer to the question above. For `n = 7`, integer division gives `7 // 2 = 3`, so the call is `x · myPow(x², 3)` = `x · (x²)³` = `x · x⁶` = `x⁷` ✓. **The integer division discards exactly the factor that the leading `x *` puts back**, which is why the pairing is exact rather than approximate.
 
 **Why not the logarithm trick?** `exp(n · ln x)` is O(1) and mathematically valid for positive `x`, but it introduces floating-point error at every step and is undefined for negative bases. The problem wants integer-exponent exponentiation, not a numerical approximation.
 

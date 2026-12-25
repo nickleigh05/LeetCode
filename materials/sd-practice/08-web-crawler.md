@@ -2,7 +2,7 @@
 
 The Design Ladder works like the DSA practice sets: attempt first, then peek. Work the design on paper against the [framework template](../appendix/templates/system-design/template.md) for a full 45 minutes before opening any step below — the struggle *is* the practice.
 
-[← Back to the lesson](../system-design/05-queues-streams.md)
+[← Back to the lesson](../system-design/05-queues-streams.md) · [🗺 System Design](../system-design/roadmap.md)
 
 ---
 
@@ -110,7 +110,7 @@ Pick **2** — partition by domain. It converts the hardest distributed problem 
 
 **"How do you stay polite when the fetchers are distributed?"** — The partition-by-domain answer, stated crisply: hash each domain to exactly one worker, so "max 1 req/s to a.com" is enforced by one process with a local timestamp — no distributed coordination at all. This is the probe the whole design exists for; if you chose a shared queue in Step 3, this is where it unravels.
 
-**"Your bloom filter says 'seen' for a URL you've never crawled. What happens?"** — A false positive means you *skip* a genuinely new page — you lose a little coverage, you never do extra work or double-fetch. At ~10 bits/element the false-positive rate is ~1%, and a missed page usually has other inbound links that survive the filter. That's why a bloom filter is safe here: the failure mode is benign and the direction of the error is the cheap one. (False negatives — recrawling a seen URL — can't happen.)
+**"Your bloom filter says 'seen' for a URL you've never crawled. What happens?"** — It depends what's behind the filter. In the Step 3 design a hit falls through to the exact store, which answers "never seen", so the page still gets crawled. A false positive costs one wasted lookup, on ~1% of new URLs at ~10 bits/element. If you drop the exact store to save the 1 TB, a false positive means you *skip* a genuinely new page, and it stays skipped, because the same URL always hits the same bits. Losing ~1% of coverage is often an acceptable trade; say which version you're building. (False negatives — recrawling a seen URL — can't happen.)
 
 **"How do you avoid crawl traps — infinite calendars, session-ID URLs?"** — Three fences: **URL normalization** (strip session/tracking params so a million variants collapse to one), a **max depth / max URLs per domain** budget, and trap heuristics (URL length limits, repeating path segments). Plus the politeness limiter already caps the damage — a trap domain can only waste its own 1 req/s slot.
 

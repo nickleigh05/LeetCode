@@ -2,7 +2,7 @@
 
 The Design Ladder works like the DSA practice sets: attempt first, then peek. Work the design on paper against the [framework template](../appendix/templates/system-design/template.md) for a full 45 minutes before opening any step below — the struggle *is* the practice.
 
-[← Back to the lesson](../system-design/05-queues-streams.md)
+[← Back to the lesson](../system-design/05-queues-streams.md) · [🗺 System Design](../system-design/roadmap.md)
 
 ---
 
@@ -93,7 +93,7 @@ The numbers just decided the core: sequential I/O is non-negotiable (hence the a
 
 1. **acks=0** (fire and forget) — fastest, loses acked-ish data on any hiccup. For metrics nobody cries over.
 2. **acks=leader** — leader persisted it; a leader crash before followers copy it loses acked messages. Tempting middle, quietly dangerous.
-3. **acks=quorum/all-ISR** — ack only when the in-sync set has it; an acked message survives leader loss. One replication round-trip of extra latency (~few ms).
+3. **acks=quorum/all-ISR** — ack only when the in-sync set has it; an acked message survives leader loss. One replication round-trip of extra latency (~few ms). Set a minimum in-sync count of 2 (Kafka's `min.insync.replicas`), or an ISR that has shrunk to just the leader quietly turns this back into option 2.
 
 Default **quorum for anything that matters** — a queue's one job is not losing acked messages, so buy durability with milliseconds. Per-topic configurability is the honest answer to "it depends." Broker/leader failure is handled by a **controller** (elected via the cluster's [consensus](../system-design/09-consistency-consensus.md) machinery) promoting an ISR follower — covered in Step 4.
 
@@ -125,4 +125,4 @@ Default **quorum for anything that matters** — a queue's one job is not losing
 
 ---
 
-**Top of the ladder.** Thirteen designs, every one built from the same framework and the same handful of primitives — which is the actual lesson. Head back to the Interview Roadmap and re-run any rung where you had to open the steps: the design you can rebuild cold, unaided, on paper is the one you own in the room.
+**Top of the ladder.** Thirteen designs, every one built from the same framework and the same handful of primitives — which is the actual lesson. Head back to the [System Design Roadmap](../system-design/roadmap.md) and re-run any rung where you had to open the steps: the design you can rebuild cold, unaided, on paper is the one you own in the room.

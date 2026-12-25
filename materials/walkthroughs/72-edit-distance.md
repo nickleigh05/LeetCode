@@ -37,6 +37,13 @@ word1 = "",        word2 = "abc"     →  3   (three inserts)
 
 This is **Levenshtein distance**, one of the most-used algorithms in practice — spell checkers, `diff`, DNA alignment, fuzzy search all run on it. Worth knowing by name.
 
+🤔 **Before you open the next section:** compare the first character of each word. What does it cost if they match? If they don't, what does each of the three operations leave you with?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The derivation. Let `dp[i][j]` = the edit distance between the suffixes `word1[i:]` and `word2[j:]`. Stand there and look at the first character of each.
 
 **If they match** — `word1[i] == word2[j]` — there is nothing to do at this position. Move past both, **free**:
@@ -61,12 +68,7 @@ dp[i][j] = 1 + min( dp[i+1][j], dp[i][j+1], dp[i+1][j+1] )
 
 The mapping of operation to index movement is the part worth getting straight in your head, since it's the thing that's easy to garble under pressure. **Delete advances only `i`. Insert advances only `j`. Replace advances both** — same as a match, but costing 1.
 
-🤔 **Before you open the next section:** what's the edit distance from `"abc"` to `""`? And from `""` to `"abc"`? Those two answers are your base cases — and unlike most problems in this unit, they're not zero.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** what's the edit distance from `"abc"` to `""`? And from `""` to `"abc"`? Those two answers are your base cases — and unlike most problems in this unit, they're not zero.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -83,7 +85,7 @@ The mapping of operation to index movement is the part worth getting straight in
 
 **Why the LCS shortcut is wrong here**, which is worth being precise about because it's a tempting "clever" answer. If only insert and delete were allowed, the edit distance really is `m + n − 2·LCS(m, n)` — delete everything in `word1` outside the common subsequence, insert everything in `word2` outside it. But **replace collapses a delete-plus-insert pair into one operation**, so that formula overcounts whenever a replace is useful. On `"horse"` → `"ros"`: LCS is `"os"` (length 2), so the formula gives 5 + 3 − 4 = **4**, while the true answer using replace is **3**. Knowing *why* the shortcut fails is a stronger signal than not knowing it exists.
 
-**The base cases, answering section 1's question.** These are the interesting part of this problem, and they're not zero:
+**The base cases, answering the question above.** These are the interesting part of this problem, and they're not zero:
 
 - **`dp[m][j] = n - j`** — `word1` is exhausted, so **insert** each remaining character of `word2`. That's `n - j` operations.
 - **`dp[i][n] = m - i`** — `word2` is exhausted, so **delete** each remaining character of `word1`. That's `m - i` operations.

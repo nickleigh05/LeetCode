@@ -44,6 +44,13 @@ The queries look independent, and that's the trap: answering each by scanning al
 
 **The unlock is that you're allowed to reorder the queries.** Nothing says you must answer them in the given order — only *report* them in that order. So sort them ascending and sweep.
 
+🤔 **Before you open the next section:** sweep the sorted queries from left to right. When does an interval start to matter, when can you forget it for good, and which of the live ones do you want?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Why does sorting help? Because containment has a **monotone** structure. Sweep a point rightward, and consider interval `[left, right]`:
 
 - It becomes **eligible** once the query reaches `left`, and stays eligible from then on (as far as its left endpoint is concerned).
@@ -60,12 +67,7 @@ Now, at any moment during the sweep you're holding a set of intervals whose `lef
 
 And here's the neat part: expired intervals don't have to be hunted down. Since you only ever need the *smallest* valid one, you can pop expired entries off the top **lazily** — discard them only when they surface as the minimum.
 
-🤔 **Before you open the next section:** the heap is ordered by *size*, but the expiry test is on *end*. Why is it still safe to discard expired intervals only when they reach the top, rather than removing them the moment they expire?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the heap is ordered by *size*, but the expiry test is on *end*. Why is it still safe to discard expired intervals only when they reach the top, rather than removing them the moment they expire?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -83,7 +85,7 @@ Recognizing "I'm allowed to reorder the queries" is the insight; everything afte
 
 **Why a heap and not a sorted list.** The live set changes constantly — intervals are added as the sweep advances and removed as they expire — and you need the minimum from it repeatedly. A [heap](../data-structures/heap.md) gives O(log n) insertion and O(1) access to the minimum. A sorted list would give O(1) minimum but O(n) insertion.
 
-**Why lazy deletion is safe** — the answer to section 1's question. The heap is ordered by **size**, so an expired interval can sit anywhere inside it, and finding it would cost O(n). But you never need to: **you only ever read the top.** If the top is expired, pop it — it's expired for this query and, since queries only increase, for every future query too, so discarding it permanently is correct. If the top is valid, it's the answer, and any expired entries buried deeper are irrelevant because they're larger than the top anyway.
+**Why lazy deletion is safe** — the answer to the question above. The heap is ordered by **size**, so an expired interval can sit anywhere inside it, and finding it would cost O(n). But you never need to: **you only ever read the top.** If the top is expired, pop it — it's expired for this query and, since queries only increase, for every future query too, so discarding it permanently is correct. If the top is valid, it's the answer, and any expired entries buried deeper are irrelevant because they're larger than the top anyway.
 
 This is the same lazy-deletion pattern as [Network Delay Time](743-network-delay-time.md) and [Min Cost to Connect All Points](1584-min-cost-to-connect-all-points.md): **keep stale entries and discard them on the way out**, because a heap can't cheaply remove from the middle.
 

@@ -2,7 +2,7 @@
 
 The Design Ladder works like the DSA practice sets: attempt first, then peek. Work the design on paper against the [framework template](../appendix/templates/system-design/template.md) for a full 45 minutes before opening any step below — the struggle *is* the practice.
 
-[← Back to the lesson](../system-design/02-caching.md)
+[← Back to the lesson](../system-design/02-caching.md) · [🗺 System Design](../system-design/roadmap.md)
 
 ---
 
@@ -53,7 +53,7 @@ Keep it to one-significant-figure math (the [estimation recipes](../system-desig
 
 - **Read QPS:** 5B searches/day, each preceded by say ~4 suggest requests after debouncing → 20B/day ≈ 20B / 86,400s ≈ **200K QPS**, peak ~500K/s. This is a *big* read load — no single anything survives it; caching and replication are mandatory, not optional.
 - **Corpus size:** of 5B daily searches, maybe ~100M distinct queries worth suggesting. At ~50 bytes each ≈ **5 GB of raw queries**.
-- **Precomputed table:** each query has as many prefixes as characters (~20), so ~2B prefix entries; each stores ~10 suggestions ≈ 500 bytes → **~1 TB**. Too big for one machine's RAM — but shards across ~10 nodes at 100 GB each, or far less if you only precompute prefixes up to ~6 chars and let longer prefixes filter client-side.
+- **Precomputed table:** each query has as many prefixes as characters (~20), so ~2B prefix entries; each stores ~10 suggestions ≈ 500 bytes → **~1 TB**. Too big for one machine's RAM — but shards across ~10 nodes at 100 GB each, or far less if you drop the rare prefixes, since most long ones are typed by almost nobody.
 - **Skew:** prefix popularity is brutally power-law — "a", "the", "how to" dominate. A small cache of the hottest few million prefixes (a few GB) absorbs the vast majority of the 200K QPS.
 
 The numbers just decided the architecture: precompute offline (writes are a batch job, not a hot path), shard the table, and put a cache in front sized to exploit the skew.

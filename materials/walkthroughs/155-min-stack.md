@@ -48,14 +48,16 @@ pop()    → removed 3 … and now min should be 5. But we overwrote it. ✗
 
 **Popping the minimum destroys the information needed to recover the previous one.** A single variable can't survive that, because it kept only the current answer, not the history.
 
-So the question becomes: *what was the minimum when the stack looked like this?* And notice — that question has a different answer at every **depth** of the stack, and those answers behave in a perfectly LIFO way. The minimum at depth 3 is restored exactly when you pop back to depth 3.
-
-🤔 **Before you open the next section:** the answer to "what's the minimum?" changes as the stack grows and shrinks, and it always reverts to a previous value when you pop. What structure has exactly that behaviour?
+🤔 **Before you open the next section:** what was the minimum at each height of the stack? What would you have to store so that a pop brings the previous minimum back?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+So the question becomes: *what was the minimum when the stack looked like this?* And notice — that question has a different answer at every **depth** of the stack, and those answers behave in a perfectly LIFO way. The minimum at depth 3 is restored exactly when you pop back to depth 3.
+
+🤔 **Before you read on:** the answer to "what's the minimum?" changes as the stack grows and shrinks, and it always reverts to a previous value when you pop. What structure has exactly that behaviour?
 
 | Approach | `getMin()` | `push`/`pop` | Verdict |
 |---|---|---|---|

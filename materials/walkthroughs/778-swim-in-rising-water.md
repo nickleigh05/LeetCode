@@ -41,14 +41,16 @@ grid = [[0,1,2,3,4],
 
 The reframing in row 5 is the whole problem. Everything else follows.
 
-Cost is usually **additive** — you sum edge weights. Here it's a **maximum**: a path's cost is its worst cell, and adding a cheap cell to a path doesn't change the cost at all. That single change is what makes this a Hard.
-
-🤔 **Before you open the next section:** Dijkstra's works by keeping a running total and adding each edge's weight to it. If a path's cost were the *maximum* of its cells rather than the sum, what would you change in Dijkstra's? Would the greedy still be valid?
+🤔 **Before you open the next section:** a path is only as good as its worst cell. Which shortest-path algorithm could you adapt to that, and what would you change?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+Cost is usually **additive** — you sum edge weights. Here it's a **maximum**: a path's cost is its worst cell, and adding a cheap cell to a path doesn't change the cost at all. That single change is what makes this a Hard.
+
+🤔 **Before you read on:** Dijkstra's works by keeping a running total and adding each edge's weight to it. If a path's cost were the *maximum* of its cells rather than the sum, what would you change in Dijkstra's? Would the greedy still be valid?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

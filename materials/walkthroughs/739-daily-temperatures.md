@@ -33,6 +33,13 @@ The brute force is obvious: for each day, scan right until you find something wa
 
 Where's the waste? Consider `[75, 71, 69, 72]`. Scanning from day 1 (71) you pass 69 and find 72. Then scanning from day 2 (69) you look at 72 **again**. Every day re-examines the same future days.
 
+🤔 **Before you open the next section:** you've just reached the 72° day. Which earlier days has it answered, and which are still waiting?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 Now flip the direction of thought. Instead of *"for each day, search forward for its answer"*, ask *"as each new day arrives, whose question does it answer?"*
 
 Day 3 (72°) arrives. It resolves day 2 (69°) and day 1 (71°) — both were waiting, and both are colder. It does **not** resolve day 0 (75°), which is still warmer than 72.
@@ -41,12 +48,7 @@ Notice which days are "waiting" at any moment: they're always in **decreasing** 
 
 > "Most recent unresolved item, resolved first" — LIFO. A [stack](../data-structures/stack.md).
 
-🤔 **Before you open the next section:** if day 5 is warmer than day 4, can day 4 ever be the answer for any day *before* it? What does that let you throw away?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if day 5 is warmer than day 4, can day 4 ever be the answer for any day *before* it? What does that let you throw away?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

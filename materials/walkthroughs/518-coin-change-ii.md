@@ -45,16 +45,18 @@ The formula counts **permutations**, because "the last coin was a 1" and "the la
 
 So the real question is: **how do you count each multiset exactly once?**
 
-The standard fix is to impose an order. Decide that coins must be considered in a **fixed sequence**, and that once you move past a denomination you never come back to it. Then every combination has exactly one canonical construction — *"use some number of 1s, then some number of 2s, then some number of 5s"* — and no double-counting is possible.
-
-That ordering is what makes this a **2-D** problem: the state becomes `(which coins are available, amount remaining)`, not just the amount.
-
-🤔 **Before you open the next section:** if you're going to process coins one at a time and never revisit them, what does the table look like after you've processed only the first coin? And what does adding the second coin do to it?
+🤔 **Before you open the next section:** how could you fix an order for the coins, so that `1+2` gets built but `2+1` never does?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+The standard fix is to impose an order. Decide that coins must be considered in a **fixed sequence**, and that once you move past a denomination you never come back to it. Then every combination has exactly one canonical construction — *"use some number of 1s, then some number of 2s, then some number of 5s"* — and no double-counting is possible.
+
+That ordering is what makes this a **2-D** problem: the state becomes `(which coins are available, amount remaining)`, not just the amount.
+
+🤔 **Before you read on:** if you're going to process coins one at a time and never revisit them, what does the table look like after you've processed only the first coin? And what does adding the second coin do to it?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

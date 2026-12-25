@@ -37,6 +37,13 @@ grid = [[0,0,0,0,0]]  →  0
 | cells are **integers** `0`/`1` | ⚠️ Compare against `0`, not `"0"` — the opposite of [problem 200](200-number-of-islands.md) |
 | 50 × 50 | Small; O(m·n) is trivially fast |
 
+🤔 **Before you open the next section:** in [Number of Islands](200-number-of-islands.md) the flood-fill returned nothing. What should it return here, and what should a water cell return?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **This is [Number of Islands](200-number-of-islands.md) with one change.** There, the flood-fill returned nothing — it just marked cells. Here it needs to **report how many cells it marked**.
 
 The recursion becomes:
@@ -51,12 +58,7 @@ Water and already-visited cells contribute **0**, which is exactly the right ide
 
 **Why the double-counting worry doesn't apply.** Marking a cell **before** recursing means each cell is added to `visited` exactly once, and every later attempt to reach it returns 0. So each cell contributes exactly 1 to exactly one component's total.
 
-🤔 **Before you open the next section:** the outer scan can now call `dfs` on *every* cell without checking whether it's land first. Why is that safe here, when [problem 200](200-number-of-islands.md) needed the check?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the outer scan can now call `dfs` on *every* cell without checking whether it's land first. Why is that safe here, when [problem 200](200-number-of-islands.md) needed the check?
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

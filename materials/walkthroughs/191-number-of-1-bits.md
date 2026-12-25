@@ -40,6 +40,13 @@ return count
 
 That's correct and runs **once per bit position** — up to 31 iterations regardless of how many bits are actually set. For `n = 128` (binary `10000000`) it does 8 iterations to find a single 1.
 
+🤔 **Before you open the next section:** write a number and that number minus 1 in binary, one above the other. Which bits changed, and which stayed the same?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The better approach comes from a specific identity**, and it's worth deriving rather than memorizing:
 
 > **`n & (n - 1)` clears the lowest set bit of `n`, leaving everything else unchanged.**
@@ -58,12 +65,7 @@ The AND is exact: above the lowest set bit both numbers agree, so those bits sur
 
 This is **Brian Kernighan's algorithm**, and its virtue is that it runs once per **set bit** rather than once per bit position.
 
-🤔 **Before you open the next section:** for `n = 128` the shift-based loop takes 8 iterations. How many does `n & (n - 1)` take? And for which inputs are the two approaches equally fast?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** for `n = 128` the shift-based loop takes 8 iterations. How many does `n & (n - 1)` take? And for which inputs are the two approaches equally fast?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -83,7 +85,7 @@ This is **Brian Kernighan's algorithm**, and its virtue is that it runs once per
 | `2³¹ − 1` (all 1s) | 31 | 31 — **identical** |
 | `1` | 1 | 1 |
 
-**Kernighan's runs once per set bit; the shift loop runs once per bit position.** They tie only when every bit is set (the answer to section 1's second question) and Kernighan's wins everywhere else — dramatically on sparse numbers.
+**Kernighan's runs once per set bit; the shift loop runs once per bit position.** They tie only when every bit is set (the answer to the second question above) and Kernighan's wins everywhere else — dramatically on sparse numbers.
 
 **Why the identity is worth understanding rather than memorizing.** `n & (n - 1)` shows up constantly in bit manipulation, and knowing *why* it works lets you derive relatives:
 

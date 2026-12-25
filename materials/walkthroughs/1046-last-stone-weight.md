@@ -41,6 +41,13 @@ stones = [2,7,4,1,8,1]  →  1
 
 The process is a straightforward simulation; the only question is **how to find the two largest values repeatedly** while the collection keeps changing.
 
+🤔 **Before you open the next section:** which data structure hands you the largest item cheaply, even while you keep adding new ones?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 That phrasing is the signal:
 
 > **Repeatedly need the extreme element, from a set that keeps changing** → a **heap**.
@@ -58,12 +65,7 @@ the min of the negated values (-8) is the max of the originals (8) ✅
 
 Negate on the way in, negate on the way out. It's the standard idiom and worth having in reflex memory.
 
-🤔 **Before you open the next section:** after smashing, when do you push something back — and what happens to the loop if you push a zero?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** after smashing, when do you push something back — and what happens to the loop if you push a zero?
 
 | Approach | Per turn | Total | Verdict |
 |---|---|---|---|

@@ -2,7 +2,7 @@
 
 *The most-probed choice in system design — and why "one Postgres box" is so often the senior answer.*
 
-[← Prev](03-load-balancing.md) · [Next →](05-queues-streams.md)
+[← Prev](03-load-balancing.md) · [🗺 System Design](roadmap.md) · [Next →](05-queues-streams.md)
 
 ---
 
@@ -69,7 +69,7 @@ idx = sorted((row.user_id, row.created_at, row.id) for row in table)
 # "user 42's posts, newest first" = one bisect + a contiguous scan
 lo = bisect_left(idx, (42,))          # O(log n) to the start
 hi = bisect_left(idx, (43,))          # everything for user 42 is adjacent
-posts = idx[lo:hi]                    # already sorted by created_at
+posts = idx[lo:hi][::-1]              # sorted by created_at; read it backwards
 ```
 
 **Use when:** you name the index *with* the query it serves: "reads are `GET /feed?user=…`, so a composite index on `(user_id, created_at)`." An index without its query is decoration.
@@ -106,6 +106,19 @@ posts = idx[lo:hi]                    # already sorted by created_at
 
 **Use when:** N+1 is a ready-made deep-dive answer for any "why is this endpoint slow?" probe — name it, fix it with a batched `IN` query, and mention the [cache](02-caching.md) as the second layer of defense.
 
+### Two Writers, One Row
+
+**What it is:** Two requests read the same row, both decide it's fine, and both write. The last seat sells twice, or one update silently erases the other. Wrapping each request in a transaction doesn't fix it by itself, because databases don't isolate transactions fully by default (Postgres defaults to *read committed*, MySQL to *repeatable read*).
+
+| Fix | How | Best when |
+|---|---|---|
+| **Conditional write** | `UPDATE seats SET owner = 42 WHERE id = 7 AND owner IS NULL`, then check that one row changed | The rule fits in one statement. Try this first |
+| **Unique constraint** | `UNIQUE (show_id, seat_id)` on bookings, so the second insert fails | "At most one of these may exist" |
+| **Optimistic lock** | Read `version = 3`, then write `… WHERE version = 3`. No row changed → re-read and retry | Conflicts are rare |
+| **Pessimistic lock** | `SELECT … FOR UPDATE`, so the others wait | Conflicts are common and the work is short |
+
+**Use when:** anything scarce: seats, stock, balances, usernames. Never hold a database lock while a person fills in a form. Reserve the item with an expiry time instead, the way [ride sharing](../sd-practice/11-ride-sharing.md) reserves a driver.
+
 ## The Pattern — Choose, Index, Pay
 
 The database moves you'll make on every rung of the ladder:
@@ -132,9 +145,10 @@ The design-interview worksheet lives in [`appendix/templates/system-design/`](..
 - [ ] I can explain B-tree vs LSM-tree as read- vs write-optimized, and say why Cassandra ingests fast.
 - [ ] I can design a composite index for "user 42's posts, newest first" and say what query it *can't* serve.
 - [ ] I can spot an N+1 in a described read path and fix it with one batched query.
+- [ ] I can explain how two requests sell the same seat, and give two ways to stop it.
 
 ---
 
 **Up next:** [Queues, Streams & Async Work](05-queues-streams.md) — when the work doesn't have to happen *now*, a queue absorbs the spike your database can't. (And when one database's reads can't keep up at all, that's [read replicas →](07-replication.md) — the Mastery Track opener.)
 
-[← Prev](03-load-balancing.md) · [Next →](05-queues-streams.md)
+[← Prev](03-load-balancing.md) · [🗺 System Design](roadmap.md) · [Next →](05-queues-streams.md)

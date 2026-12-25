@@ -43,6 +43,13 @@ First, recall what each traversal order actually emits:
 | "construct the tree" | You're **building** nodes, not traversing existing ones |
 | n up to 3000 | O(n²) = 9·10⁶ passes, but O(n) is achievable and is the real answer |
 
+🤔 **Before you open the next section:** which single element of `preorder` can you identify with certainty? Once you find that value in `inorder`, what do the elements on either side of it tell you?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The two facts that combine into a solution:**
 
 1. **`preorder[0]` is the root.** By definition — preorder visits the node before anything else.
@@ -65,12 +72,7 @@ preorder:  [3] [9] [20, 15, 7]
 
 Recurse on each half. **Neither traversal alone is enough** — preorder gives roots but no boundaries, inorder gives boundaries but no roots. Together they determine the tree uniquely.
 
-🤔 **Before you open the next section:** if you know the left subtree contains `m` nodes, which slice of `preorder` is that subtree's own preorder traversal?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if you know the left subtree contains `m` nodes, which slice of `preorder` is that subtree's own preorder traversal?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

@@ -38,18 +38,18 @@ The constraint in row 2 is everything. Rephrase it as a concrete obligation:
 
 > If a letter occurs anywhere in the current part, that part **cannot end** before that letter's **last** occurrence in the whole string.
 
-So a part's endpoint isn't something you choose freely — it's **pushed outward** by every letter you encounter. Take `"ababcbacadefegde…"`: starting at index 0 with `'a'`, and `'a'` last appears at index 8, so the part must extend to at least index 8. Along the way you meet `'b'` (last at 5) and `'c'` (last at 7) — neither pushes further than 8. So the part ends exactly at 8.
-
-That gives the algorithm shape: **scan forward, keeping a running "earliest possible end" that only ever grows, and cut the moment you arrive at it.**
-
-The greedy claim is that cutting *as soon as it's legal* is optimal. That's easy to justify: if you could legally cut at index `e` but continued to some later index `e'`, you'd merge two parts that could have been separate — strictly fewer parts. **Cutting early never costs you anything, because the remainder of the string is unaffected by where the earlier cuts fell.**
-
 🤔 **Before you open the next section:** to know how far a letter forces the part to extend, you need its **last** position — which is information about the *future*. What's the cheapest way to have that available while scanning left to right?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+So a part's endpoint isn't something you choose freely — it's **pushed outward** by every letter you encounter. Take `"ababcbacadefegde…"`: starting at index 0 with `'a'`, and `'a'` last appears at index 8, so the part must extend to at least index 8. Along the way you meet `'b'` (last at 5) and `'c'` (last at 7) — neither pushes further than 8. So the part ends exactly at 8.
+
+That gives the algorithm shape: **scan forward, keeping a running "earliest possible end" that only ever grows, and cut the moment you arrive at it.**
+
+The greedy claim is that cutting *as soon as it's legal* is optimal. That's easy to justify: if you could legally cut at index `e` but continued to some later index `e'`, you'd merge two parts that could have been separate — strictly fewer parts. **Cutting early never costs you anything, because the remainder of the string is unaffected by where the earlier cuts fell.**
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|

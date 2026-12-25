@@ -41,6 +41,13 @@ ds.count([11,10])  →  2     two copies of one corner → two distinct squares
 
 The naive `count` would try every combination of three stored points — O(n³), around 2.7 × 10¹⁰ at the limits. Hopeless.
 
+🤔 **Before you open the next section:** put one corner on the query point. How many more points do you have to choose before the whole square is decided?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The structural insight is that an axis-aligned square is determined by two of its corners** — specifically, by a **diagonal pair**. Fix the query point at `(x, y)` and pick any other point `(x2, y2)` as the **opposite** corner of the diagonal. For the four points to form an axis-aligned square:
 
 - The side length is `|x2 - x|`, which must equal `|y2 - y|` — otherwise it's a rectangle, not a square.
@@ -57,12 +64,7 @@ Each such point gives a **vertical side** of length `side = py - y`. The square 
 
 **Why scan the vertical side rather than the diagonal?** Because it makes the side length explicit and the two remaining corners trivially derivable — no need to check `|dx| == |dy|`, since the horizontal offset is *constructed* to equal the vertical one. **The square-ness is guaranteed by construction rather than verified by a test.**
 
-🤔 **Before you open the next section:** the count for each candidate square is a **product** of three counts, not a sum or a check for existence. Why multiplication — and what does it represent?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the count for each candidate square is a **product** of three counts, not a sum or a check for existence. Why multiplication — and what does it represent?
 
 | Approach | How it works | Time per `count` | Space | Verdict |
 |---|---|---|---|---|
@@ -75,7 +77,7 @@ Each such point gives a **vertical side** of length `side = py - y`. The square 
 
 **Why a map of counts rather than a set.** Duplicates matter: adding `(11,2)` twice must double the squares that use that corner. A set would collapse them and undercount. **The multiplicity is part of the answer**, which is what makes `defaultdict(int)` the right structure rather than a `set`.
 
-**Why multiplication, not addition** — the answer to section 1's question. This is the crux of the problem.
+**Why multiplication, not addition** — the answer to the question above. This is the crux of the problem.
 
 If a square needs corners A, B, C (plus the query point), and the structure holds **2 copies of A, 3 of B, and 1 of C**, then the number of *distinct* squares is `2 × 3 × 1 = 6` — every choice of which A pairs with which B pairs with which C is a different square, since the points are stored as separate entities.
 

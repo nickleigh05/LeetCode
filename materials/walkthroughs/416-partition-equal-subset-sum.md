@@ -35,6 +35,13 @@ Two reductions turn this into a standard problem.
 
 **First: if the total is odd, the answer is immediately `false`.** Two equal integers sum to an even number, so an odd total can't be split. One line, and it removes a whole class of inputs.
 
+🤔 **Before you open the next section:** if you found one group that adds up to exactly half of the total, what would be left to do? So what are you really searching for?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Second, and this is the real move: you don't need to construct two subsets. You need to find one subset summing to `total / 2`.** Whatever you don't pick forms the other side, and its sum is `total − total/2 = total/2` automatically. So the question collapses from *"can I split this into two equal halves?"* to:
 
 > **Is there a subset of `nums` that sums to exactly `target = total // 2`?**
@@ -43,12 +50,7 @@ That's the **subset-sum problem**, which is 0/1 knapsack with weights equal to v
 
 The "0/1" matters: **each number can be used at most once.** Contrast [Coin Change](322-coin-change.md), where supply was infinite. That difference will shape the implementation.
 
-🤔 **Before you open the next section:** you're going to build up the set of reachable sums, element by element. If you're processing the number 5 and the sum 3 is already reachable — what new sum becomes reachable? And why would it be a bug if that newly-added 8 could then immediately be used to reach 13 *within the same element's processing*?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** you're going to build up the set of reachable sums, element by element. If you're processing the number 5 and the sum 3 is already reachable — what new sum becomes reachable? And why would it be a bug if that newly-added 8 could then immediately be used to reach 13 *within the same element's processing*?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -64,7 +66,7 @@ The "0/1" matters: **each number can be used at most once.** Contrast [Coin Chan
 
 **Why the state is one-dimensional.** The only thing that matters about the elements you've already processed is **which sums they can produce**. Not which ones you chose, not how many. So the state is "the set of reachable sums," bounded by `target` — which is why this is O(target) space and not O(2ⁿ).
 
-**The subtle part — why the new sums are computed separately.** Here's the answer to section 1's question. If `achievable = {0, 3}` and you're processing `5`, the new sums are `{5, 8}`. But if you added them into the set *while iterating it*, then `8` would immediately be available and you'd derive `13` — **using the number 5 twice**. That's the unbounded (Coin Change) behaviour, not 0/1.
+**The subtle part — why the new sums are computed separately.** Here's the answer to the question above. If `achievable = {0, 3}` and you're processing `5`, the new sums are `{5, 8}`. But if you added them into the set *while iterating it*, then `8` would immediately be available and you'd derive `13` — **using the number 5 twice**. That's the unbounded (Coin Change) behaviour, not 0/1.
 
 The code below sidesteps this by building `new_sums` as a **separate set first** and only then merging. Same idea as the snapshot in [Cheapest Flights Within K Stops](787-cheapest-flights-within-k-stops.md): *read from the previous state, write to a new one, so one round can't feed itself.*
 

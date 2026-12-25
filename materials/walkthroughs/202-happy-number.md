@@ -53,18 +53,20 @@ So any number with 4+ digits immediately drops below 1000. And once below 1000, 
 
 That's the key structural fact: **a finite state space with a deterministic transition function must eventually repeat.** It cannot escape upward, so by the pigeonhole principle it either hits 1 or revisits a value it has seen — and revisiting means it will revisit forever.
 
+🤔 **Before you open the next section:** each value leads to exactly one next value, and there are only so many values. Which problem have you already solved that has this shape?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Second: what kind of problem is this, really?**
 
 Once you see "deterministic function, finite states, does it reach a target or loop," this is **cycle detection** — exactly [Linked List Cycle](141-linked-list-cycle.md), with `next_number(x)` playing the role of `node.next`. The "linked list" is implicit: nodes are integers, and the pointer is the digit-square-sum function.
 
 That reframing is the whole insight. **A number-theory-flavoured problem is actually a graph traversal in disguise.**
 
-🤔 **Before you open the next section:** if this is [Linked List Cycle](141-linked-list-cycle.md) in disguise, and that problem has a famous O(1)-space solution, what would that look like here — and would it need any extra machinery?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** if this is [Linked List Cycle](141-linked-list-cycle.md) in disguise, and that problem has a famous O(1)-space solution, what would that look like here — and would it need any extra machinery?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -77,7 +79,7 @@ That reframing is the whole insight. **A number-theory-flavoured problem is actu
 
 **Why the set is the right default.** It expresses the reasoning directly: *"if I ever see a value twice, the sequence will repeat forever, so it's not happy."* No cleverness, no cycle-structure knowledge, and it's obviously correct.
 
-**Why Floyd's is the interesting follow-up** — the answer to section 1's question. Since this is [Linked List Cycle](141-linked-list-cycle.md) with `next_number` as the pointer, [Floyd's tortoise and hare](../algorithms/floyd-cycle-detection.md) transfers with **no adaptation at all**:
+**Why Floyd's is the interesting follow-up** — the answer to the question above. Since this is [Linked List Cycle](141-linked-list-cycle.md) with `next_number` as the pointer, [Floyd's tortoise and hare](../algorithms/floyd-cycle-detection.md) transfers with **no adaptation at all**:
 
 ```python
 slow = n

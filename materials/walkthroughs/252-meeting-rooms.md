@@ -34,6 +34,13 @@ intervals = [[1,5],[5,9]]             →  true     touching at a point is fine
 
 The brute force is obvious: check all `n(n-1)/2` pairs for overlap. Two intervals `[a,b]` and `[c,d]` overlap when `a < d` **and** `c < b`. That's O(n²) — around 5 × 10⁷ pair checks at the limit, which is uncomfortably slow and, more to the point, unnecessary.
 
+🤔 **Before you open the next section:** if the meetings were sorted by start time, which pairs would you still need to compare?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **Sorting by start time reduces "any pair" to "any adjacent pair."** Here's why that's valid, and it's the only real insight in the problem:
 
 Suppose meetings are sorted by start, and consider any two that overlap — say `intervals[i]` and `intervals[j]` with `i < j`. Then `intervals[j]` starts before `intervals[i]` ends. But every meeting *between* them also starts at or after `intervals[i]`'s start and at or before `intervals[j]`'s start — so **`intervals[i]` and `intervals[i+1]` must overlap too.**
@@ -42,12 +49,7 @@ In other words: **if any overlap exists in a start-sorted list, an adjacent over
 
 That collapses O(n²) pair checks into a single O(n) sweep.
 
-🤔 **Before you open the next section:** the check below is `intervals[i][0] < intervals[i-1][1]`. Why strict `<` rather than `<=` — and which of the three examples above depends on that choice?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the check below is `intervals[i][0] < intervals[i-1][1]`. Why strict `<` rather than `<=` — and which of the three examples above depends on that choice?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -106,7 +108,7 @@ This also handles both degenerate cases with no special code: with 0 or 1 meetin
 
 `intervals[i][0]` is this meeting's start; `intervals[i - 1][1]` is the previous meeting's end. If this one **starts before** the previous one ends, they overlap and attending both is impossible.
 
-**Strict `<`, not `<=`** — the answer to section 1's question. `[[1,5],[5,9]]` has one meeting ending exactly as the next begins, which is *not* a conflict. Using `<=` would return `False` there, wrongly.
+**Strict `<`, not `<=`** — the answer to section 2's question. `[[1,5],[5,9]]` has one meeting ending exactly as the next begins, which is *not* a conflict. Using `<=` would return `False` there, wrongly.
 
 Note the contrast with [Merge Intervals](56-merge-intervals.md), where `<=` is correct because touching intervals are *merged*. **Same geometry, opposite comparison, because the two problems define "overlap" differently** — and that's exactly the kind of detail worth reading the statement carefully for.
 
@@ -116,7 +118,7 @@ One conflict is decisive, so return immediately.
 ```python
 return True
 ```
-Every adjacent pair was clear — and by the argument in section 1, that means **no** pair conflicts anywhere.
+Every adjacent pair was clear — and by the argument in section 2, that means **no** pair conflicts anywhere.
 → [if-return](../syntax/if-return.md)
 
 <details>

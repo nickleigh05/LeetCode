@@ -34,6 +34,13 @@ x = 1534236469  →  0     reversed is 9646324351, which overflows
 | "cannot store 64-bit integers" | You're forbidden from computing the result in a wider type and *then* checking. **The check must happen before or during the reversal** in a strict reading |
 | range is **asymmetric** | `[−2147483648, 2147483647]` — the negative bound is one larger in magnitude. That asymmetry catches naive checks |
 
+🤔 **Before you open the next section:** how do you read off the last digit of a number, and how do you add a digit to the end of another one? At what point could the result go out of range?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The reversal itself is the standard digit loop:
 
 - **`x % 10`** — take the last digit.
@@ -50,12 +57,7 @@ Two details need care.
 
 And the range is **asymmetric**: `−2³¹ = −2147483648` but `2³¹ − 1 = 2147483647`. A check like `abs(result) > 2**31 - 1` would wrongly reject a result of exactly `−2147483648`. **Both bounds must be tested separately.**
 
-🤔 **Before you open the next section:** the problem says you can't store 64-bit integers, yet the solution below computes the full reversed value and *then* range-checks it. Is that cheating — and what would a strict implementation look like?
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the problem says you can't store 64-bit integers, yet the solution below computes the full reversed value and *then* range-checks it. Is that cheating — and what would a strict implementation look like?
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -65,7 +67,7 @@ And the range is **asymmetric**: `−2³¹ = −2147483648` but `2³¹ − 1 = 2
 
 **The decision:** the **digit loop with a range check**, noting the pre-check variant as the strictly-compliant form.
 
-**Is checking at the end cheating?** — the answer to section 1's question. Partly, and it's worth being honest about.
+**Is checking at the end cheating?** — the answer to the question above. Partly, and it's worth being honest about.
 
 In Python, integers are arbitrary-precision, so `result` can hold `9646324351` without difficulty and the final comparison is valid. **In C or Java, that intermediate value would already have overflowed** — wrapping to garbage — and the check would test a corrupted number. So the end-check version is correct *in Python* and would be wrong in a fixed-width language.
 

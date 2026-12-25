@@ -31,6 +31,13 @@ nums = [1],             target = 0   →  -1
 | "**distinct** values" | ⚠️ Essential. With duplicates, `nums[left] == nums[mid]` becomes ambiguous and O(log n) is impossible |
 | "some unknown pivot" | You don't know where the cliff is — **and you shouldn't need to find it** |
 
+🤔 **Before you open the next section:** cut the array at any `mid`. The cliff can only be on one side of the cut. What does that tell you about the other side?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 **The observation that cracks it.** Pick any midpoint of a rotated array. The cliff lies on exactly one side of it — which means **the other side is a completely ordinary sorted run**.
 
 ```
@@ -56,12 +63,7 @@ So each step is:
 
 Either way, half the array is gone. O(log n).
 
-🤔 **Before you open the next section:** given `left`, `mid`, and `right`, what single comparison tells you whether the **left** half is the sorted one? (Hint: what's true of `nums[left]` and `nums[mid]` if no cliff lies between them?)
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** given `left`, `mid`, and `right`, what single comparison tells you whether the **left** half is the sorted one? (Hint: what's true of `nums[left]` and `nums[mid]` if no cliff lies between them?)
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

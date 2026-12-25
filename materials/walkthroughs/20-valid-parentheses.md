@@ -37,18 +37,18 @@ A string is valid if:
 
 The example that kills every naive approach is `"([)]"`. Counts are balanced. Each type appears exactly once open and once closed. It's *still* invalid, because the brackets interleave rather than nest.
 
-So what does correct nesting actually mean? Look at `"([{}])"` and ask: when you meet `'}'`, which bracket must it close? The `'{'` — the **most recently opened** one still waiting. Not the first, not any other. Always the most recent.
-
-> **The bracket that opened last must close first.**
-
-That's the literal definition of **LIFO** — last in, first out — which is a [stack](../data-structures/stack.md).
-
 🤔 **Before you open the next section:** when you encounter a closing bracket, which of the currently-open brackets is the *only* one it's allowed to match? What structure gives you that one in O(1)?
 
 </details>
 
 <details>
 <summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
+So what does correct nesting actually mean? Look at `"([{}])"` and ask: when you meet `'}'`, which bracket must it close? The `'{'` — the **most recently opened** one still waiting. Not the first, not any other. Always the most recent.
+
+> **The bracket that opened last must close first.**
+
+That's the literal definition of **LIFO** — last in, first out — which is a [stack](../data-structures/stack.md).
 
 | Approach | How it works | Time | Verdict |
 |---|---|---|---|

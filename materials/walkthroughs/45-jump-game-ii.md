@@ -31,6 +31,13 @@ nums = [0]           →  0      already at the last index
 | jumps go forward only | Progress is monotonic, so there are no cycles |
 | `n <= 10⁴` | n² = 10⁸ is too slow. **O(n) intended** |
 
+🤔 **Before you open the next section:** from index 0, one jump reaches a stretch of indices. What does the set you can reach in two jumps look like, and at what moment do you have to count another jump?
+
+</details>
+
+<details>
+<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+
 The reframing that unlocks this: **think of it as BFS on an unweighted graph.**
 
 Each index is a node, and there's an edge from `i` to every index in `i+1 .. i+nums[i]`. All edges cost 1 jump. So "minimum jumps" is exactly **shortest path in an unweighted graph**, which BFS solves — and BFS's *level number* is the answer.
@@ -52,12 +59,7 @@ Walk left to right. Every time you step past `current_end`, you've exhausted the
 
 **That's BFS without a queue**, and the whole thing is O(1) space.
 
-🤔 **Before you open the next section:** the loop below stops at `len(nums) - 1` rather than `len(nums)`. What would go wrong if it ran all the way to the end? Think about what happens when `i` lands exactly on the last index.
-
-</details>
-
-<details>
-<summary><b>2 · Choose the tool</b> — the options, and why one wins</summary>
+🤔 **Before you read on:** the loop below stops at `len(nums) - 1` rather than `len(nums)`. What would go wrong if it ran all the way to the end? Think about what happens when `i` lands exactly on the last index.
 
 | Approach | How it works | Time | Space | Verdict |
 |---|---|---|---|---|
@@ -103,7 +105,7 @@ All start at 0: you begin at index 0, having taken no jumps, with level 0 being 
 ```python
 for i in range(len(nums) - 1):
 ```
-**Stop one short of the end** — this is the detail from section 1's question, and it's what makes the count correct.
+**Stop one short of the end** — this is the detail from section 2's question, and it's what makes the count correct.
 
 If the loop ran to `len(nums) - 1` inclusive and the last index happened to equal `current_end`, the `if` would fire and increment `jumps` **after** you'd already arrived. You'd return one too many.
 
