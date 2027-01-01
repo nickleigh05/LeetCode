@@ -34,7 +34,7 @@ def main(argv=None) -> int:
                     help="colours for a dark or light terminal (default: ask the terminal)")
     ap.add_argument("--dump", action="store_true", help="print every step instead of animating")
     ap.add_argument("--frame", type=int, help="with --dump: print only this step")
-    ap.add_argument("--check", metavar="FILE", help="run every .py file linked from a markdown file and list the results")
+    ap.add_argument("--check", metavar="FILE", help="run every example of every .py file linked from a markdown file and list the results")
     ap.add_argument("--root", help="folder to look in for a problem number (default: cwd and parents)")
     ap.add_argument("--pattern", help=f"where numbers live under the root (default {loader.DEFAULT_PATTERN!r}, "
                                       "or $VIZ_PATTERN)")

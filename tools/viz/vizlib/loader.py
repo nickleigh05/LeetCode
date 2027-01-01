@@ -27,6 +27,9 @@ _CALLS = re.compile(
     r"Input:?\s*(?P<names>\[[^\[\]]*\])\s*(?P<args>\[.*?\])\s*Output:?\s*(?P<out>\[.*?\])[ \t]*(?=\n|\Z)", re.S)
 _JSONISH = re.compile(r'"(?:[^"\\]|\\.)*"|\b(true|false|null)\b')
 _TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|[\[({]|[\])}]|[^\s"\'\[\](){}]+|\s+')
+_RUN_TOGETHER = re.compile(                  # the 2 in "x = 2y = 7"; strings are matched first, to skip them
+    r'"(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\'|(?<==)(\s*-?\d+(?:\.\d+)?)(?=[A-Za-z_]\w*\s*=(?!=))')
+_INVISIBLE = {ord(c): None for c in "\u200b\u2060\ufeff"} | {0xa0: " "}      # left over from copying a web page
 _SEVERAL_ANSWERS = re.compile(r"also accepted|any (?:order|of them|valid)|return any|random|multiple (?:answers|solutions)", re.I)
 
 
@@ -79,7 +82,8 @@ def _pyfy(text: str) -> str:
 
 def _add_missing_commas(text: str) -> str:
     """Docstrings pasted from LeetCode sometimes run arguments together:
-    'a = "x"b = 2' or 'a = [1]  b = [2]'. Put the comma back, outside strings and brackets."""
+    'a = "x"b = 2', 'a = [1]  b = [2]' or 'a = 2b = 7'. Put the comma back, outside strings and brackets."""
+    text = _RUN_TOGETHER.sub(lambda m: m[1] + ", " if m[1] else m[0], text)
     out, depth, last = [], 0, ""          # last = the previous non-space token
     tokens = _TOKEN.findall(text)
     for n, tok in enumerate(tokens):
@@ -101,6 +105,7 @@ def _add_missing_commas(text: str) -> str:
 
 def parse_inputs(text: str) -> dict:
     """'nums = [2,7], target = 9' -> {'nums': [2, 7], 'target': 9}. Values without a name are numbered."""
+    text = text.translate(_INVISIBLE)
     lines = [_literal(line) for line in text.splitlines() if line.strip()]
     if len(lines) > 1 and all(ok for ok, _ in lines):      # one value on each line, like LeetCode's test cases
         return {f"#{n}": value for n, (_, value) in enumerate(lines, 1)}
@@ -317,7 +322,9 @@ def load(target: str, example: int = 1, inputs: str | None = None, root: str | N
             tree = ast.parse(source, path)
     except SyntaxError as e:
         raise VizError(f"{os.path.basename(path)}: {e}")
-    doc = ast.get_docstring(tree) or ""
+    if any(isinstance(n, ast.Import) and any(a.name == "pandas" for a in n.names) for n in tree.body):
+        raise VizError("this is a pandas problem; only plain Python can be shown")
+    doc = (ast.get_docstring(tree) or "").translate(_INVISIBLE)
 
     designs = [(m["names"], m["args"], m["out"]) for m in _CALLS.finditer(doc)]
     designs = [d for d in designs if _literal(d[0])[0] and all(isinstance(x, str) for x in _literal(d[0])[1])]
@@ -389,7 +396,8 @@ def load(target: str, example: int = 1, inputs: str | None = None, root: str | N
         passed = {p: called.get(n, n) for p, n in passed.items()}
         used = set(passed.values())
         dropped = [] if joined or given.judged(values) else [k for k in values if k not in used]
-        in_place = not any(isinstance(n, ast.Return) and n.value is not None for n in own_nodes(function))
+        in_place = not any(isinstance(n, ast.Return) and n.value is not None and
+                           not (isinstance(n.value, ast.Constant) and n.value.value is None) for n in own_nodes(function))
         calls = [(entry, passed)] + ([(trip[1], [PREVIOUS])] if trip and entry == trip[0] else [])
         _check_types(annotations.get(entry, {}))
 
@@ -450,7 +458,7 @@ def outcome(problem: Problem, result, arguments: dict) -> Outcome:
             verdict = "match" if changed == list(expected.items) else \
                 "reordered" if sorted(changed, key=repr) == sorted(expected.items, key=repr) else "differs"
         return Outcome(value, where, verdict)
-    if result is None and arguments and (expected is not None if problem.has_expected else problem.in_place):
+    if result is None and arguments and problem.in_place and not (problem.has_expected and expected is None):
         where = next(iter(arguments))                        # the answer is the changed input
         value = given.to_plain(arguments[where])
     if hasattr(result, "val") and like is not None and not isinstance(like, list):

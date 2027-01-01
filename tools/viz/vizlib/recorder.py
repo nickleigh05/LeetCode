@@ -6,7 +6,9 @@ import ast
 import contextlib
 import io
 import os
+import signal
 import sys
+import threading
 import time
 import traceback
 import warnings
@@ -63,6 +65,34 @@ class Run:
 
 class _Stop(BaseException):
     """Raised inside the solution to end a run that is too long."""
+
+
+class _NoKeyboard(io.StringIO):
+    """What a solution reads from: the keys belong to the player, so input() is an error instead of a silent wait."""
+
+    def readline(self, *_):
+        raise EOFError("the solution asks for keyboard input, which it can't get here")
+
+    read = readlines = __next__ = readline
+
+
+@contextlib.contextmanager
+def _alarm(seconds: float):
+    """Raises _Stop after this long, even in the middle of a statement. Without timers (Windows, other threads) only
+    the recorder's own check between two statements is left."""
+    if not hasattr(signal, "setitimer") or threading.current_thread() is not threading.main_thread():
+        yield
+        return
+
+    def ring(*_):
+        raise _Stop
+    before = signal.signal(signal.SIGALRM, ring)
+    signal.setitimer(signal.ITIMER_REAL, max(0.01, seconds), 0.5)       # again, in case the solution catches it
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, before)
 
 
 class _Running:
@@ -226,22 +256,36 @@ def run(problem: Problem, max_steps: int = 3000, max_seconds: float = 10.0) -> R
     program, out = problem.program, Run()
     rec = Recorder(program, max_steps, max_seconds)
     ns = {**given.prelude(problem.values), **rec.hooks()}
+    typed = sys.stdin
+    sys.stdin = _NoKeyboard()
+    try:
+        return _run(problem, rec, ns, out, max_seconds)
+    finally:
+        sys.stdin = typed
+
+
+def _run(problem: Problem, rec: Recorder, ns: dict, out: Run, max_seconds: float) -> Run:
+    program = problem.program
     with contextlib.redirect_stdout(io.StringIO()):           # a solution's own prints would land in the picture
         try:
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
-                exec(program.compile(), ns)
+                with _alarm(max_seconds):
+                    exec(program.compile(), ns)
             main = ns[program.main.name]
             target = main if problem.design or not isinstance(main, type) else main()
-        except Exception as e:
+        except _Stop:
+            raise VizError(f"loading {os.path.basename(problem.path)} takes more than {max_seconds:g} seconds") from None
+        except (Exception, SystemExit) as e:
             raise VizError(f"error while loading {os.path.basename(problem.path)}: {type(e).__name__}: {e}")
         limit = sys.getrecursionlimit()
         sys.setrecursionlimit(max(limit, 20000))
         try:
-            _go(problem, ns, rec, target, out)
+            with _alarm(rec.deadline - time.monotonic()):
+                _go(problem, ns, rec, target, out)
         except _Stop:
             out.truncated = True
-        except Exception as e:
+        except (Exception, SystemExit) as e:
             out.error = f"{type(e).__name__}: {e}"
             lines = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == program.path]
             rec.on = False
@@ -251,7 +295,7 @@ def run(problem: Problem, max_steps: int = 3000, max_seconds: float = 10.0) -> R
             rec.on = False
             sys.setrecursionlimit(limit)
     if not rec.steps:
-        raise VizError(out.error or "the solution ran without executing any lines")
+        raise VizError(out.error or out.truncated and "the solution takes too long" or "the solution ran without executing any lines")
     if not out.error:
         rec.finish("stopped" if out.truncated else "done")
     out.steps = _tidy(program, rec.steps)

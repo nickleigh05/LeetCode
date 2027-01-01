@@ -7,8 +7,10 @@ import contextlib
 import io
 import os
 import re
+import signal
 import sys
 import tempfile
+import time
 import types
 import unittest
 from unittest import mock
@@ -287,6 +289,15 @@ class ReadingExamples(unittest.TestCase):
         self.assertEqual(loader.parse_inputs('a = "x"b = "y z"'), {"a": "x", "b": "y z"})
         self.assertEqual(loader.parse_inputs("a = [1, 2]    b = [3]"), {"a": [1, 2], "b": [3]})
 
+    def test_numbers_run_together(self):
+        for text in ("x = 2y = -7z = 4.5", "x=2y=-7z=4.5"):
+            self.assertEqual(loader.parse_inputs(text), {"x": 2, "y": -7, "z": 4.5})
+        self.assertEqual(loader.parse_inputs('s = "a = 2b = 3"t = 1'), {"s": "a = 2b = 3", "t": 1})
+
+    def test_invisible_characters_from_a_web_page(self):
+        self.assertEqual(loader.parse_inputs("a = [1,2]\u200b\u200b,\u00a0b = 3\ufeff"), {"a": [1, 2], "b": 3})
+        self.assertEqual(verdict(*record(TWO_SUM.replace("Output: [0,1]", "Output: [0,1]\u200b\u200b"))), "match")
+
     def test_unreadable_input_is_a_clear_error(self):
         for text in ("nums", "nums = [1,2", "nums = open('x')"):
             with self.subTest(text), self.assertRaises(loader.VizError):
@@ -384,6 +395,40 @@ class Recording(unittest.TestCase):
         _, run = record(TWO_SUM.replace("seen[n] = i", "seen[n] = i\n            while True:\n                pass"), limit=60)
         self.assertTrue(run.truncated)
         self.assertEqual(run.steps[-1].kind, "stopped")
+
+    def test_an_empty_answer_is_not_mistaken_for_a_changed_input(self):
+        source = REVERSE.replace("[1,2,3]", "[7]").replace("[3,2,1]", "[]").replace("return prev", "return None if prev else prev")
+        problem, run = record(source)
+        got = loader.outcome(problem, run.result, run.arguments)
+        self.assertEqual((got.where, got.value, got.verdict), ("", [], "match"))
+
+    def test_return_none_still_means_in_place(self):
+        problem, run = record(IN_PLACE + "    return None\n")
+        self.assertEqual(loader.outcome(problem, run.result, run.arguments).where, "nums")
+        self.assertEqual(verdict(problem, run), "match")
+
+    @unittest.skipUnless(hasattr(signal, "setitimer"), "needs timers")
+    def test_one_slow_statement_is_cut_off(self):
+        slow = "sum(1 for _ in iter(int, 1))"
+        with tempfile.TemporaryDirectory() as d:
+            problem = loader.load(write(d, "1.py", TWO_SUM.replace("seen[n] = i", slow)))
+            module = loader.load(write(d, "2.py", TWO_SUM + slow))
+        before, start = signal.getsignal(signal.SIGALRM), time.monotonic()
+        run = recorder.run(problem, max_seconds=0.3)
+        self.assertEqual((run.truncated, run.steps[-1].kind), (True, "stopped"))
+        with self.assertRaisesRegex(loader.VizError, "takes more than 0.3 seconds"):
+            recorder.run(module, max_seconds=0.3)
+        self.assertLess(time.monotonic() - start, 5)
+        self.assertEqual(signal.getsignal(signal.SIGALRM), before)
+        self.assertEqual(signal.getitimer(signal.ITIMER_REAL)[0], 0)
+
+    def test_asking_for_input_or_leaving_is_an_error(self):
+        for line, words in (("input()", "asks for keyboard input"), ("raise SystemExit(3)", "SystemExit")):
+            before = sys.stdin
+            _, run = record(TWO_SUM.replace("seen[n] = i", line))
+            self.assertIn(words, run.error)
+            self.assertEqual(run.steps[-1].kind, "error")
+            self.assertIs(sys.stdin, before)
 
     def test_exception_is_recorded_not_raised(self):
         problem, run = record(TWO_SUM.replace("seen[n] = i", "1 / 0"))
@@ -584,6 +629,20 @@ class CommandLine(unittest.TestCase):
         code, out, _ = self.run_viz("--check", page)
         self.assertEqual(code, 1)
         self.assertIn("3 solutions: 1 work, 2 don't work", out)
+
+    def test_check_tries_every_example_and_every_solution(self):
+        write(self.dir.name, "1.py", TWO_SUM)
+        write(self.dir.name, "2.py", "[5,6]".join(TWO_SUM.rsplit("[0,1]", 1)))
+        write(self.dir.name, "3.py", TWO_SUM + "\nclass Solution:\n    def twoSum(self, nums, target):\n        return 1 / 0\n")
+        _, out, _ = self.run_viz("--check", write(self.dir.name, "list.md", "[a](1.py) [b](2.py) [c](3.py)"))
+        self.assertIn("steps, 2 examples", out)
+        self.assertIn("example 2: ", out)
+        self.assertIn("solution 2, example 1: crashed: ZeroDivisionError: division by zero (and 1 more)", out)
+
+    def test_pandas_is_a_clear_error(self):
+        code, _, err = self.run_viz(write(self.dir.name, "1.py", "import pandas as pd\n" + TWO_SUM), "--dump")
+        self.assertEqual(code, 2)
+        self.assertIn("pandas", err)
 
 
 if __name__ == "__main__":

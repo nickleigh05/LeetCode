@@ -14,7 +14,7 @@ python tools/viz/viz.py 1 -i "nums = [3,3], target = 6"     # your own input
 python tools/viz/viz.py 155 -i '["MinStack","push","top"], [[],[5],[]]'
 python tools/viz/viz.py 1 --step                 # start paused
 python tools/viz/viz.py 1 --dump                 # print every step instead of playing
-python tools/viz/viz.py --check roadmap.md       # run every solution a markdown file links to
+python tools/viz/viz.py --check roadmap.md       # run every example of every solution a markdown file links to
 ```
 
 `-i` also takes the values without their names, separated by commas or one on each line like LeetCode's test cases.
@@ -58,7 +58,9 @@ With `--root DIR` and `--pattern "src/*/{n:04d}.py"` (or `$VIZ_PATTERN`) problem
 
 ## Limits
 
-- Recording stops after 3000 steps or 10 seconds.
+- Recording stops after 3000 steps or 10 seconds. A single call into C, like `sum(range(10**10))`, can't be
+  interrupted, and on Windows neither can a single statement.
+- `input()` in a solution is an error, and pandas problems can't be shown.
 - A terminal of at least 50 × 16; from 96 columns on, the code and the pictures are side by side.
 - Colours are mixed to fit the terminal's background. `--theme light` or `--theme dark` overrides what it detects.
   With 256 colours it looks almost the same; with 16 it is readable, but the meaning of some colours is lost.

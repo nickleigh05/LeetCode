@@ -536,7 +536,7 @@ class Teller:
         return Story("ERROR", "error", say("The code crashed"), say((self.run.error or "", "bad")))
 
     def _stopped(self) -> Story:
-        return Story("STOP", "error", say(f"Stopped after {len(self.run.steps) - 1} steps"),
+        return Story("STOP", "error", say(f"Stopped after {(n := len(self.run.steps) - 1)} step{'s' * (n != 1)}"),
                      say("this example runs longer than the recorder follows"))
 
     # ── ordinary statements ──────────────────────────────────────────────────

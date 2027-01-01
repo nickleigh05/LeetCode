@@ -611,7 +611,7 @@ class Scene:
                 if self._bare(style, text):
                     at, text = c.put(at, line, text[0], style), text[1:]
                 else:
-                    at = c.put(at, line, "a " if text.startswith("a word") else "  ", style) + 1
+                    at = c.put(at, line, "a " if text.startswith("a word") or style == t.tile_off else "  ", style) + 1
                 at = c.put(at, line, text, Style(t.muted)) + 3
 
     def _calls(self, c, x, y, i):

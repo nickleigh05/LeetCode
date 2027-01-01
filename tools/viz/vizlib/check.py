@@ -24,14 +24,42 @@ def linked(path: str) -> list:
 
 
 def attempt(path: str) -> tuple:
-    """((mark, colour), title, what happened) for the first example of a file's first solution."""
+    """((mark, colour), title, what happened) for every example of every solution in a file: the worst that happened."""
+    mark, title, text, problem = _one(path, 1, 1)
+    if problem is None:
+        return mark, title, text
+    solutions, examples = problem.solution_count, problem.example_count
+    runs = [((1, 1), mark, text)]
+    for s in range(1, solutions + 1):
+        for e in range(1, examples + 1):
+            if (s, e) != (1, 1):
+                found = _one(path, e, s)
+                runs.append(((s, e), found[0], found[2]))
+    several = [f"{n} {word}" for n, word in ((solutions, "solutions"), (examples, "examples")) if n > 1]
+    for worst in (BAD, PARTLY):
+        failed = [(at, what) for at, how, what in runs if how == worst]
+        if failed:
+            (s, e), what = failed[0]
+            where = ", ".join([f"solution {s}"] * (solutions > 1) + [f"example {e}"] * (examples > 1))
+            more = f" (and {len(failed) - 1} more)" if len(failed) > 1 else ""
+            return worst, title, (f"{where}: " if where else "") + what + more
+    return GOOD, title, ", ".join([text, *several])
+
+
+def _one(path: str, example: int, solution: int) -> tuple:
+    """(mark, title, what happened, the problem or None if it can't be loaded) for one run."""
+    problem = None
     try:
-        problem = loader.load(path)
-        run = recorder.run(problem)
+        problem = loader.load(path, example, solution=solution)
+        return *_judge(problem, recorder.run(problem)), problem
     except FileNotFoundError:
-        return BAD, os.path.basename(path), "the file doesn't exist"
+        return BAD, os.path.basename(path), "the file doesn't exist", None
     except loader.VizError as e:
-        return BAD, os.path.basename(path), str(e)
+        return BAD, problem.title if problem else os.path.basename(path), str(e), problem
+
+
+def _judge(problem, run) -> tuple:
+    """(mark, title, what happened)"""
     steps, last = f"{len(run.steps)} steps", run.steps[-1].kind if run.steps else "error"
     if last == "error":
         return BAD, problem.title, f"crashed: {run.error}"
